@@ -349,4 +349,2582 @@
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
                     <span><strong class="text-slate-800">Razón Social:</strong> <span id="bannerCompanyName">-</span></span>
                     <span><strong class="text-slate-800">RFC:</strong> <span id="bannerCompanyRfc" class="font-mono">-</span></span>
-                    <span><strong class="text-slate-
+                    <span><strong class="text-slate-800">Reg. Patronal IMSS:</strong> <span id="bannerCompanyImss" class="font-mono">-</span></span>
+                    <span><strong class="text-slate-800">Jornada Base:</strong> <span id="bannerCompanyShift">-</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="firebaseLiveIndicator" class="flex items-center gap-1.5 font-medium text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-cloud"></i> Firebase Conectado
+                    </span>
+                    <div id="chainStatusBadge" class="flex items-center gap-1.5 font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                        <i class="fa-solid fa-shield-halved"></i> Cadena Criptográfica Verificada
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL ADMIN -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+            <!-- VISTA 1: TERMINAL DE ESCRITORIO -->
+            <section id="view-terminal" class="view-section space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-slate-900 text-white rounded-2xl p-6 text-center shadow-inner mb-6 relative overflow-hidden">
+                                <div class="text-xs uppercase tracking-widest text-blue-400 font-semibold mb-1" id="liveDate">Cargando fecha...</div>
+                                <div class="text-4xl sm:text-6xl font-mono font-bold tracking-tight text-white my-1" id="liveClock">00:00:00</div>
+                                <div class="text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-2">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Hora Oficial Sincronizada · Registro Trazable
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">1. Ingresa tu PIN (4 dígitos)</label>
+                                        <div class="relative">
+                                            <input type="password" id="kioskPinInput" maxlength="4" inputmode="numeric" placeholder="••••"
+                                                oninput="handlePinInput(this.value)"
+                                                class="w-full text-center font-mono text-2xl tracking-[0.5em] font-bold py-3 px-4 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none transition bg-slate-50">
+                                            <button type="button" onclick="clearKioskSelection()" title="Limpiar"
+                                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">O selecciona empleado</label>
+                                        <select id="kioskEmployeeSelect" onchange="handleEmployeeSelect(this.value)"
+                                            class="w-full py-3.5 px-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-sm font-medium bg-white">
+                                            <option value="">-- Seleccionar trabajador --</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="identifiedEmployeeCard" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-base" id="empAvatar">--</div>
+                                        <div>
+                                            <div class="font-bold text-slate-900 text-base" id="empCardName">Nombre del Empleado</div>
+                                            <div class="text-xs text-slate-600">
+                                                No. <span id="empCardNum" class="font-mono font-semibold">000</span> · <span id="empCardRole">Puesto</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-[11px] uppercase font-semibold text-slate-500 block">Estado Actual</span>
+                                        <span id="empCardStatus" class="inline-block mt-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Fuera de turno</span>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2">
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">2. Selecciona el movimiento a registrar</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <button type="button" id="btn-ENTRADA" onclick="registerPunch('ENTRADA')" disabled
+                                            class="punch-btn group flex items-center justify-between p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/70 hover:bg-emerald-600 hover:border-emerald-600 text-emerald-950 hover:text-white transition shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg bg-emerald-600 group-hover:bg-white/20 text-white flex items-center justify-center text-lg">
+                                                    <i class="fa-solid fa-right-to-bracket"></i>
+                                                </div>
+                                                <div class="text-left">
+                                                    <div class="font-bold text-sm">Entrada Turno</div>
+                                                    <div class="text-[11px] opacity-80">Inicio de jornada laboral</div>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right opacity-50"></i>
+                                        </button>
+
+                                        <button type="button" id="btn-SALIDA_COMIDA" onclick="registerPunch('SALIDA_COMIDA')" disabled
+                                            class="punch-btn group flex items-center justify-between p-4 rounded-xl border-2 border-amber-200 bg-amber-50/70 hover:bg-amber-500 hover:border-amber-500 text-amber-950 hover:text-white transition shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg bg-amber-500 group-hover:bg-white/20 text-white flex items-center justify-center text-lg">
+                                                    <i class="fa-solid fa-utensils"></i>
+                                                </div>
+                                                <div class="text-left">
+                                                    <div class="font-bold text-sm">Salida a Comida</div>
+                                                    <div class="text-[11px] opacity-80">Inicio de descanso</div>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right opacity-50"></i>
+                                        </button>
+
+                                        <button type="button" id="btn-REGRESO_COMIDA" onclick="registerPunch('REGRESO_COMIDA')" disabled
+                                            class="punch-btn group flex items-center justify-between p-4 rounded-xl border-2 border-sky-200 bg-sky-50/70 hover:bg-sky-600 hover:border-sky-600 text-sky-950 hover:text-white transition shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg bg-sky-600 group-hover:bg-white/20 text-white flex items-center justify-center text-lg">
+                                                    <i class="fa-solid fa-mug-hot"></i>
+                                                </div>
+                                                <div class="text-left">
+                                                    <div class="font-bold text-sm">Regreso de Comida</div>
+                                                    <div class="text-[11px] opacity-80">Reanudación de labores</div>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right opacity-50"></i>
+                                        </button>
+
+                                        <button type="button" id="btn-SALIDA" onclick="registerPunch('SALIDA')" disabled
+                                            class="punch-btn group flex items-center justify-between p-4 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-600 hover:border-rose-600 text-rose-950 hover:text-white transition shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg bg-rose-600 group-hover:bg-white/20 text-white flex items-center justify-center text-lg">
+                                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                                </div>
+                                                <div class="text-left">
+                                                    <div class="font-bold text-sm">Salida Turno</div>
+                                                    <div class="text-[11px] opacity-80">Fin de jornada laboral</div>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right opacity-50"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-500">
+                            <i class="fa-solid fa-scale-balanced text-slate-400 mt-0.5"></i>
+                            <p>Cada checada genera un sello criptográfico <strong>SHA-256 encadenado</strong> y se sincroniza con tu nube Firebase.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs text-slate-500 font-medium">Plantilla Activa</div>
+                                <div class="text-2xl font-bold text-slate-900 mt-1" id="kpiTotalEmployees">0</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs text-slate-500 font-medium">En Turno Hoy</div>
+                                <div class="text-2xl font-bold text-emerald-600 mt-1" id="kpiActiveToday">0</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs text-slate-500 font-medium">Checadas Hoy</div>
+                                <div class="text-2xl font-bold text-blue-600 mt-1" id="kpiPunchesToday">0</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-list-check text-blue-600"></i> Últimas Checadas (Hoy)
+                                </h2>
+                                <button type="button" onclick="switchTab('logs')" class="text-xs font-semibold text-blue-600 hover:underline">Ver bitácora completa →</button>
+                            </div>
+                            <div id="recentPunchesList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA 2: BITÁCORA Y REPORTES STPS -->
+            <section id="view-logs" class="view-section hidden space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-grow">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Filtrar por Empleado</label>
+                                <select id="filterEmployee" onchange="renderLogsTable()"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="ALL">Todos los empleados</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+                                <input type="date" id="filterStartDate" onchange="renderLogsTable()"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha Fin</label>
+                                <input type="date" id="filterEndDate" onchange="renderLogsTable()"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="verifyAllHashes(true)"
+                                class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-shield-check text-emerald-600"></i> Auditar Integridad
+                            </button>
+                            <button type="button" onclick="rebuildHashChainForActiveCompany()"
+                                class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1.5 transition"
+                                title="Re-encadena cronológicamente los folios y sellos SHA-256 de la empresa activa">
+                                <i class="fa-solid fa-link"></i> Recalcular Cadena
+                            </button>
+                            <button type="button" onclick="exportCSV()"
+                                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar Crudo CSV
+                            </button>
+                            <button type="button" onclick="exportOfficialPDF()"
+                                class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-semibold flex items-center gap-2 transition shadow">
+                                <i class="fa-solid fa-file-pdf"></i> Generar Reporte Oficial PDF (STPS)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-business-time text-blue-600"></i> Resumen de Jornadas y Tiempo Efectivo en el Periodo
+                        </h3>
+                        <span class="text-xs text-slate-500">Descuenta automáticamente tiempo de comida registrado</span>
+                    </div>
+                    <div id="hoursSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm">Bitácora Cronológica Inmutable</h3>
+                            <p class="text-xs text-slate-500">Los registros están bloqueados contra edición de fecha/hora. Solo se admiten notas de incidencia auditables.</p>
+                        </div>
+                        <span class="text-xs font-mono bg-slate-200 text-slate-700 px-2.5 py-1 rounded-md" id="logsCountLabel">0 registros</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3 px-4 font-semibold">Folio</th>
+                                    <th class="py-3 px-4 font-semibold">Fecha y Hora Exacta</th>
+                                    <th class="py-3 px-4 font-semibold">Empleado</th>
+                                    <th class="py-3 px-4 font-semibold">Movimiento</th>
+                                    <th class="py-3 px-4 font-semibold">Sello SHA-256</th>
+                                    <th class="py-3 px-4 font-semibold">Integridad</th>
+                                    <th class="py-3 px-4 font-semibold">Observación / Incidencia</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA 3: GESTIÓN DE EMPLEADOS -->
+            <section id="view-employees" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Plantilla de Trabajadores</h2>
+                        <p class="text-xs text-slate-500">Empleados registrados exclusivamente bajo <strong id="empViewCompanyName" class="text-slate-700">-</strong>.</p>
+                    </div>
+                    <button type="button" onclick="openEmployeeModal()"
+                        class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 self-start sm:self-auto transition">
+                        <i class="fa-solid fa-user-plus"></i> Agregar Empleado
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3.5 px-4 font-semibold">No. Emp</th>
+                                    <th class="py-3.5 px-4 font-semibold">Nombre Completo</th>
+                                    <th class="py-3.5 px-4 font-semibold">Puesto / Área</th>
+                                    <th class="py-3.5 px-4 font-semibold">NSS / CURP</th>
+                                    <th class="py-3.5 px-4 font-semibold">PIN Checador</th>
+                                    <th class="py-3.5 px-4 font-semibold">Estatus</th>
+                                    <th class="py-3.5 px-4 font-semibold text-right">Acciones y Convenio STPS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA 4: GENERADOR DE CÓDIGOS QR POR EMPRESA -->
+            <section id="view-qrcodes" class="view-section hidden space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-qrcode text-blue-600"></i> Códigos QR Exclusivos por Empresa
+                            </h2>
+                            <p class="text-xs text-slate-600 mt-1 max-w-2xl">
+                                Cada empresa tiene su propio enlace y código QR (<code class="font-mono bg-slate-100 px-1 rounded">?empresa=ID</code>). Cuando un empleado escanea el QR de su empresa con su teléfono, la app queda <strong>fija exclusivamente</strong> en esa razón social y no muestra otras empresas.
+                            </p>
+                        </div>
+                        <button type="button" onclick="renderAllCompanyQRs()"
+                            class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 self-start transition">
+                            <i class="fa-solid fa-arrows-rotate"></i> Regenerar Todos los QRs
+                        </button>
+                    </div>
+                </div>
+
+                <div id="qrCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- VISTA 5: EMPRESAS, NUBE FIREBASE Y RESPALDO -->
+            <section id="view-companies" class="view-section hidden space-y-6">
+                <!-- Estado de Conexión a Firebase -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-cloud text-blue-600"></i> Nube Firebase Conectada (<span class="font-mono text-sm text-blue-700">checador-stps-nomina</span>)
+                            </h2>
+                            <p class="text-xs text-slate-600 mt-1 max-w-2xl">
+                                Tus credenciales de Firebase ya están integradas en el código. Todas las empresas, empleados y checadas se sincronizan automáticamente en Firestore y funcionan también sin conexión (Offline-First).
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="pushAllStateToCloud(true)"
+                                class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow transition">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Subir Empresas y Empleados a Nube
+                            </button>
+                            <button type="button" onclick="syncFromCloudNow(true)"
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow transition">
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Descargar Checadas de Nube
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seguridad y PIN de Administrador -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-user-lock text-blue-600"></i> Seguridad del Modo Teléfono / Kiosco
+                            </h2>
+                            <p class="text-xs text-slate-600 mt-1 max-w-2xl">
+                                Protege el acceso al Panel Administrativo con un PIN maestro de 4 dígitos (por defecto <code class="font-mono font-bold">0000</code>).
+                            </p>
+                        </div>
+                        <form onsubmit="updateAdminPin(event)" class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-700">PIN Admin:</label>
+                            <input type="text" id="adminPinSettingInput" maxlength="4" pattern="\d{4}" required
+                                class="w-24 text-center font-mono font-bold text-sm rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="submit"
+                                class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+                                Actualizar PIN
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Respaldo y Portabilidad -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-hard-drive text-blue-600"></i> Respaldo y Conservación Legal (Art. 804 LFT)
+                            </h2>
+                            <p class="text-xs text-slate-600 mt-1 max-w-2xl">
+                                Exporta periódicamente tu base de datos íntegra de todas tus empresas en formato JSON para resguardo externo.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" onclick="exportFullBackupJSON()"
+                                class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow transition">
+                                <i class="fa-solid fa-download text-blue-400"></i> Descargar Respaldo Completo (.JSON)
+                            </button>
+                            <label class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition">
+                                <i class="fa-solid fa-upload text-emerald-600"></i> Restaurar Respaldo (.JSON)
+                                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Empresas Configuradas -->
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-bold text-slate-800">Empresas Registradas (<span id="totalCompaniesCount">0</span>)</h3>
+                    <button type="button" onclick="openNewCompanyModal()"
+                        class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> Registrar Nueva Empresa
+                    </button>
+                </div>
+
+                <div id="companiesCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- =========================================================================
+         MODALES
+         ========================================================================= -->
+    <div id="adminPinModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 text-white rounded-3xl max-w-xs w-full p-6 shadow-2xl text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-base">Acceso Administrativo</h3>
+                <p class="text-xs text-slate-400 mt-1">Ingresa el PIN maestro (por defecto: <span class="font-mono text-blue-400 font-bold">0000</span>)</p>
+            </div>
+            <form onsubmit="verifyAdminPinSubmit(event)" class="space-y-3">
+                <input type="password" id="adminPinVerifyInput" maxlength="4" inputmode="numeric" placeholder="••••" required
+                    class="w-full text-center font-mono text-2xl tracking-[0.5em] font-bold py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-blue-500 focus:outline-none">
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('adminPinModal')"
+                        class="w-1/2 py-2.5 rounded-xl border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-800">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="w-1/2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+                        Entrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Empresa -->
+    <div id="companyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base" id="companyModalTitle">Registrar Nueva Empresa</h3>
+                <button type="button" onclick="closeModal('companyModal')" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="companyForm" onsubmit="saveCompany(event)" class="p-6 space-y-4">
+                <input type="hidden" id="compId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Razón Social o Nombre Comercial *</label>
+                    <input type="text" id="compName" required placeholder="Ej. Manufacturas del Bajío S.A. de C.V."
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">RFC *</label>
+                        <input type="text" id="compRfc" required maxlength="13" placeholder="MBA200101XYZ"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Registro Patronal IMSS</label>
+                        <input type="text" id="compImss" maxlength="15" placeholder="Y60-12345-10-8"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Domicilio Fiscal / Centro de Trabajo</label>
+                    <input type="text" id="compAddress" placeholder="Blvd. Adolfo López Mateos #1020, León, Gto."
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Turno / Jornada Base</label>
+                    <input type="text" id="compShift" required value="Diurna 09:00 - 18:00 (1 hr comida)"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <input type="checkbox" id="compHasLunch" checked class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <label for="compHasLunch" class="text-xs font-medium text-slate-700">
+                        Habilitar botones de <strong>Salida / Regreso de Comida</strong> en el checador de esta empresa
+                    </label>
+                </div>
+                <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('companyModal')"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow">
+                        Guardar Empresa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Empleado -->
+    <div id="employeeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base" id="employeeModalTitle">Registrar Trabajador</h3>
+                <button type="button" onclick="closeModal('employeeModal')" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="employeeForm" onsubmit="saveEmployee(event)" class="p-6 space-y-4">
+                <input type="hidden" id="empId">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">No. Empleado *</label>
+                        <input type="text" id="empNumber" required placeholder="001"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre Completo *</label>
+                        <input type="text" id="empName" required placeholder="Juan Pérez Ramírez"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Puesto / Departamento *</label>
+                        <input type="text" id="empRole" required placeholder="Auxiliar Administrativo"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">PIN Checador (4 dígitos) *</label>
+                        <input type="text" id="empPin" required maxlength="4" minlength="4" pattern="\d{4}" placeholder="1234"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">NSS (IMSS)</label>
+                        <input type="text" id="empNss" maxlength="11" placeholder="12345678901"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">CURP</label>
+                        <input type="text" id="empCurp" maxlength="18" placeholder="PERJ900101HGT..."
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <input type="checkbox" id="empActive" checked class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <label for="empActive" class="text-xs font-medium text-slate-700">
+                        Trabajador activo (habilitado para marcar en el checador)
+                    </label>
+                </div>
+                <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('employeeModal')"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow">
+                        Guardar Trabajador
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nota de Incidencia Auditable -->
+    <div id="noteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base">Agregar Nota de Incidencia Auditable</h3>
+                <button type="button" onclick="closeModal('noteModal')" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="saveAuditNote(event)" class="p-6 space-y-4">
+                <input type="hidden" id="noteLogId">
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
+                    <div><strong>Folio:</strong> <span id="noteLogFolio" class="font-mono"></span></div>
+                    <div><strong>Registro Original:</strong> <span id="noteLogSummary"></span></div>
+                    <div class="text-[11px] text-slate-500 pt-1">
+                        <i class="fa-solid fa-lock text-amber-600"></i> La fecha, hora y hash SHA-256 originales permanecen intactos.
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Aclaración / Justificación</label>
+                    <textarea id="noteText" rows="3" required placeholder="Escribe la observación..."
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('noteModal')"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+                        Anexar Nota
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor de Notificaciones Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- =========================================================================
+         CONECTOR FIREBASE SDK (MODULAR) CON TUS CREDENCIALES YA INTEGRADO
+         ========================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            deleteDoc,
+            getDocs,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBSEw9Y9sJWq0yC55OTwyfvV7q-6ZIFQZk",
+            authDomain: "checador-stps-nomina.firebaseapp.com",
+            projectId: "checador-stps-nomina",
+            storageBucket: "checador-stps-nomina.firebasestorage.app",
+            messagingSenderId: "567223881743",
+            appId: "1:567223881743:web:95598e46e3cd3afacf537a",
+            measurementId: "G-M730D87WB7"
+        };
+
+        try {
+            const fbApp = initializeApp(firebaseConfig);
+            const db = getFirestore(fbApp);
+
+            window.FirebaseBridge = {
+                ready: true,
+                db,
+                async syncCompanyMeta(company) {
+                    if (!company || !company.id) return;
+                    const ref = doc(db, "companies", company.id);
+                    await setDoc(ref, {
+                        id: company.id,
+                        name: company.name,
+                        rfc: company.rfc,
+                        imss: company.imss || '',
+                        address: company.address || '',
+                        shift: company.shift || '',
+                        hasLunch: company.hasLunch !== false,
+                        employees: Array.isArray(company.employees) ? company.employees : [],
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                },
+                async deleteCompanyDoc(companyId) {
+                    if (!companyId) return;
+                    const logsSnap = await getDocs(collection(db, "companies", companyId, "logs"));
+                    for (const logDoc of logsSnap.docs) {
+                        await deleteDoc(doc(db, "companies", companyId, "logs", logDoc.id));
+                    }
+                    await deleteDoc(doc(db, "companies", companyId));
+                },
+                async pushPunchLog(companyId, logEntry) {
+                    if (!companyId || !logEntry || !logEntry.id) return;
+                    const ref = doc(db, "companies", companyId, "logs", logEntry.id);
+                    await setDoc(ref, logEntry, { merge: true });
+                },
+                async pullAllFromCloud() {
+                    const snap = await getDocs(collection(db, "companies"));
+                    const cloudCompanies = [];
+                    for (const docSnap of snap.docs) {
+                        const data = docSnap.data() || {};
+                        const logsSnap = await getDocs(collection(db, "companies", docSnap.id, "logs"));
+                        const logs = logsSnap.docs.map(d => d.data());
+                        cloudCompanies.push({
+                            ...data,
+                            id: data.id || docSnap.id,
+                            employees: Array.isArray(data.employees) ? data.employees : [],
+                            logs
+                        });
+                    }
+                    return cloudCompanies;
+                },
+                listenCompanyLogs(companyId, onUpdate) {
+                    if (!companyId) return null;
+                    return onSnapshot(collection(db, "companies", companyId, "logs"), (snapshot) => {
+                        const logs = snapshot.docs.map(d => d.data());
+                        onUpdate(logs);
+                    }, (err) => {
+                        console.warn("Listener Firestore pausado/error:", err?.message || err);
+                    });
+                }
+            };
+
+            if (typeof window.onFirebaseBridgeReady === 'function') {
+                window.onFirebaseBridgeReady();
+            }
+        } catch (err) {
+            console.error("Error inicializando Firebase:", err);
+            if (typeof window.onFirebaseBridgeError === 'function') {
+                window.onFirebaseBridgeError(err);
+            }
+        }
+    </script>
+
+    <!-- =========================================================================
+         LÓGICA PRINCIPAL DE LA APLICACIÓN
+         ========================================================================= -->
+    <script>
+        const STORAGE_KEY = 'stps_attendance_multicompany_v1';
+        const OUTBOX_STORAGE_KEY = 'stps_offline_outbox_v1';
+        const CACHE_STORAGE_KEY = 'stps_offline_company_cache_v1';
+
+        let isOnline = navigator.onLine;
+        let appState = null;
+        let currentIdentifiedEmployee = null;
+        let mobilePinBuffer = '';
+        let mobileIdentifiedEmployee = null;
+        let receiptCountdownTimer = null;
+        let lastKnownGps = null;
+        let lockedCompanyIdFromUrl = null;
+        let activeUnsubscribeLogs = null;
+
+        function canUseCloud() {
+            return Boolean(window.FirebaseBridge && window.FirebaseBridge.ready && navigator.onLine);
+        }
+
+        function updateCloudIndicatorUI(status = 'connected') {
+            const badgeText = document.getElementById('cloudBadgeText');
+            const liveInd = document.getElementById('firebaseLiveIndicator');
+            if (!navigator.onLine) {
+                if (badgeText) badgeText.textContent = 'Modo Offline · Guardado Local';
+                if (liveInd) {
+                    liveInd.className = 'flex items-center gap-1.5 font-medium text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full';
+                    liveInd.innerHTML = '<i class="fa-solid fa-wifi"></i> Sin Conexión (Local)';
+                }
+                return;
+            }
+            if (status === 'error') {
+                if (badgeText) badgeText.textContent = 'Respaldo Local Activo · Revisar Nube';
+                if (liveInd) {
+                    liveInd.className = 'flex items-center gap-1.5 font-medium text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full';
+                    liveInd.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Nube con Advertencia';
+                }
+                return;
+            }
+            if (badgeText) badgeText.textContent = 'Nube Firebase Conectada · STPS';
+            if (liveInd) {
+                liveInd.className = 'flex items-center gap-1.5 font-medium text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full';
+                liveInd.innerHTML = '<i class="fa-solid fa-cloud"></i> Firebase Conectado';
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-900 border-emerald-500 text-emerald-100',
+                error: 'bg-rose-900 border-rose-500 text-rose-100',
+                warning: 'bg-amber-900 border-amber-500 text-amber-100',
+                info: 'bg-slate-900 border-blue-500 text-slate-100'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-blue-400'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast-enter pointer-events-auto border-l-4 ${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-xl flex items-start gap-3 text-xs font-medium`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-base mt-0.5 shrink-0"></i>
+                <div class="flex-1 leading-relaxed">${escapeHtml(message)}</div>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function getDefaultState() {
+            return {
+                adminPin: '0000',
+                activeCompanyId: 'comp_1',
+                companies: [
+                    {
+                        id: 'comp_1',
+                        name: 'Comercializadora del Bajío S.A. de C.V.',
+                        rfc: 'CBA2103158A1',
+                        imss: 'Y60-44821-10-9',
+                        address: 'Blvd. Adolfo López Mateos #2450, León, Gto.',
+                        shift: 'Diurna 09:00 - 18:00 (1 hr comida)',
+                        hasLunch: true,
+                        employees: [
+                            { id: 'emp_101', number: '001', name: 'Carlos Mendoza Torres', role: 'Supervisor de Operaciones', pin: '1111', nss: '34189023412', curp: 'METC910412HGTNNR01', active: true },
+                            { id: 'emp_102', number: '002', name: 'Ana Sofía Hernández Ruiz', role: 'Contabilidad y Nómina', pin: '2222', nss: '34192847510', curp: 'HERA950823MGTLRN04', active: true },
+                            { id: 'emp_103', number: '003', name: 'Luis Fernando Gómez Díaz', role: 'Almacén e Inventarios', pin: '3333', nss: '34175612904', curp: 'GODL891102HGTZSL09', active: true }
+                        ],
+                        logs: []
+                    },
+                    {
+                        id: 'comp_2',
+                        name: 'Servicios Técnicos y Logística León S. de R.L.',
+                        rfc: 'STL220910K42',
+                        imss: 'Y60-99104-10-4',
+                        address: 'Carr. León-Silao Km 6.5, Parque Industrial, Gto.',
+                        shift: 'Matutina 08:00 - 16:00 (Jornada corrida)',
+                        hasLunch: false,
+                        employees: [
+                            { id: 'emp_201', number: '101', name: 'Roberto Ramírez Silva', role: 'Técnico de Mantenimiento', pin: '4444', nss: '34201199834', curp: 'RASR880214HGTMRN02', active: true },
+                            { id: 'emp_202', number: '102', name: 'Mariana López Vázquez', role: 'Coordinadora de Rutas', pin: '5555', nss: '34210045678', curp: 'LOVM940619MGTJSL07', active: true }
+                        ],
+                        logs: []
+                    }
+                ]
+            };
+        }
+
+        function normalizeCompany(comp, fallbackIdx = 0) {
+            return {
+                id: comp?.id || `comp_${fallbackIdx + 1}`,
+                name: comp?.name || 'Empresa sin nombre',
+                rfc: (comp?.rfc || 'XAXX010101000').toUpperCase(),
+                imss: comp?.imss || '',
+                address: comp?.address || '',
+                shift: comp?.shift || 'Diurna 09:00 - 18:00',
+                hasLunch: comp?.hasLunch !== false,
+                employees: Array.isArray(comp?.employees) ? comp.employees : [],
+                logs: Array.isArray(comp?.logs) ? comp.logs : []
+            };
+        }
+
+        function cacheCompanyEmployees(company) {
+            if (!company) return;
+            try {
+                const cache = JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || '{}');
+                cache[company.id] = {
+                    id: company.id,
+                    name: company.name,
+                    hasLunch: company.hasLunch !== false,
+                    employees: company.employees || [],
+                    updatedAt: new Date().toISOString()
+                };
+                localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(cache));
+            } catch (e) {}
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const initial = getDefaultState();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed.companies) || parsed.companies.length === 0) {
+                    const initial = getDefaultState();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                parsed.companies = parsed.companies.map((c, idx) => normalizeCompany(c, idx));
+                if (!/^\d{4}$/.test(String(parsed.adminPin || ''))) parsed.adminPin = '0000';
+                if (!parsed.companies.some(c => c.id === parsed.activeCompanyId)) {
+                    parsed.activeCompanyId = parsed.companies[0].id;
+                }
+                return parsed;
+            } catch (e) {
+                return getDefaultState();
+            }
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                const activeComp = getActiveCompany();
+                if (activeComp) cacheCompanyEmployees(activeComp);
+            } catch (e) {
+                showToast('No se pudo guardar el estado local.', 'error');
+            }
+        }
+
+        function getActiveCompany() {
+            if (!appState || !Array.isArray(appState.companies) || appState.companies.length === 0) return null;
+            if (lockedCompanyIdFromUrl) {
+                const locked = appState.companies.find(c => c.id === lockedCompanyIdFromUrl);
+                if (locked) return locked;
+            }
+            return appState.companies.find(c => c.id === appState.activeCompanyId) || appState.companies[0];
+        }
+
+        function sortLogsChronologically(logs) {
+            return [...(logs || [])].sort((a, b) => {
+                const fA = Number(a.folio) || 0;
+                const fB = Number(b.folio) || 0;
+                if (fA !== fB) return fA - fB;
+                return new Date(a.timestampISO) - new Date(b.timestampISO);
+            });
+        }
+
+        function mergeLogsIntoCompany(company, incomingLogs) {
+            if (!company || !Array.isArray(incomingLogs)) return false;
+            let changed = false;
+
+            incomingLogs.forEach(inLog => {
+                if (!inLog || !inLog.id) return;
+                const idx = company.logs.findIndex(l => l.id === inLog.id);
+                if (idx === -1) {
+                    company.logs.push(inLog);
+                    changed = true;
+                } else {
+                    const localLog = company.logs[idx];
+                    const localNotesCount = Array.isArray(localLog.notes) ? localLog.notes.length : 0;
+                    const incomingNotesCount = Array.isArray(inLog.notes) ? inLog.notes.length : 0;
+                    if (incomingNotesCount > localNotesCount) {
+                        company.logs[idx] = { ...localLog, notes: inLog.notes };
+                        changed = true;
+                    }
+                    if (localLog.offlineQueued && !inLog.offlineQueued) {
+                        company.logs[idx] = { ...localLog, ...inLog };
+                        changed = true;
+                    }
+                }
+            });
+
+            if (changed) {
+                company.logs = sortLogsChronologically(company.logs);
+            }
+            return changed;
+        }
+
+        /* =====================================================================
+           SINCRONIZACIÓN EN LA NUBE (FIREBASE FIRESTORE)
+           ===================================================================== */
+        window.onFirebaseBridgeReady = async function () {
+            updateCloudIndicatorUI('connected');
+            await syncFromCloudNow(false);
+            if (navigator.onLine) {
+                await flushOfflineOutbox(false);
+            }
+            subscribeActiveCompanyLogs();
+        };
+
+        window.onFirebaseBridgeError = function () {
+            updateCloudIndicatorUI('error');
+        };
+
+        function subscribeActiveCompanyLogs() {
+            if (!window.FirebaseBridge || !window.FirebaseBridge.ready) return;
+            const company = getActiveCompany();
+            if (!company) return;
+
+            if (typeof activeUnsubscribeLogs === 'function') {
+                activeUnsubscribeLogs();
+                activeUnsubscribeLogs = null;
+            }
+
+            activeUnsubscribeLogs = window.FirebaseBridge.listenCompanyLogs(company.id, (cloudLogs) => {
+                if (!Array.isArray(cloudLogs)) return;
+                const merged = mergeLogsIntoCompany(company, cloudLogs);
+                if (merged) {
+                    saveAppState();
+                    renderAll();
+                }
+            });
+        }
+
+        async function pushAllStateToCloud(showFeedback = false) {
+            if (!canUseCloud()) {
+                if (showFeedback) showToast('Sin conexión o Firebase aún cargando.', 'warning');
+                return;
+            }
+            try {
+                for (const comp of appState.companies) {
+                    await window.FirebaseBridge.syncCompanyMeta(comp);
+                    for (const log of comp.logs) {
+                        await window.FirebaseBridge.pushPunchLog(comp.id, log);
+                    }
+                }
+                updateCloudIndicatorUI('connected');
+                if (showFeedback) showToast('Todas las empresas, empleados y bitácoras se subieron a Firebase.', 'success');
+            } catch (e) {
+                updateCloudIndicatorUI('error');
+                if (showFeedback) showToast('Error al subir a Firestore: revisa reglas de prueba en Firebase.', 'error');
+            }
+        }
+
+        async function syncFromCloudNow(showFeedback = false) {
+            if (!canUseCloud()) {
+                updateCloudIndicatorUI();
+                if (showFeedback) showToast('Sin conexión a internet para sincronizar.', 'warning');
+                return;
+            }
+            try {
+                const cloudCompanies = await window.FirebaseBridge.pullAllFromCloud();
+                if (cloudCompanies.length === 0) {
+                    await pushAllStateToCloud(false);
+                    if (showFeedback) showToast('Base inicial sincronizada con Firebase.', 'success');
+                    return;
+                }
+
+                cloudCompanies.forEach((rawComp, idx) => {
+                    const cComp = normalizeCompany(rawComp, idx);
+                    const localComp = appState.companies.find(c => c.id === cComp.id);
+                    if (!localComp) {
+                        cComp.logs = sortLogsChronologically(cComp.logs);
+                        appState.companies.push(cComp);
+                    } else {
+                        localComp.name = rawComp.name || localComp.name;
+                        localComp.rfc = rawComp.rfc ? rawComp.rfc.toUpperCase() : localComp.rfc;
+                        localComp.imss = rawComp.imss ?? localComp.imss;
+                        localComp.address = rawComp.address ?? localComp.address;
+                        localComp.shift = rawComp.shift || localComp.shift;
+                        localComp.hasLunch = rawComp.hasLunch !== undefined ? Boolean(rawComp.hasLunch) : localComp.hasLunch;
+                        if (Array.isArray(rawComp.employees) && rawComp.employees.length > 0) {
+                            localComp.employees = rawComp.employees;
+                        }
+                        if (Array.isArray(cComp.logs)) {
+                            mergeLogsIntoCompany(localComp, cComp.logs);
+                        }
+                    }
+                });
+
+                updateCloudIndicatorUI('connected');
+                saveAppState();
+                renderAll();
+                if (showFeedback) showToast('Datos sincronizados en tiempo real desde Firebase.', 'success');
+            } catch (e) {
+                updateCloudIndicatorUI('error');
+                if (showFeedback) showToast('No se pudo leer Firestore. Verifica que la base esté creada en modo prueba.', 'error');
+            }
+        }
+
+        async function computeSHA256(message) {
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(message);
+                const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let hash = 2166136261;
+            for (let i = 0; i < message.length; i++) {
+                hash ^= message.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return (hash >>> 0).toString(16).padStart(8, '0').repeat(8);
+        }
+
+        /* =====================================================================
+           COLA OFFLINE Y SINCRONIZACIÓN AUTOMÁTICA
+           ===================================================================== */
+        function getOfflineOutbox() {
+            try {
+                const q = JSON.parse(localStorage.getItem(OUTBOX_STORAGE_KEY) || '[]');
+                return Array.isArray(q) ? q : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveOfflineOutbox(queue) {
+            try { localStorage.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(queue)); } catch (e) {}
+        }
+
+        function enqueueOfflinePunch(companyId, logEntry) {
+            const queue = getOfflineOutbox();
+            if (!queue.some(item => item.logEntry && item.logEntry.id === logEntry.id)) {
+                queue.push({ companyId, logEntry, queuedAt: new Date().toISOString() });
+                saveOfflineOutbox(queue);
+            }
+            updateOfflineStatusUI();
+        }
+
+        async function flushOfflineOutbox(showFeedback = false) {
+            const queue = getOfflineOutbox();
+            if (queue.length === 0) {
+                updateOfflineStatusUI();
+                if (showFeedback) showToast('No hay checadas pendientes por sincronizar.', 'info');
+                return;
+            }
+            if (!navigator.onLine) {
+                updateOfflineStatusUI();
+                if (showFeedback) showToast('Aún sin conexión a internet. Se enviará al reconectar.', 'warning');
+                return;
+            }
+
+            let syncedCount = 0;
+            const remaining = [];
+            const nowIso = new Date().toISOString();
+
+            for (const item of queue) {
+                const comp = appState.companies.find(c => c.id === item.companyId);
+                const updatedLog = {
+                    ...item.logEntry,
+                    syncedAtISO: nowIso,
+                    offlineQueued: false
+                };
+
+                let pushed = true;
+                if (window.FirebaseBridge && window.FirebaseBridge.ready) {
+                    try {
+                        await window.FirebaseBridge.pushPunchLog(item.companyId, updatedLog);
+                    } catch (e) {
+                        pushed = false;
+                    }
+                }
+
+                if (pushed) {
+                    if (comp) {
+                        const idx = comp.logs.findIndex(l => l.id === updatedLog.id);
+                        if (idx === -1) comp.logs.push(updatedLog);
+                        else comp.logs[idx] = updatedLog;
+                        comp.logs = sortLogsChronologically(comp.logs);
+                    }
+                    syncedCount++;
+                } else {
+                    remaining.push(item);
+                }
+            }
+
+            saveAppState();
+            saveOfflineOutbox(remaining);
+            updateOfflineStatusUI();
+            renderAll();
+
+            if (syncedCount > 0) {
+                showToast(`Sincronizadas ${syncedCount} checada(s) pendientes con la nube Firebase.`, 'success');
+            } else if (showFeedback && remaining.length > 0) {
+                showToast('No se pudieron enviar las checadas pendientes en este momento.', 'warning');
+            }
+        }
+
+        function switchCompany(companyId) {
+            if (!appState || lockedCompanyIdFromUrl) return;
+            const found = appState.companies.find(c => c.id === companyId);
+            if (!found) return;
+            appState.activeCompanyId = found.id;
+            saveAppState();
+            clearKioskSelection();
+            resetMobileTerminal();
+            subscribeActiveCompanyLogs();
+            renderAll();
+            showToast(`Empresa activa: ${found.name}`, 'info');
+        }
+
+        function switchToMobileKiosk() {
+            document.getElementById('adminDashboardShell').classList.add('hidden');
+            document.getElementById('adminDashboardShell').classList.remove('flex');
+            document.getElementById('mobileKioskShell').classList.remove('hidden');
+            resetMobileTerminal();
+            renderCompanySwitchers();
+            updateOfflineStatusUI();
+        }
+
+        function requestAdminAccess() {
+            document.getElementById('adminPinVerifyInput').value = '';
+            openModal('adminPinModal');
+            setTimeout(() => document.getElementById('adminPinVerifyInput').focus(), 100);
+        }
+
+        function verifyAdminPinSubmit(event) {
+            event.preventDefault();
+            const entered = document.getElementById('adminPinVerifyInput').value.trim();
+            if (entered === (appState.adminPin || '0000')) {
+                closeModal('adminPinModal');
+                document.getElementById('mobileKioskShell').classList.add('hidden');
+                document.getElementById('adminDashboardShell').classList.remove('hidden');
+                document.getElementById('adminDashboardShell').classList.add('flex');
+                renderAll();
+                showToast('Acceso administrativo concedido.', 'success');
+            } else {
+                showToast('PIN de administrador incorrecto.', 'error');
+                document.getElementById('adminPinVerifyInput').value = '';
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const targetView = document.getElementById(`view-${tabName}`);
+            if (targetView) targetView.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) activeBtn.classList.add('tab-active');
+
+            if (tabName === 'logs') renderLogsTable();
+            if (tabName === 'employees') renderEmployeesTable();
+            if (tabName === 'qrcodes') renderAllCompanyQRs();
+            if (tabName === 'companies') renderCompaniesGrid();
+        }
+
+        function updateClocks() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const timeStr = now.toLocaleTimeString('es-MX', { hour12: false });
+
+            const liveDate = document.getElementById('liveDate');
+            const liveClock = document.getElementById('liveClock');
+            if (liveDate) liveDate.textContent = dateStr;
+            if (liveClock) liveClock.textContent = timeStr;
+
+            const mobDate = document.getElementById('mobileLiveDate');
+            const mobClock = document.getElementById('mobileLiveClock');
+            if (mobDate) mobDate.textContent = dateStr;
+            if (mobClock) mobClock.textContent = timeStr;
+        }
+
+        function updateOfflineStatusUI() {
+            const banner = document.getElementById('kioskOfflineBanner');
+            const title = document.getElementById('kioskOfflineTitle');
+            const sub = document.getElementById('kioskOfflineSub');
+            const syncBtn = document.getElementById('btnManualSyncOutbox');
+            if (!banner) return;
+
+            const pendingCount = getOfflineOutbox().length;
+            updateCloudIndicatorUI();
+
+            if (!navigator.onLine || pendingCount > 0) {
+                banner.classList.remove('hidden');
+                if (!navigator.onLine) {
+                    title.textContent = pendingCount > 0
+                        ? `Sin conexión · ${pendingCount} checada(s) guardada(s) localmente`
+                        : 'Sin conexión a internet (Modo Offline)';
+                    sub.textContent = 'Puedes seguir checando con tu PIN; se enviará al volver la señal.';
+                    syncBtn.classList.add('hidden');
+                } else {
+                    title.textContent = `${pendingCount} checada(s) lista(s) para sincronizar`;
+                    sub.textContent = 'Conexión detectada. Puedes sincronizar ahora o automáticamente.';
+                    syncBtn.classList.remove('hidden');
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function pressMobileDigit(digit) {
+            if (mobilePinBuffer.length >= 4) return;
+            mobilePinBuffer += String(digit);
+            updateMobilePinDots();
+            document.getElementById('mobilePinError').textContent = '';
+
+            if (mobilePinBuffer.length === 4) {
+                validateMobilePin(mobilePinBuffer);
+            }
+        }
+
+        function backspaceMobilePin() {
+            if (mobilePinBuffer.length === 0) return;
+            mobilePinBuffer = mobilePinBuffer.slice(0, -1);
+            updateMobilePinDots();
+            document.getElementById('mobilePinError').textContent = '';
+        }
+
+        function clearMobilePin() {
+            mobilePinBuffer = '';
+            updateMobilePinDots();
+            document.getElementById('mobilePinError').textContent = '';
+        }
+
+        function updateMobilePinDots() {
+            const dots = document.querySelectorAll('#pinDotsContainer .pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < mobilePinBuffer.length) {
+                    dot.classList.add('bg-blue-500', 'border-blue-400', 'scale-110');
+                    dot.classList.remove('bg-slate-800', 'border-slate-600');
+                } else {
+                    dot.classList.remove('bg-blue-500', 'border-blue-400', 'scale-110');
+                    dot.classList.add('bg-slate-800', 'border-slate-600');
+                }
+            });
+        }
+
+        function validateMobilePin(pin) {
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const emp = company.employees.find(e => e.active && e.pin === pin);
+            if (!emp) {
+                document.getElementById('mobilePinError').textContent = 'PIN no encontrado en esta empresa';
+                playConfirmBeep(false);
+                setTimeout(() => {
+                    mobilePinBuffer = '';
+                    updateMobilePinDots();
+                }, 450);
+                return;
+            }
+
+            mobileIdentifiedEmployee = emp;
+            renderMobileActionScreen(company, emp);
+        }
+
+        function getLocalDayKey(dateObj) {
+            const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+            if (Number.isNaN(d.getTime())) return '';
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getTodayDateString() {
+            return getLocalDayKey(new Date());
+        }
+
+        function getEmployeeTodayLogs(company, employeeId) {
+            const todayStr = getTodayDateString();
+            return company.logs.filter(log => {
+                if (log.employeeId !== employeeId) return false;
+                return getLocalDayKey(log.timestampISO) === todayStr;
+            }).sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+        }
+
+        function applyShiftButtonStates(lastLog, hasLunch, btns) {
+            const { btnEntrada, btnSalidaComida, btnRegresoComida, btnSalida } = btns;
+            btnSalidaComida.classList.toggle('hidden', !hasLunch);
+            btnRegresoComida.classList.toggle('hidden', !hasLunch);
+
+            btnEntrada.disabled = false;
+            btnSalidaComida.disabled = true;
+            btnRegresoComida.disabled = true;
+            btnSalida.disabled = true;
+
+            if (!lastLog) {
+                btnEntrada.disabled = false;
+            } else if (lastLog.type === 'ENTRADA') {
+                btnEntrada.disabled = true;
+                if (hasLunch) btnSalidaComida.disabled = false;
+                btnSalida.disabled = false;
+            } else if (lastLog.type === 'SALIDA_COMIDA') {
+                btnEntrada.disabled = true;
+                btnRegresoComida.disabled = false;
+            } else if (lastLog.type === 'REGRESO_COMIDA') {
+                btnEntrada.disabled = true;
+                btnSalida.disabled = false;
+            } else if (lastLog.type === 'SALIDA') {
+                btnEntrada.disabled = false;
+            }
+        }
+
+        function renderMobileActionScreen(company, emp) {
+            document.getElementById('mobilePinPadScreen').classList.add('hidden');
+            document.getElementById('mobileReceiptScreen').classList.add('hidden');
+            document.getElementById('mobileActionScreen').classList.remove('hidden');
+
+            const initials = emp.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'EM';
+            document.getElementById('mobEmpAvatar').textContent = initials;
+            document.getElementById('mobEmpName').textContent = emp.name;
+            document.getElementById('mobEmpNum').textContent = emp.number;
+            document.getElementById('mobEmpRole').textContent = emp.role || 'Operativo';
+
+            const todayLogs = getEmployeeTodayLogs(company, emp.id);
+            const lastLog = todayLogs[todayLogs.length - 1] || null;
+            const hasLunch = company.hasLunch !== false;
+
+            const statusBadge = document.getElementById('mobEmpStatusBadge');
+            let statusText = 'Sin registro hoy';
+            let badgeClass = 'bg-slate-800 text-slate-300';
+
+            if (lastLog) {
+                if (lastLog.type === 'ENTRADA' || lastLog.type === 'REGRESO_COMIDA') {
+                    statusText = 'En turno laboral';
+                    badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else if (lastLog.type === 'SALIDA_COMIDA') {
+                    statusText = 'En horario de comida';
+                    badgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                } else if (lastLog.type === 'SALIDA') {
+                    statusText = 'Jornada finalizada';
+                    badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
+                }
+            }
+            statusBadge.textContent = statusText;
+            statusBadge.className = `font-bold px-2.5 py-1 rounded-full text-xs ${badgeClass}`;
+
+            applyShiftButtonStates(lastLog, hasLunch, {
+                btnEntrada: document.getElementById('mob-btn-ENTRADA'),
+                btnSalidaComida: document.getElementById('mob-btn-SALIDA_COMIDA'),
+                btnRegresoComida: document.getElementById('mob-btn-REGRESO_COMIDA'),
+                btnSalida: document.getElementById('mob-btn-SALIDA')
+            });
+
+            const timelineEl = document.getElementById('mobEmpTodayTimeline');
+            if (todayLogs.length === 0) {
+                timelineEl.innerHTML = '<span>Aún no hay movimientos registrados hoy.</span>';
+            } else {
+                const labels = { ENTRADA: 'Entrada', SALIDA_COMIDA: 'Salida Comida', REGRESO_COMIDA: 'Regreso Comida', SALIDA: 'Salida' };
+                timelineEl.innerHTML = `<div class="font-semibold text-slate-300 mb-1">Registros de hoy:</div>` +
+                    todayLogs.map(l => {
+                        const t = new Date(l.timestampISO).toLocaleTimeString('es-MX', { hour12: false });
+                        return `<div class="flex justify-between py-0.5"><span>${labels[l.type] || escapeHtml(l.type)}</span><span class="font-mono text-slate-200">${t}</span></div>`;
+                    }).join('');
+            }
+        }
+
+        function resetMobileTerminal() {
+            if (receiptCountdownTimer) {
+                clearInterval(receiptCountdownTimer);
+                receiptCountdownTimer = null;
+            }
+            mobilePinBuffer = '';
+            mobileIdentifiedEmployee = null;
+            updateMobilePinDots();
+            document.getElementById('mobilePinError').textContent = '';
+            document.getElementById('mobileActionScreen').classList.add('hidden');
+            document.getElementById('mobileReceiptScreen').classList.add('hidden');
+            document.getElementById('mobilePinPadScreen').classList.remove('hidden');
+        }
+
+        function togglePinHint() {
+            const box = document.getElementById('mobilePinHintBox');
+            const company = getActiveCompany();
+            if (!box || !company) return;
+
+            if (!box.classList.contains('hidden')) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const activeEmps = company.employees.filter(e => e.active);
+            if (activeEmps.length === 0) {
+                box.innerHTML = '<div class="text-slate-400">No hay empleados activos en esta empresa.</div>';
+            } else {
+                box.innerHTML = activeEmps.map(e =>
+                    `<div class="flex justify-between"><span>${escapeHtml(e.name)}</span><span class="font-mono font-bold text-blue-400">PIN: ${escapeHtml(e.pin)}</span></div>`
+                ).join('');
+            }
+            box.classList.remove('hidden');
+        }
+
+        function playConfirmBeep(success = true) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = success ? 880 : 240;
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                osc.start();
+                osc.stop(ctx.currentTime + (success ? 0.14 : 0.25));
+            } catch (e) {}
+        }
+
+        function captureGeolocationSilent() {
+            if (!('geolocation' in navigator)) return;
+            try {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => { lastKnownGps = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`; },
+                    () => {},
+                    { enableHighAccuracy: false, timeout: 2500, maximumAge: 60000 }
+                );
+            } catch (e) {}
+        }
+
+        async function createChainedPunchLog(company, emp, type, originLabel) {
+            const ordered = sortLogsChronologically(company.logs);
+            const prevLog = ordered.length > 0 ? ordered[ordered.length - 1] : null;
+            const prevHash = prevLog ? prevLog.hash : 'GENESIS_BLOCK_STPS_MEXICO_LFT';
+            const nextFolio = ordered.length > 0 ? Math.max(...ordered.map(l => Number(l.folio) || 0)) + 1 : 1;
+
+            const now = new Date();
+            const timestampISO = now.toISOString();
+            const payload = `${company.id}|${nextFolio}|${emp.id}|${type}|${timestampISO}|${prevHash}`;
+            const hash = await computeSHA256(payload);
+
+            const offlineMode = !navigator.onLine;
+            return {
+                now,
+                log: {
+                    id: `log_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+                    folio: nextFolio,
+                    employeeId: emp.id,
+                    employeeNumber: emp.number,
+                    employeeName: emp.name,
+                    type,
+                    timestampISO,
+                    deviceTimestampISO: timestampISO,
+                    syncedAtISO: offlineMode ? null : timestampISO,
+                    offlineQueued: offlineMode,
+                    gps: lastKnownGps || originLabel,
+                    prevHash,
+                    hash,
+                    notes: []
+                }
+            };
+        }
+
+        async function registerMobilePunch(type) {
+            const company = getActiveCompany();
+            const emp = mobileIdentifiedEmployee;
+            if (!company || !emp) return;
+
+            captureGeolocationSilent();
+            const { now, log: newLog } = await createChainedPunchLog(company, emp, type, 'Móvil sin GPS');
+
+            company.logs.push(newLog);
+            company.logs = sortLogsChronologically(company.logs);
+
+            if (newLog.offlineQueued) {
+                enqueueOfflinePunch(company.id, newLog);
+            } else if (window.FirebaseBridge && window.FirebaseBridge.ready) {
+                try {
+                    await window.FirebaseBridge.pushPunchLog(company.id, newLog);
+                    updateCloudIndicatorUI('connected');
+                } catch (e) {
+                    newLog.offlineQueued = true;
+                    newLog.syncedAtISO = null;
+                    enqueueOfflinePunch(company.id, newLog);
+                    updateCloudIndicatorUI('error');
+                }
+            }
+
+            saveAppState();
+            renderKioskDashboard();
+            playConfirmBeep(true);
+
+            const movementTitles = {
+                ENTRADA: 'ENTRADA DE TURNO REGISTRADA',
+                SALIDA_COMIDA: 'SALIDA A COMIDA REGISTRADA',
+                REGRESO_COMIDA: 'REGRESO DE COMIDA REGISTRADO',
+                SALIDA: 'SALIDA DE TURNO REGISTRADA'
+            };
+
+            document.getElementById('mobileActionScreen').classList.add('hidden');
+            document.getElementById('mobileReceiptScreen').classList.remove('hidden');
+            document.getElementById('recMovementType').textContent = movementTitles[type] || type;
+            document.getElementById('recEmpName').textContent = emp.name;
+            document.getElementById('recTimestamp').textContent = now.toLocaleTimeString('es-MX', { hour12: false });
+            document.getElementById('recDate').textContent = now.toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('recFolio').textContent = `#${String(newLog.folio).padStart(5, '0')}`;
+            document.getElementById('recHash').textContent = `${newLog.hash.substring(0, 18)}...`;
+            document.getElementById('recGpsStatus').textContent = newLog.offlineQueued
+                ? 'Guardado Offline en teléfono · Se enviará al conectar'
+                : 'Sincronizado en tiempo real con Nube Firebase';
+
+            let secondsLeft = 4;
+            const countdownEl = document.getElementById('recCountdown');
+            countdownEl.textContent = secondsLeft;
+            if (receiptCountdownTimer) clearInterval(receiptCountdownTimer);
+            receiptCountdownTimer = setInterval(() => {
+                secondsLeft -= 1;
+                if (countdownEl) countdownEl.textContent = Math.max(0, secondsLeft);
+                if (secondsLeft <= 0) resetMobileTerminal();
+            }, 1000);
+        }
+
+        function clearKioskSelection() {
+            currentIdentifiedEmployee = null;
+            const pinInput = document.getElementById('kioskPinInput');
+            const sel = document.getElementById('kioskEmployeeSelect');
+            if (pinInput) pinInput.value = '';
+            if (sel) sel.value = '';
+            const card = document.getElementById('identifiedEmployeeCard');
+            if (card) card.classList.add('hidden');
+            document.querySelectorAll('.punch-btn').forEach(btn => { btn.disabled = true; });
+        }
+
+        function handlePinInput(pin) {
+            const company = getActiveCompany();
+            if (!company) return;
+            const cleanPin = (pin || '').trim();
+            if (cleanPin.length < 4) {
+                currentIdentifiedEmployee = null;
+                document.getElementById('identifiedEmployeeCard').classList.add('hidden');
+                document.querySelectorAll('.punch-btn').forEach(btn => (btn.disabled = true));
+                return;
+            }
+            const emp = company.employees.find(e => e.active && e.pin === cleanPin);
+            if (!emp) {
+                showToast('PIN no válido o trabajador inactivo en esta empresa.', 'warning');
+                return;
+            }
+            document.getElementById('kioskEmployeeSelect').value = emp.id;
+            setDesktopIdentifiedEmployee(company, emp);
+        }
+
+        function handleEmployeeSelect(empId) {
+            const company = getActiveCompany();
+            if (!company) return;
+            if (!empId) { clearKioskSelection(); return; }
+            const emp = company.employees.find(e => e.id === empId && e.active);
+            if (!emp) return;
+            document.getElementById('kioskPinInput').value = emp.pin;
+            setDesktopIdentifiedEmployee(company, emp);
+        }
+
+        function setDesktopIdentifiedEmployee(company, emp) {
+            currentIdentifiedEmployee = emp;
+            const card = document.getElementById('identifiedEmployeeCard');
+            card.classList.remove('hidden');
+
+            const initials = emp.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'EM';
+            document.getElementById('empAvatar').textContent = initials;
+            document.getElementById('empCardName').textContent = emp.name;
+            document.getElementById('empCardNum').textContent = emp.number;
+            document.getElementById('empCardRole').textContent = emp.role || 'Operativo';
+
+            const todayLogs = getEmployeeTodayLogs(company, emp.id);
+            const lastLog = todayLogs[todayLogs.length - 1] || null;
+            const hasLunch = company.hasLunch !== false;
+
+            const statusEl = document.getElementById('empCardStatus');
+            if (!lastLog) {
+                statusEl.textContent = 'Sin registro hoy';
+                statusEl.className = 'inline-block mt-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+            } else if (lastLog.type === 'ENTRADA' || lastLog.type === 'REGRESO_COMIDA') {
+                statusEl.textContent = 'En turno';
+                statusEl.className = 'inline-block mt-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+            } else if (lastLog.type === 'SALIDA_COMIDA') {
+                statusEl.textContent = 'En comida';
+                statusEl.className = 'inline-block mt-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+            } else {
+                statusEl.textContent = 'Turno cerrado';
+                statusEl.className = 'inline-block mt-0.5 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+            }
+
+            applyShiftButtonStates(lastLog, hasLunch, {
+                btnEntrada: document.getElementById('btn-ENTRADA'),
+                btnSalidaComida: document.getElementById('btn-SALIDA_COMIDA'),
+                btnRegresoComida: document.getElementById('btn-REGRESO_COMIDA'),
+                btnSalida: document.getElementById('btn-SALIDA')
+            });
+        }
+
+        async function registerPunch(type) {
+            const company = getActiveCompany();
+            const emp = currentIdentifiedEmployee;
+            if (!company || !emp) {
+                showToast('Primero identifica a un trabajador por PIN o selección.', 'warning');
+                return;
+            }
+
+            captureGeolocationSilent();
+            const { log: newLog } = await createChainedPunchLog(company, emp, type, 'Terminal Escritorio');
+
+            company.logs.push(newLog);
+            company.logs = sortLogsChronologically(company.logs);
+
+            if (newLog.offlineQueued) {
+                enqueueOfflinePunch(company.id, newLog);
+            } else if (window.FirebaseBridge && window.FirebaseBridge.ready) {
+                try {
+                    await window.FirebaseBridge.pushPunchLog(company.id, newLog);
+                    updateCloudIndicatorUI('connected');
+                } catch (e) {
+                    newLog.offlineQueued = true;
+                    newLog.syncedAtISO = null;
+                    enqueueOfflinePunch(company.id, newLog);
+                    updateCloudIndicatorUI('error');
+                }
+            }
+
+            saveAppState();
+            playConfirmBeep(true);
+            showToast(`Checada ${type.replace('_', ' ')} registrada para ${emp.name} (Folio #${String(newLog.folio).padStart(5, '0')}).`, 'success');
+            clearKioskSelection();
+            renderKioskDashboard();
+        }
+
+        function renderKioskDashboard() {
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const activeEmps = company.employees.filter(e => e.active);
+            const todayStr = getTodayDateString();
+            const todayLogs = company.logs.filter(l => getLocalDayKey(l.timestampISO) === todayStr);
+
+            let inShiftCount = 0;
+            activeEmps.forEach(emp => {
+                const empLogs = todayLogs
+                    .filter(l => l.employeeId === emp.id)
+                    .sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+                const last = empLogs[empLogs.length - 1];
+                if (last && (last.type === 'ENTRADA' || last.type === 'REGRESO_COMIDA')) inShiftCount++;
+            });
+
+            const kpiEmp = document.getElementById('kpiTotalEmployees');
+            const kpiAct = document.getElementById('kpiActiveToday');
+            const kpiPun = document.getElementById('kpiPunchesToday');
+            if (kpiEmp) kpiEmp.textContent = activeEmps.length;
+            if (kpiAct) kpiAct.textContent = inShiftCount;
+            if (kpiPun) kpiPun.textContent = todayLogs.length;
+
+            const listEl = document.getElementById('recentPunchesList');
+            if (!listEl) return;
+
+            const recent = [...company.logs]
+                .sort((a, b) => new Date(b.timestampISO) - new Date(a.timestampISO))
+                .slice(0, 10);
+
+            if (recent.length === 0) {
+                listEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">Aún no hay checadas registradas en esta empresa.</div>';
+                return;
+            }
+
+            const badgeMap = {
+                ENTRADA: { label: 'Entrada', cls: 'bg-emerald-100 text-emerald-800' },
+                SALIDA_COMIDA: { label: 'Salida Comida', cls: 'bg-amber-100 text-amber-800' },
+                REGRESO_COMIDA: { label: 'Regreso Comida', cls: 'bg-sky-100 text-sky-800' },
+                SALIDA: { label: 'Salida', cls: 'bg-rose-100 text-rose-800' }
+            };
+
+            listEl.innerHTML = recent.map(log => {
+                const dt = new Date(log.timestampISO);
+                const timeStr = dt.toLocaleTimeString('es-MX', { hour12: false });
+                const b = badgeMap[log.type] || { label: log.type, cls: 'bg-slate-100 text-slate-700' };
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-slate-100/70 transition">
+                        <div class="min-w-0 pr-2">
+                            <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(log.employeeName)}</div>
+                            <div class="text-[11px] text-slate-500 font-mono">Folio #${String(log.folio).padStart(5, '0')} · ${dt.toLocaleDateString('es-MX')} ${timeStr}</div>
+                        </div>
+                        <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${b.cls}">${escapeHtml(b.label)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateLogFilters(company) {
+            const empSel = document.getElementById('filterEmployee');
+            if (!empSel || !company) return;
+            const prevVal = empSel.value;
+            empSel.innerHTML = `<option value="ALL">Todos los empleados</option>` +
+                company.employees.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.number)} - ${escapeHtml(e.name)}</option>`).join('');
+            if (prevVal && Array.from(empSel.options).some(o => o.value === prevVal)) empSel.value = prevVal;
+
+            const startInp = document.getElementById('filterStartDate');
+            const endInp = document.getElementById('filterEndDate');
+            const todayStr = getTodayDateString();
+            if (startInp && !startInp.value) {
+                const d = new Date();
+                d.setDate(d.getDate() - 15);
+                startInp.value = getLocalDayKey(d);
+            }
+            if (endInp && !endInp.value) endInp.value = todayStr;
+        }
+
+        function getFilteredLogs(company) {
+            if (!company) return [];
+            const empFilter = document.getElementById('filterEmployee')?.value || 'ALL';
+            const startDate = document.getElementById('filterStartDate')?.value || '';
+            const endDate = document.getElementById('filterEndDate')?.value || '';
+
+            return company.logs
+                .filter(log => {
+                    if (empFilter !== 'ALL' && log.employeeId !== empFilter) return false;
+                    const dayStr = getLocalDayKey(log.timestampISO);
+                    if (!dayStr) return false;
+                    if (startDate && dayStr < startDate) return false;
+                    if (endDate && dayStr > endDate) return false;
+                    return true;
+                })
+                .sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+        }
+
+        async function verifyAllHashes(showAlert = false) {
+            const company = getActiveCompany();
+            const badge = document.getElementById('chainStatusBadge');
+            if (!company) return true;
+
+            const ordered = sortLogsChronologically(company.logs);
+            let valid = true;
+            let expectedPrev = 'GENESIS_BLOCK_STPS_MEXICO_LFT';
+
+            for (const log of ordered) {
+                const payload = `${company.id}|${log.folio}|${log.employeeId}|${log.type}|${log.timestampISO}|${log.prevHash}`;
+                const expectedHash = await computeSHA256(payload);
+                if (log.prevHash !== expectedPrev || log.hash !== expectedHash) {
+                    valid = false;
+                    break;
+                }
+                expectedPrev = log.hash;
+            }
+
+            if (badge) {
+                if (valid) {
+                    badge.className = 'flex items-center gap-1.5 font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full';
+                    badge.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Cadena Criptográfica Verificada';
+                } else {
+                    badge.className = 'flex items-center gap-1.5 font-medium text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full';
+                    badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Alteración Detectada en Cadena';
+                }
+            }
+
+            if (showAlert) {
+                if (valid) showToast(`Auditoría exitosa: los ${ordered.length} registros de ${company.name} conservan integridad SHA-256.`, 'success');
+                else showToast('¡Alerta de integridad! Se detectó discrepancia en el encadenamiento SHA-256.', 'error');
+            }
+            return valid;
+        }
+
+        async function rebuildHashChainForActiveCompany() {
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const ordered = [...company.logs].sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+            let prevHash = 'GENESIS_BLOCK_STPS_MEXICO_LFT';
+
+            for (let i = 0; i < ordered.length; i++) {
+                const log = ordered[i];
+                log.folio = i + 1;
+                log.prevHash = prevHash;
+                const payload = `${company.id}|${log.folio}|${log.employeeId}|${log.type}|${log.timestampISO}|${log.prevHash}`;
+                log.hash = await computeSHA256(payload);
+                prevHash = log.hash;
+
+                if (canUseCloud()) {
+                    window.FirebaseBridge.pushPunchLog(company.id, log).catch(() => {});
+                }
+            }
+
+            company.logs = ordered;
+            saveAppState();
+            await verifyAllHashes(true);
+            renderLogsTable();
+            renderKioskDashboard();
+        }
+
+        function calculateHoursSummary(company, filteredLogs) {
+            const grid = document.getElementById('hoursSummaryGrid');
+            if (!grid || !company) return;
+
+            const byEmp = {};
+            filteredLogs.forEach(log => {
+                if (!byEmp[log.employeeId]) byEmp[log.employeeId] = { name: log.employeeName, number: log.employeeNumber, logs: [] };
+                byEmp[log.employeeId].logs.push(log);
+            });
+
+            const entries = Object.values(byEmp);
+            if (entries.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-xs text-slate-400 py-3">Sin movimientos en el rango seleccionado para calcular horas.</div>';
+                return;
+            }
+
+            grid.innerHTML = entries.map(item => {
+                const dayGroups = {};
+                item.logs.forEach(l => {
+                    const key = getLocalDayKey(l.timestampISO);
+                    if (!key) return;
+                    if (!dayGroups[key]) dayGroups[key] = [];
+                    dayGroups[key].push(l);
+                });
+
+                let totalWorkedMs = 0;
+                Object.values(dayGroups).forEach(dayLogs => {
+                    dayLogs.sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+                    const entrada = dayLogs.find(x => x.type === 'ENTRADA');
+                    const salida = [...dayLogs].reverse().find(x => x.type === 'SALIDA');
+                    const salCom = dayLogs.find(x => x.type === 'SALIDA_COMIDA');
+                    const regCom = dayLogs.find(x => x.type === 'REGRESO_COMIDA');
+
+                    if (entrada && salida) {
+                        const startMs = new Date(entrada.timestampISO).getTime();
+                        let endMs = new Date(salida.timestampISO).getTime();
+                        if (endMs < startMs) endMs += 24 * 60 * 60 * 1000;
+                        let span = endMs - startMs;
+
+                        if (salCom && regCom) {
+                            const lunchStart = new Date(salCom.timestampISO).getTime();
+                            let lunchEnd = new Date(regCom.timestampISO).getTime();
+                            if (lunchEnd < lunchStart) lunchEnd += 24 * 60 * 60 * 1000;
+                            const lunchMs = lunchEnd - lunchStart;
+                            if (lunchMs > 0 && lunchMs < span) span -= lunchMs;
+                        }
+                        if (span > 0) totalWorkedMs += span;
+                    }
+                });
+
+                const hours = (totalWorkedMs / (1000 * 60 * 60)).toFixed(2);
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                        <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+                        <div class="text-[11px] text-slate-500 font-mono">No. ${escapeHtml(item.number)} · ${item.logs.length} marcas</div>
+                        <div class="text-lg font-mono font-extrabold text-blue-700 mt-1.5">${hours} hrs</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLogsTable() {
+            const company = getActiveCompany();
+            const tbody = document.getElementById('logsTableBody');
+            const countLabel = document.getElementById('logsCountLabel');
+            if (!company || !tbody) return;
+
+            const logs = getFilteredLogs(company);
+            if (countLabel) countLabel.textContent = `${logs.length} registro(s)`;
+            calculateHoursSummary(company, logs);
+
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">No hay registros en el periodo o filtro seleccionado.</td></tr>`;
+                return;
+            }
+
+            const typeLabels = {
+                ENTRADA: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Entrada Turno</span>',
+                SALIDA_COMIDA: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Salida Comida</span>',
+                REGRESO_COMIDA: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Regreso Comida</span>',
+                SALIDA: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Salida Turno</span>'
+            };
+
+            tbody.innerHTML = logs.map(log => {
+                const dt = new Date(log.timestampISO);
+                const notesHtml = Array.isArray(log.notes) && log.notes.length > 0
+                    ? log.notes.map(n => `<div class="text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-2 py-1 mt-1">${escapeHtml(n.text)}</div>`).join('')
+                    : '';
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition align-top">
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-slate-700">#${String(log.folio).padStart(5, '0')}</td>
+                        <td class="py-3 px-4 font-mono text-xs text-slate-800 whitespace-nowrap">
+                            <div>${dt.toLocaleDateString('es-MX')}</div>
+                            <div class="font-bold">${dt.toLocaleTimeString('es-MX', { hour12: false })}</div>
+                            <div class="text-[10px] text-slate-400">${escapeHtml(log.gps || '')}</div>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="font-semibold text-slate-900 text-xs">${escapeHtml(log.employeeName)}</div>
+                            <div class="text-[11px] text-slate-500 font-mono">No. ${escapeHtml(log.employeeNumber)}</div>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap">${typeLabels[log.type] || escapeHtml(log.type)}</td>
+                        <td class="py-3 px-4 font-mono text-[11px] text-slate-500 max-w-[150px] truncate" title="${escapeHtml(log.hash)}">${escapeHtml(log.hash)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                <i class="fa-solid fa-lock text-[10px]"></i> Sellado
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <button type="button" onclick="openNoteModal('${escapeHtml(log.id)}')"
+                                class="text-blue-600 hover:underline font-medium text-[11px] inline-flex items-center gap-1">
+                                <i class="fa-solid fa-comment-medical"></i> + Nota
+                            </button>
+                            ${notesHtml}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openNoteModal(logId) {
+            const company = getActiveCompany();
+            if (!company) return;
+            const log = company.logs.find(l => l.id === logId);
+            if (!log) return;
+
+            document.getElementById('noteLogId').value = log.id;
+            document.getElementById('noteLogFolio').textContent = `#${String(log.folio).padStart(5, '0')}`;
+            document.getElementById('noteLogSummary').textContent = `${log.employeeName} · ${log.type} · ${new Date(log.timestampISO).toLocaleString('es-MX')}`;
+            document.getElementById('noteText').value = '';
+            openModal('noteModal');
+        }
+
+        function saveAuditNote(event) {
+            event.preventDefault();
+            const company = getActiveCompany();
+            if (!company) return;
+            const logId = document.getElementById('noteLogId').value;
+            const text = document.getElementById('noteText').value.trim();
+            if (!text) return;
+
+            const log = company.logs.find(l => l.id === logId);
+            if (!log) return;
+
+            if (!Array.isArray(log.notes)) log.notes = [];
+            log.notes.push({ text, createdAt: new Date().toISOString() });
+
+            if (canUseCloud()) {
+                window.FirebaseBridge.pushPunchLog(company.id, log).catch(() => {});
+            }
+            saveAppState();
+            closeModal('noteModal');
+            renderLogsTable();
+            showToast('Nota administrativa anexada sin alterar el registro original.', 'success');
+        }
+
+        function exportCSV() {
+            const company = getActiveCompany();
+            if (!company) return;
+            const logs = getFilteredLogs(company);
+            if (logs.length === 0) { showToast('No hay registros para exportar en CSV.', 'warning'); return; }
+
+            const headers = ['Folio', 'Empresa', 'RFC', 'NoEmpleado', 'Empleado', 'Movimiento', 'FechaHoraISO', 'GPS', 'PrevHash', 'HashSHA256', 'Notas'];
+            const rows = logs.map(l => {
+                const notesStr = Array.isArray(l.notes) ? l.notes.map(n => n.text).join(' | ') : '';
+                return [l.folio, company.name, company.rfc, l.employeeNumber, l.employeeName, l.type, l.timestampISO, l.gps || '', l.prevHash, l.hash, notesStr]
+                    .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
+            });
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bitacora_stps_${company.rfc}_${getTodayDateString()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Archivo CSV crudo exportado correctamente.', 'success');
+        }
+
+        async function exportOfficialPDF() {
+            const company = getActiveCompany();
+            if (!company) return;
+            const logs = getFilteredLogs(company);
+            if (logs.length === 0) { showToast('No hay registros en el rango seleccionado para generar el PDF.', 'warning'); return; }
+            if (!window.jspdf || !window.jspdf.jsPDF) { showToast('Librería jsPDF no disponible.', 'error'); return; }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+
+            doc.setFillColor(19, 50, 43);
+            doc.rect(0, 0, pageWidth, 68, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(15);
+            doc.setFont('helvetica', 'bold');
+            doc.text('REPORTE OFICIAL DE CONTROL DE ASISTENCIA — CUMPLIMIENTO STPS / LFT', 36, 28);
+
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Razón Social: ${company.name}   |   RFC: ${company.rfc}   |   Reg. Patronal IMSS: ${company.imss || 'N/A'}`, 36, 46);
+            doc.text(`Jornada Base: ${company.shift}   |   Generado: ${new Date().toLocaleString('es-MX')}`, 36, 60);
+
+            const tableRows = logs.map(l => {
+                const dt = new Date(l.timestampISO);
+                return [
+                    `#${String(l.folio).padStart(5, '0')}`,
+                    `${dt.toLocaleDateString('es-MX')} ${dt.toLocaleTimeString('es-MX', { hour12: false })}`,
+                    `${l.employeeNumber} - ${l.employeeName}`,
+                    l.type.replace('_', ' '),
+                    l.gps || 'N/A',
+                    `${String(l.hash).substring(0, 16)}...`
+                ];
+            });
+
+            doc.autoTable({
+                startY: 82,
+                head: [['Folio', 'Fecha y Hora', 'Trabajador', 'Movimiento', 'Ubicación / Origen', 'Sello SHA-256']],
+                body: tableRows,
+                styles: { fontSize: 8.5, cellPadding: 5 },
+                headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] },
+                alternateRowStyles: { fillColor: [248, 250, 252] },
+                margin: { bottom: 48 }
+            });
+
+            const docDigest = await computeSHA256(JSON.stringify(logs.map(x => x.hash)));
+            const totalPages = doc.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+                doc.setPage(p);
+                doc.setTextColor(30, 41, 59);
+                doc.setFontSize(8);
+                doc.text(`Huella Criptográfica Maestra del Reporte (SHA-256): ${docDigest}`, 36, pageHeight - 26);
+                doc.text(`Documento no editable (Art. 804 LFT) · Página ${p} de ${totalPages}`, 36, pageHeight - 14);
+            }
+
+            doc.save(`reporte_stps_${company.rfc}_${getTodayDateString()}.pdf`);
+            showToast('Reporte Oficial PDF generado correctamente.', 'success');
+        }
+
+        function renderEmployeesTable() {
+            const company = getActiveCompany();
+            const tbody = document.getElementById('employeesTableBody');
+            const titleName = document.getElementById('empViewCompanyName');
+            if (!company || !tbody) return;
+            if (titleName) titleName.textContent = company.name;
+
+            if (!Array.isArray(company.employees) || company.employees.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">No hay trabajadores registrados en esta empresa.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = company.employees.map(emp => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-4 font-mono text-xs font-bold text-slate-700">${escapeHtml(emp.number)}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(emp.name)}</td>
+                    <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(emp.role || '-')}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-600">
+                        <div>NSS: ${escapeHtml(emp.nss || 'N/A')}</div>
+                        <div class="text-[11px] text-slate-400">${escapeHtml(emp.curp || '')}</div>
+                    </td>
+                    <td class="py-3 px-4 font-mono text-xs font-bold text-blue-700">${escapeHtml(emp.pin)}</td>
+                    <td class="py-3 px-4">
+                        ${emp.active
+                            ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Activo</span>'
+                            : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">Baja / Inactivo</span>'}
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+                        <button type="button" onclick="downloadEmployeeConsentPDF('${escapeHtml(emp.id)}')" title="Descargar Convenio de Aceptación STPS"
+                            class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
+                            <i class="fa-solid fa-file-signature"></i> Convenio
+                        </button>
+                        <button type="button" onclick="openEmployeeModal('${escapeHtml(emp.id)}')" title="Editar trabajador"
+                            class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openEmployeeModal(empId = null) {
+            const company = getActiveCompany();
+            if (!company) return;
+
+            document.getElementById('employeeForm').reset();
+            document.getElementById('empId').value = '';
+            document.getElementById('empActive').checked = true;
+
+            if (empId) {
+                const emp = company.employees.find(e => e.id === empId);
+                if (!emp) return;
+                document.getElementById('employeeModalTitle').textContent = 'Editar Trabajador';
+                document.getElementById('empId').value = emp.id;
+                document.getElementById('empNumber').value = emp.number;
+                document.getElementById('empName').value = emp.name;
+                document.getElementById('empRole').value = emp.role || '';
+                document.getElementById('empPin').value = emp.pin;
+                document.getElementById('empNss').value = emp.nss || '';
+                document.getElementById('empCurp').value = emp.curp || '';
+                document.getElementById('empActive').checked = !!emp.active;
+            } else {
+                document.getElementById('employeeModalTitle').textContent = 'Registrar Trabajador';
+                document.getElementById('empNumber').value = String(company.employees.length + 1).padStart(3, '0');
+            }
+
+            openModal('employeeModal');
+        }
+
+        function saveEmployee(event) {
+            event.preventDefault();
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const id = document.getElementById('empId').value;
+            const number = document.getElementById('empNumber').value.trim();
+            const name = document.getElementById('empName').value.trim();
+            const role = document.getElementById('empRole').value.trim();
+            const pin = document.getElementById('empPin').value.trim();
+            const nss = document.getElementById('empNss').value.trim();
+            const curp = document.getElementById('empCurp').value.trim().toUpperCase();
+            const active = document.getElementById('empActive').checked;
+
+            if (!/^\d{4}$/.test(pin)) { showToast('El PIN debe contener exactamente 4 dígitos numéricos.', 'error'); return; }
+
+            const duplicatePin = company.employees.find(e => e.pin === pin && e.id !== id);
+            if (duplicatePin) { showToast(`El PIN ${pin} ya está asignado a ${duplicatePin.name} en esta empresa.`, 'error'); return; }
+
+            if (id) {
+                const idx = company.employees.findIndex(e => e.id === id);
+                if (idx !== -1) company.employees[idx] = { ...company.employees[idx], number, name, role, pin, nss, curp, active };
+                showToast('Datos del trabajador actualizados.', 'success');
+            } else {
+                company.employees.push({ id: `emp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`, number, name, role, pin, nss, curp, active });
+                showToast('Trabajador agregado a la plantilla.', 'success');
+            }
+
+            if (canUseCloud()) {
+                window.FirebaseBridge.syncCompanyMeta(company).catch(() => {});
+            }
+            saveAppState();
+            closeModal('employeeModal');
+            renderAll();
+        }
+
+        function downloadEmployeeConsentPDF(empId) {
+            const company = getActiveCompany();
+            if (!company || !window.jspdf || !window.jspdf.jsPDF) { showToast('No se pudo inicializar el generador de PDF.', 'error'); return; }
+            const emp = company.employees.find(e => e.id === empId);
+            if (!emp) return;
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('CONVENIO DE ACEPTACIÓN DE SISTEMA ELECTRÓNICO DE ASISTENCIA', 48, 64);
+
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            const bodyText = [
+                `En la ciudad de León, Guanajuato, a ${new Date().toLocaleDateString('es-MX')}, por una parte ${company.name} (RFC: ${company.rfc}, Reg. Patronal: ${company.imss || 'N/A'}), en lo sucesivo "EL PATRÓN", y por la otra ${emp.name} (No. Empleado: ${emp.number}, NSS: ${emp.nss || 'N/A'}, CURP: ${emp.curp || 'N/A'}), en lo sucesivo "EL TRABAJADOR", convienen en sujetar el registro de asistencia y puntualidad a las siguientes cláusulas:`,
+                `PRIMERA.- EL TRABAJADOR acepta registrar electrónicamente el inicio y conclusión de su jornada laboral (así como, en su caso, los periodos de comida/descanso correspondientes a la jornada "${company.shift}") mediante su clave personal (PIN) asignada en el sistema de control de asistencia.`,
+                `SEGUNDA.- Ambos reconocen que los registros generados cuentan con sello criptográfico de trazabilidad e integridad para efectos de control interno y cumplimiento ante la Secretaría del Trabajo y Previsión Social (STPS) y la Ley Federal del Trabajo.`,
+                `TERCERA.- EL TRABAJADOR se obliga a mantener confidencial su PIN personal y a reportar de inmediato cualquier incidencia o falla de registro a la administración.`
+            ];
+
+            let y = 100;
+            bodyText.forEach(paragraph => {
+                const lines = doc.splitTextToSize(paragraph, 515);
+                doc.text(lines, 48, y);
+                y += lines.length * 15 + 12;
+            });
+
+            y += 45;
+            doc.line(65, y, 255, y);
+            doc.line(340, y, 530, y);
+            doc.text('EL TRABAJADOR', 120, y + 15);
+            doc.text(emp.name, 95, y + 29);
+            doc.text('POR EL PATRÓN / REPRESENTANTE', 365, y + 15);
+            doc.text(company.name, 355, y + 29);
+
+            doc.save(`convenio_stps_${company.rfc}_${emp.number}.pdf`);
+            showToast(`Convenio STPS generado para ${emp.name}.`, 'success');
+        }
+
+        /* =====================================================================
+           GENERADOR DE CÓDIGOS QR POR EMPRESA (20+ EMPRESAS)
+           ===================================================================== */
+        function getCompanyKioskUrl(companyId) {
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            return `${baseUrl}?empresa=${encodeURIComponent(companyId)}`;
+        }
+
+        function copyCompanyLink(companyId) {
+            const url = getCompanyKioskUrl(companyId);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('Enlace exclusivo de empresa copiado al portapapeles.', 'success');
+                }).catch(() => {
+                    showToast('No se pudo copiar automáticamente el enlace.', 'warning');
+                });
+            }
+        }
+
+        function renderAllCompanyQRs() {
+            const grid = document.getElementById('qrCardsGrid');
+            if (!grid || !appState) return;
+
+            grid.innerHTML = appState.companies.map(comp => {
+                const kioskUrl = getCompanyKioskUrl(comp.id);
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col items-center text-center space-y-3">
+                        <div class="w-full">
+                            <span class="text-[10px] font-mono uppercase font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                                ${escapeHtml(comp.rfc)}
+                            </span>
+                            <h4 class="font-bold text-slate-900 text-sm mt-2 line-clamp-2">${escapeHtml(comp.name)}</h4>
+                        </div>
+                        <div id="qr_box_${escapeHtml(comp.id)}" class="p-3 bg-white border-2 border-slate-200 rounded-2xl flex items-center justify-center min-h-[168px] min-w-[168px]"></div>
+                        <div class="w-full text-[11px] font-mono text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 truncate" title="${escapeHtml(kioskUrl)}">
+                            ${escapeHtml(kioskUrl)}
+                        </div>
+                        <div class="w-full flex gap-2 pt-1">
+                            <button type="button" onclick="copyCompanyLink('${escapeHtml(comp.id)}')"
+                                class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-copy"></i> Copiar Enlace
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof QRCode !== 'undefined') {
+                appState.companies.forEach(comp => {
+                    const container = document.getElementById(`qr_box_${comp.id}`);
+                    if (container) {
+                        container.innerHTML = '';
+                        new QRCode(container, {
+                            text: getCompanyKioskUrl(comp.id),
+                            width: 144,
+                            height: 144,
+                            colorDark: "#0f172a",
+                            colorLight: "#ffffff",
+                            correctLevel: QRCode.CorrectLevel.M
+                        });
+                    }
+                });
+            }
+        }
+
+        function renderCompanySwitchers() {
+            if (!appState || !Array.isArray(appState.companies)) return;
+            const active = getActiveCompany();
+            const optionsHtml = appState.companies.map(c =>
+                `<option value="${escapeHtml(c.id)}" ${active && c.id === active.id ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.rfc)})</option>`
+            ).join('');
+
+            const adminSel = document.getElementById('adminCompanySwitcher');
+            const mobSel = document.getElementById('mobileCompanySwitcher');
+            const lockBadge = document.getElementById('kioskLockBadge');
+            const lockedNameEl = document.getElementById('mobileLockedCompanyName');
+
+            if (adminSel) adminSel.innerHTML = optionsHtml;
+            if (mobSel) {
+                mobSel.innerHTML = optionsHtml;
+                if (lockedCompanyIdFromUrl && active) {
+                    mobSel.classList.add('hidden');
+                    if (lockBadge) lockBadge.classList.remove('hidden');
+                    if (lockedNameEl) {
+                        lockedNameEl.textContent = active.name;
+                        lockedNameEl.classList.remove('hidden');
+                    }
+                } else {
+                    mobSel.classList.remove('hidden');
+                    if (lockBadge) lockBadge.classList.add('hidden');
+                    if (lockedNameEl) lockedNameEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderBannerAndCounts() {
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const bName = document.getElementById('bannerCompanyName');
+            const bRfc = document.getElementById('bannerCompanyRfc');
+            const bImss = document.getElementById('bannerCompanyImss');
+            const bShift = document.getElementById('bannerCompanyShift');
+            const navCount = document.getElementById('navEmpCount');
+
+            if (bName) bName.textContent = company.name;
+            if (bRfc) bRfc.textContent = company.rfc;
+            if (bImss) bImss.textContent = company.imss || 'N/A';
+            if (bShift) bShift.textContent = company.shift;
+            if (navCount) navCount.textContent = company.employees.filter(e => e.active).length;
+
+            const kEmpSel = document.getElementById('kioskEmployeeSelect');
+            if (kEmpSel) {
+                const currentVal = kEmpSel.value;
+                kEmpSel.innerHTML = `<option value="">-- Seleccionar trabajador --</option>` +
+                    company.employees.filter(e => e.active).map(e =>
+                        `<option value="${escapeHtml(e.id)}">${escapeHtml(e.number)} - ${escapeHtml(e.name)}</option>`
+                    ).join('');
+                if (currentVal && Array.from(kEmpSel.options).some(o => o.value === currentVal)) {
+                    kEmpSel.value = currentVal;
+                }
+            }
+        }
+
+        function renderCompaniesGrid() {
+            const grid = document.getElementById('companiesCardsGrid');
+            const adminPinInp = document.getElementById('adminPinSettingInput');
+            const totalEl = document.getElementById('totalCompaniesCount');
+            if (adminPinInp && appState) adminPinInp.value = appState.adminPin || '0000';
+            if (totalEl && appState) totalEl.textContent = appState.companies.length;
+            if (!grid || !appState) return;
+
+            const active = getActiveCompany();
+            grid.innerHTML = appState.companies.map(comp => {
+                const isActive = active && comp.id === active.id;
+                const activeEmpCount = comp.employees.filter(e => e.active).length;
+                return `
+                    <div class="bg-white rounded-2xl border ${isActive ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(comp.name)}</h4>
+                                ${isActive ? '<span class="shrink-0 text-[10px] font-bold uppercase bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Activa</span>' : ''}
+                            </div>
+                            <div class="mt-2 space-y-1 text-xs text-slate-600 font-mono">
+                                <div>RFC: <strong>${escapeHtml(comp.rfc)}</strong></div>
+                                <div>IMSS: ${escapeHtml(comp.imss || 'N/A')}</div>
+                            </div>
+                            <div class="mt-2 text-xs text-slate-500">${escapeHtml(comp.shift)}</div>
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                                <span><i class="fa-solid fa-users text-slate-400 mr-1"></i> ${activeEmpCount} activos</span>
+                                <span><i class="fa-solid fa-clock-rotate-left text-slate-400 mr-1"></i> ${comp.logs.length} marcas</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" onclick="switchCompany('${escapeHtml(comp.id)}')"
+                                class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold ${isActive ? 'bg-slate-100 text-slate-600' : 'bg-blue-600 hover:bg-blue-700 text-white'} transition">
+                                ${isActive ? 'Seleccionada' : 'Activar Empresa'}
+                            </button>
+                            <button type="button" onclick="openEditCompanyModal('${escapeHtml(comp.id)}')" title="Editar empresa"
+                                class="py-2 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deleteCompany('${escapeHtml(comp.id)}')" title="Eliminar empresa"
+                                class="py-2 px-3 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openNewCompanyModal() {
+            document.getElementById('companyForm').reset();
+            document.getElementById('compId').value = '';
+            document.getElementById('compHasLunch').checked = true;
+            document.getElementById('companyModalTitle').textContent = 'Registrar Nueva Empresa';
+            openModal('companyModal');
+        }
+
+        function openEditCompanyModal(compId) {
+            const comp = appState.companies.find(c => c.id === compId);
+            if (!comp) return;
+            document.getElementById('companyModalTitle').textContent = 'Editar Empresa';
+            document.getElementById('compId').value = comp.id;
+            document.getElementById('compName').value = comp.name;
+            document.getElementById('compRfc').value = comp.rfc;
+            document.getElementById('compImss').value = comp.imss || '';
+            document.getElementById('compAddress').value = comp.address || '';
+            document.getElementById('compShift').value = comp.shift || '';
+            document.getElementById('compHasLunch').checked = comp.hasLunch !== false;
+            openModal('companyModal');
+        }
+
+        function saveCompany(event) {
+            event.preventDefault();
+            const id = document.getElementById('compId').value;
+            const name = document.getElementById('compName').value.trim();
+            const rfc = document.getElementById('compRfc').value.trim().toUpperCase();
+            const imss = document.getElementById('compImss').value.trim().toUpperCase();
+            const address = document.getElementById('compAddress').value.trim();
+            const shift = document.getElementById('compShift').value.trim();
+            const hasLunch = document.getElementById('compHasLunch').checked;
+
+            let savedComp = null;
+            if (id) {
+                const idx = appState.companies.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    appState.companies[idx] = { ...appState.companies[idx], name, rfc, imss, address, shift, hasLunch };
+                    savedComp = appState.companies[idx];
+                }
+                showToast('Empresa actualizada correctamente.', 'success');
+            } else {
+                const newId = `comp_${Date.now()}`;
+                savedComp = { id: newId, name, rfc, imss, address, shift, hasLunch, employees: [], logs: [] };
+                appState.companies.push(savedComp);
+                if (!lockedCompanyIdFromUrl) appState.activeCompanyId = newId;
+                showToast(`Nueva empresa "${name}" registrada.`, 'success');
+            }
+
+            if (savedComp && canUseCloud()) {
+                window.FirebaseBridge.syncCompanyMeta(savedComp).catch(() => {});
+            }
+            saveAppState();
+            subscribeActiveCompanyLogs();
+            closeModal('companyModal');
+            renderAll();
+        }
+
+        async function deleteCompany(compId) {
+            if (!appState || !Array.isArray(appState.companies)) return;
+            if (appState.companies.length <= 1) {
+                showToast('Debe existir al menos una empresa registrada.', 'warning');
+                return;
+            }
+            const comp = appState.companies.find(c => c.id === compId);
+            if (!comp) return;
+
+            const ok = confirm(`¿Seguro que deseas eliminar "${comp.name}" y sus registros locales? Esta acción no se puede deshacer.`);
+            if (!ok) return;
+
+            appState.companies = appState.companies.filter(c => c.id !== compId);
+            if (appState.activeCompanyId === compId) {
+                appState.activeCompanyId = appState.companies[0].id;
+            }
+
+            if (canUseCloud() && typeof window.FirebaseBridge.deleteCompanyDoc === 'function') {
+                try {
+                    await window.FirebaseBridge.deleteCompanyDoc(compId);
+                } catch (e) {}
+            }
+
+            saveAppState();
+            subscribeActiveCompanyLogs();
+            renderAll();
+            showToast(`Empresa "${comp.name}" eliminada.`, 'success');
+        }
+
+        function updateAdminPin(event) {
+            event.preventDefault();
+            const newPin = document.getElementById('adminPinSettingInput').value.trim();
+            if (!/^\d{4}$/.test(newPin)) { showToast('El PIN de administrador debe tener 4 dígitos.', 'error'); return; }
+            appState.adminPin = newPin;
+            saveAppState();
+            showToast('PIN de administrador actualizado.', 'success');
+        }
+
+        function exportFullBackupJSON() {
+            const payload = { exportedAt: new Date().toISOString(), standard: 'LFT_ART_804_STPS_MULTICOMPANY_BACKUP', state: appState };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `respaldo_asistencia_stps_${getTodayDateString()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Respaldo JSON completo descargado.', 'success');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const nextState = parsed.state || parsed;
+                    if (!Array.isArray(nextState.companies) || nextState.companies.length === 0) {
+                        showToast('El archivo JSON no contiene una estructura válida de empresas.', 'error');
+                        return;
+                    }
+                    nextState.companies = nextState.companies.map((c, idx) => {
+                        const norm = normalizeCompany(c, idx);
+                        norm.logs = sortLogsChronologically(norm.logs);
+                        return norm;
+                    });
+                    if (!/^\d{4}$/.test(String(nextState.adminPin || ''))) {
+                        nextState.adminPin = appState?.adminPin || '0000';
+                    }
+                    if (!nextState.companies.some(c => c.id === nextState.activeCompanyId)) {
+                        nextState.activeCompanyId = nextState.companies[0].id;
+                    }
+                    appState = nextState;
+                    saveAppState();
+                    subscribeActiveCompanyLogs();
+                    renderAll();
+                    showToast('Respaldo restaurado exitosamente.', 'success');
+                } catch (err) {
+                    showToast('Error al leer el archivo JSON de respaldo.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function renderAll() {
+            const company = getActiveCompany();
+            renderCompanySwitchers();
+            renderBannerAndCounts();
+            populateLogFilters(company);
+            renderKioskDashboard();
+            renderLogsTable();
+            renderEmployeesTable();
+            renderCompaniesGrid();
+            renderAllCompanyQRs();
+            verifyAllHashes(false);
+            updateOfflineStatusUI();
+        }
+
+        window.addEventListener('online', () => {
+            isOnline = true;
+            updateOfflineStatusUI();
+            flushOfflineOutbox(true);
+            syncFromCloudNow(false);
+        });
+
+        window.addEventListener('offline', () => {
+            isOnline = false;
+            updateOfflineStatusUI();
+            showToast('Conexión perdida: modo offline activado.', 'warning');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            appState = loadAppState();
+            const params = new URLSearchParams(window.location.search);
+            const compParam = params.get('empresa');
+            if (compParam && appState.companies.some(c => c.id === compParam)) {
+                lockedCompanyIdFromUrl = compParam;
+                appState.activeCompanyId = compParam;
+            }
+            saveAppState();
+            captureGeolocationSilent();
+            updateClocks();
+            setInterval(updateClocks, 1000);
+            renderAll();
+            if (navigator.onLine) {
+                flushOfflineOutbox(false);
+            }
+        });
+    </script>
+</body>
+</html>
