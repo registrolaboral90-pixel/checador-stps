@@ -547,6 +547,11 @@
                                 class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-shield-check text-emerald-600"></i> Auditar Integridad
                             </button>
+                            <button onclick="rebuildHashChainForActiveCompany()"
+                                class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1.5 transition"
+                                title="Re-encadena cronológicamente los folios y sellos SHA-256 de la empresa activa">
+                                <i class="fa-solid fa-link"></i> Recalcular Cadena
+                            </button>
                             <button onclick="exportCSV()"
                                 class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
                                 <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar Crudo CSV
@@ -944,6 +949,7 @@
             collection,
             doc,
             setDoc,
+            deleteDoc,
             getDocs,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -979,6 +985,10 @@
                         employees: company.employees || [],
                         updatedAt: new Date().toISOString()
                     }, { merge: true });
+                },
+                async deleteCompanyDoc(companyId) {
+                    if (!companyId) return;
+                    await deleteDoc(doc(db, "companies", companyId));
                 },
                 async pushPunchLog(companyId, logEntry) {
                     const ref = doc(db, "companies", companyId, "logs", logEntry.id);
@@ -1113,23 +1123,7 @@
                             { id: 'emp_102', number: '002', name: 'Ana Sofía Hernández Ruiz', role: 'Contabilidad y Nómina', pin: '2222', nss: '34192847510', curp: 'HERA950823MGTLRN04', active: true },
                             { id: 'emp_103', number: '003', name: 'Luis Fernando Gómez Díaz', role: 'Almacén e Inventarios', pin: '3333', nss: '34175612904', curp: 'GODL891102HGTZSL09', active: true }
                         ],
-                        logs: [
-                            {
-                                id: 'log_init_1',
-                                folio: 1,
-                                employeeId: 'emp_101',
-                                employeeNumber: '001',
-                                employeeName: 'Carlos Mendoza Torres',
-                                type: 'ENTRADA',
-                                timestampISO: todayIso,
-                                deviceTimestampISO: todayIso,
-                                syncedAtISO: todayIso,
-                                gps: '21.12210, -101.68260',
-                                prevHash: 'GENESIS_BLOCK_STPS_MEXICO_LFT',
-                                hash: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4',
-                                notes: []
-                            }
-                        ]
+                        logs: []
                     },
                     {
                         id: 'comp_2',
@@ -1273,7 +1267,6 @@
             try {
                 const cloudCompanies = await window.FirebaseBridge.pullAllFromCloud();
                 if (cloudCompanies.length === 0) {
-                    // Primera vez: subir empresas iniciales a la nube
                     await pushAllStateToCloud(false);
                     if (showFeedback) showToast('Base inicial sincronizada con Firebase.', 'success');
                     return;
@@ -2063,6 +2056,33 @@
             return valid;
         }
 
+        async function rebuildHashChainForActiveCompany() {
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const ordered = [...company.logs].sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+            let prevHash = 'GENESIS_BLOCK_STPS_MEXICO_LFT';
+
+            for (let i = 0; i < ordered.length; i++) {
+                const log = ordered[i];
+                log.folio = i + 1;
+                log.prevHash = prevHash;
+                const payload = `${company.id}|${log.folio}|${log.employeeId}|${log.type}|${log.timestampISO}|${log.prevHash}`;
+                log.hash = await computeSHA256(payload);
+                prevHash = log.hash;
+
+                if (window.FirebaseBridge && window.FirebaseBridge.ready && navigator.onLine) {
+                    window.FirebaseBridge.pushPunchLog(company.id, log).catch(() => {});
+                }
+            }
+
+            company.logs = ordered;
+            saveAppState();
+            await verifyAllHashes(true);
+            renderLogsTable();
+            renderKioskDashboard();
+        }
+
         function calculateHoursSummary(company, filteredLogs) {
             const grid = document.getElementById('hoursSummaryGrid');
             if (!grid || !company) return;
@@ -2225,7 +2245,8 @@
                     .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
             });
 
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const csvContent = '﻿' + [headers.join(','), ...rows].join('
+');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2590,9 +2611,13 @@
                                 class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold ${isActive ? 'bg-slate-100 text-slate-600' : 'bg-blue-600 hover:bg-blue-700 text-white'} transition">
                                 ${isActive ? 'Seleccionada' : 'Activar Empresa'}
                             </button>
-                            <button type="button" onclick="openEditCompanyModal('${comp.id}')"
+                            <button type="button" onclick="openEditCompanyModal('${comp.id}')" title="Editar empresa"
                                 class="py-2 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
                                 <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deleteCompany('${comp.id}')" title="Eliminar empresa"
+                                class="py-2 px-3 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition">
+                                <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
                     </div>
@@ -2654,6 +2679,35 @@
             saveAppState();
             closeModal('companyModal');
             renderAll();
+        }
+
+        async function deleteCompany(compId) {
+            if (!appState || !Array.isArray(appState.companies)) return;
+            if (appState.companies.length <= 1) {
+                showToast('Debe existir al menos una empresa registrada.', 'warning');
+                return;
+            }
+            const comp = appState.companies.find(c => c.id === compId);
+            if (!comp) return;
+
+            const ok = confirm(`¿Seguro que deseas eliminar "${comp.name}" y sus registros locales? Esta acción no se puede deshacer.`);
+            if (!ok) return;
+
+            appState.companies = appState.companies.filter(c => c.id !== compId);
+            if (appState.activeCompanyId === compId) {
+                appState.activeCompanyId = appState.companies[0].id;
+            }
+
+            if (window.FirebaseBridge && window.FirebaseBridge.ready && navigator.onLine && typeof window.FirebaseBridge.deleteCompanyDoc === 'function') {
+                try {
+                    await window.FirebaseBridge.deleteCompanyDoc(compId);
+                } catch (e) {}
+            }
+
+            saveAppState();
+            subscribeActiveCompanyLogs();
+            renderAll();
+            showToast(`Empresa "${comp.name}" eliminada.`, 'success');
         }
 
         function updateAdminPin(event) {
