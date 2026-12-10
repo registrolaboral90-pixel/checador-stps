@@ -153,13 +153,11 @@
                     </button>
                 </div>
 
-                <!-- Ayuda rápida de PINs -->
+                <!-- Aviso privado sin exponer lista de PINs -->
                 <div class="mt-4 pt-3 border-t border-slate-800/80 text-center">
-                    <button type="button" onclick="togglePinHint()" class="text-[11px] text-slate-400 hover:text-blue-400 transition">
-                        <i class="fa-solid fa-circle-question mr-1"></i> ¿Olvidaste tu PIN o quieres probar? Ver lista
-                    </button>
-                    <div id="mobilePinHintBox" class="hidden mt-2 text-[11px] bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-300 space-y-1 max-h-28 overflow-y-auto text-left">
-                    </div>
+                    <p class="text-[11px] text-slate-400">
+                        <i class="fa-solid fa-lock mr-1 text-slate-500"></i> Por seguridad, los PINs son personales y no se muestran en pantalla. Si olvidaste tu PIN, solicita apoyo a Administración.
+                    </p>
                 </div>
             </div>
 
@@ -299,7 +297,7 @@
                                     SHA-256 + Firebase
                                 </span>
                             </div>
-                            <p class="text-xs text-slate-400 mt-1">Panel Administrativo Multi-Empresa · LFT México</p>
+                            <p class="text-xs text-slate-400 mt-1">Panel Administrativo Multi-Empresa · LFT México (Meta 46 hrs/sem)</p>
                         </div>
                     </div>
 
@@ -318,26 +316,30 @@
                 </div>
 
                 <!-- Barra de Navegación por Pestañas -->
-                <nav class="flex overflow-x-auto border-t border-slate-800 text-sm -mb-px space-x-1 sm:space-x-4">
+                <nav class="flex overflow-x-auto border-t border-slate-800 text-sm -mb-px space-x-1 sm:space-x-3">
                     <button type="button" onclick="switchTab('terminal')" id="tab-terminal"
-                        class="tab-btn tab-active px-4 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
+                        class="tab-btn tab-active px-3.5 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-clock"></i> Terminal Escritorio
                     </button>
                     <button type="button" onclick="switchTab('logs')" id="tab-logs"
-                        class="tab-btn px-4 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
+                        class="tab-btn px-3.5 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-file-shield"></i> Bitácora y Reportes STPS
                     </button>
+                    <button type="button" onclick="switchTab('calendar')" id="tab-calendar"
+                        class="tab-btn px-3.5 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-calendar-days"></i> Calendario Mensual
+                    </button>
                     <button type="button" onclick="switchTab('employees')" id="tab-employees"
-                        class="tab-btn px-4 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
+                        class="tab-btn px-3.5 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-users"></i> Empleados (<span id="navEmpCount">0</span>)
                     </button>
                     <button type="button" onclick="switchTab('qrcodes')" id="tab-qrcodes"
-                        class="tab-btn px-4 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
-                        <i class="fa-solid fa-qrcode"></i> Códigos QR (20+ Empresas)
+                        class="tab-btn px-3.5 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-qrcode"></i> Códigos QR
                     </button>
                     <button type="button" onclick="switchTab('companies')" id="tab-companies"
-                        class="tab-btn px-4 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
-                        <i class="fa-solid fa-database"></i> Empresas, Nube y Respaldo
+                        class="tab-btn px-3.5 py-3 whitespace-nowrap flex items-center gap-2 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-database"></i> Empresas y Respaldo
                     </button>
                 </nav>
             </div>
@@ -518,16 +520,25 @@
                 </div>
             </section>
 
-            <!-- VISTA 2: BITÁCORA Y REPORTES STPS -->
+            <!-- VISTA 2: BITÁCORA Y REPORTES STPS (SEMANAL / MENSUAL / ORDEN ALFABÉTICO / META 46 HRS) -->
             <section id="view-logs" class="view-section hidden space-y-6">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-grow">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-grow">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Filtrar por Empleado</label>
                                 <select id="filterEmployee" onchange="renderLogsTable()"
                                     class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                                     <option value="ALL">Todos los empleados</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Resumen</label>
+                                <select id="reportPeriodMode" onchange="applyReportPeriodPreset()"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+                                    <option value="WEEKLY">Resumen Semanal (Lunes a Domingo)</option>
+                                    <option value="MONTHLY">Resumen Mensual (Separado por Semanas)</option>
+                                    <option value="CUSTOM">Rango Personalizado</option>
                                 </select>
                             </div>
                             <div>
@@ -541,8 +552,15 @@
                                     class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             </div>
                         </div>
+                    </div>
 
-                        <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Barra de acciones: reportes, depuración manual y limpieza anual -->
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="openManualPunchModal()"
+                                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-solid fa-plus-circle"></i> Registrar / Corregir Checada
+                            </button>
                             <button type="button" onclick="verifyAllHashes(true)"
                                 class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-shield-check text-emerald-600"></i> Auditar Integridad
@@ -552,33 +570,56 @@
                                 title="Re-encadena cronológicamente los folios y sellos SHA-256 de la empresa activa">
                                 <i class="fa-solid fa-link"></i> Recalcular Cadena
                             </button>
+                            <button type="button" onclick="clearCompanyLogsModal()"
+                                class="px-3.5 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold flex items-center gap-1.5 transition"
+                                title="Limpiar bitácora de la empresa para iniciar nuevo año o depurar">
+                                <i class="fa-solid fa-broom"></i> Limpiar Bitácora
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="exportCSV()"
                                 class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
                                 <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar Crudo CSV
                             </button>
+                            <button type="button" onclick="exportWeeklySummaryPDF()"
+                                class="px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow">
+                                <i class="fa-solid fa-calendar-week"></i> PDF Resumen Semanal/Mensual (46h)
+                            </button>
                             <button type="button" onclick="exportOfficialPDF()"
                                 class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-semibold flex items-center gap-2 transition shadow">
-                                <i class="fa-solid fa-file-pdf"></i> Generar Reporte Oficial PDF (STPS)
+                                <i class="fa-solid fa-file-pdf"></i> PDF Bitácora Oficial (STPS)
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-business-time text-blue-600"></i> Resumen de Jornadas y Tiempo Efectivo en el Periodo
-                        </h3>
-                        <span class="text-xs text-slate-500">Descuenta automáticamente tiempo de comida registrado</span>
+                <!-- RESUMEN SEMANAL / MENSUAL POR EMPLEADO (ORDEN ALFABÉTICO + SEPARACIÓN DE SEMANAS + META 46 HRS) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-business-time text-blue-600"></i>
+                                Resumen de Horas por Empleado (Orden Alfabético · Meta Semanal: 46.00 hrs)
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Incluye checadas + horas manuales/descansos configurados en el Calendario Mensual. Compara cada semana contra <strong>46.00 hrs</strong>.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px]">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">≥ 46h Cumple</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold">&lt; 46h Pendiente</span>
+                        </div>
                     </div>
-                    <div id="hoursSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                    <div id="hoursSummaryGrid" class="space-y-4"></div>
                 </div>
 
+                <!-- TABLA DE BITÁCORA CRONOLÓGICA CON DEPURACIÓN / EDICIÓN MANUAL -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
                         <div>
-                            <h3 class="font-bold text-slate-800 text-sm">Bitácora Cronológica Inmutable</h3>
-                            <p class="text-xs text-slate-500">Los registros están bloqueados contra edición de fecha/hora. Solo se admiten notas de incidencia auditables.</p>
+                            <h3 class="font-bold text-slate-800 text-sm">Bitácora Cronológica de Movimientos</h3>
+                            <p class="text-xs text-slate-500">Puedes depurar errores de checada (editar/eliminar) y recalcular automáticamente la cadena SHA-256.</p>
                         </div>
                         <span class="text-xs font-mono bg-slate-200 text-slate-700 px-2.5 py-1 rounded-md" id="logsCountLabel">0 registros</span>
                     </div>
@@ -592,8 +633,8 @@
                                     <th class="py-3 px-4 font-semibold">Empleado</th>
                                     <th class="py-3 px-4 font-semibold">Movimiento</th>
                                     <th class="py-3 px-4 font-semibold">Sello SHA-256</th>
-                                    <th class="py-3 px-4 font-semibold">Integridad</th>
                                     <th class="py-3 px-4 font-semibold">Observación / Incidencia</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Depurar</th>
                                 </tr>
                             </thead>
                             <tbody id="logsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -602,7 +643,74 @@
                 </div>
             </section>
 
-            <!-- VISTA 3: GESTIÓN DE EMPLEADOS -->
+            <!-- VISTA 3: CALENDARIO MENSUAL POR EMPRESA Y EMPLEADO (HORAS, DESCANSO, VACACIONES) -->
+            <section id="view-calendar" class="view-section hidden space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-blue-600"></i> Calendario Mensual de Asistencia, Descansos y Vacaciones
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Selecciona un empleado y un mes, haz clic en cualquier día para ajustar horas laboradas, marcar <strong>Día de Descanso</strong>, <strong>Vacaciones</strong>, <strong>Falta/Incapacidad</strong> o registrar checada manual.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Empleado</label>
+                                <select id="calendarEmployeeSelect" onchange="renderMonthlyCalendar()"
+                                    class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mes</label>
+                                <input type="month" id="calendarMonthInput" onchange="renderMonthlyCalendar()"
+                                    class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leyenda de Colores -->
+                    <div class="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
+                        <span class="font-semibold text-slate-600">Código de colores:</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold border border-emerald-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Laborado / Ajustado
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 font-semibold border border-sky-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Día de Descanso
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 font-semibold border border-purple-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Vacaciones
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold border border-amber-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Permiso / Incapacidad
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 font-semibold border border-rose-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Falta Injustificada
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Resumen de semanas del mes seleccionado para el empleado -->
+                <div id="calendarWeeksSummary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+                <!-- Cuadrícula Mensual -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                    <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500 uppercase mb-2">
+                        <div>Lun</div>
+                        <div>Mar</div>
+                        <div>Mié</div>
+                        <div>Jue</div>
+                        <div>Vie</div>
+                        <div>Sáb</div>
+                        <div>Dom</div>
+                    </div>
+                    <div id="monthlyCalendarGrid" class="grid grid-cols-7 gap-2"></div>
+                </div>
+            </section>
+
+            <!-- VISTA 4: GESTIÓN DE EMPLEADOS -->
             <section id="view-employees" class="view-section hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
@@ -635,7 +743,7 @@
                 </div>
             </section>
 
-            <!-- VISTA 4: GENERADOR DE CÓDIGOS QR POR EMPRESA -->
+            <!-- VISTA 5: GENERADOR DE CÓDIGOS QR POR EMPRESA -->
             <section id="view-qrcodes" class="view-section hidden space-y-6">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -644,10 +752,10 @@
                                 <i class="fa-solid fa-qrcode text-blue-600"></i> Códigos QR Exclusivos por Empresa
                             </h2>
                             <p class="text-xs text-slate-600 mt-1 max-w-2xl">
-                                Cada empresa tiene su propio enlace y código QR (<code class="font-mono bg-slate-100 px-1 rounded">?empresa=ID</code>). Cuando un empleado escanea el QR de su empresa con su teléfono, la app queda <strong>fija exclusivamente</strong> en esa razón social y no muestra otras empresas.
+                                Cada empresa tiene su propio enlace y código QR (<code class="font-mono bg-slate-100 px-1 rounded">?empresa=ID</code>). Si regeneras, el código QR se limpia y se vuelve a dibujar desde cero con la URL actualizada.
                             </p>
                         </div>
-                        <button type="button" onclick="renderAllCompanyQRs()"
+                        <button type="button" onclick="regenerateAllCompanyQRs()"
                             class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 self-start transition">
                             <i class="fa-solid fa-arrows-rotate"></i> Regenerar Todos los QRs
                         </button>
@@ -657,7 +765,7 @@
                 <div id="qrCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
 
-            <!-- VISTA 5: EMPRESAS, NUBE FIREBASE Y RESPALDO -->
+            <!-- VISTA 6: EMPRESAS, NUBE FIREBASE Y RESPALDO -->
             <section id="view-companies" class="view-section hidden space-y-6">
                 <!-- Estado de Conexión a Firebase -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
@@ -667,17 +775,17 @@
                                 <i class="fa-solid fa-cloud text-blue-600"></i> Nube Firebase Conectada (<span class="font-mono text-sm text-blue-700">checador-stps-nomina</span>)
                             </h2>
                             <p class="text-xs text-slate-600 mt-1 max-w-2xl">
-                                Tus credenciales de Firebase ya están integradas en el código. Todas las empresas, empleados y checadas se sincronizan automáticamente en Firestore y funcionan también sin conexión (Offline-First).
+                                Todas las empresas, empleados, calendarios y checadas se sincronizan en Firestore y funcionan también sin conexión (Offline-First).
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" onclick="pushAllStateToCloud(true)"
                                 class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow transition">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> Subir Empresas y Empleados a Nube
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Subir Todo a Nube
                             </button>
                             <button type="button" onclick="syncFromCloudNow(true)"
                                 class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow transition">
-                                <i class="fa-solid fa-cloud-arrow-down"></i> Descargar Checadas de Nube
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Descargar de Nube
                             </button>
                         </div>
                     </div>
@@ -903,7 +1011,7 @@
     <div id="noteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <h3 class="font-bold text-base">Agregar Nota de Incidencia Auditable</h3>
+                <h3 class="font-bold text-base">Agregar Nota de Incidencia</h3>
                 <button type="button" onclick="closeModal('noteModal')" class="text-slate-400 hover:text-white">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
@@ -912,10 +1020,7 @@
                 <input type="hidden" id="noteLogId">
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
                     <div><strong>Folio:</strong> <span id="noteLogFolio" class="font-mono"></span></div>
-                    <div><strong>Registro Original:</strong> <span id="noteLogSummary"></span></div>
-                    <div class="text-[11px] text-slate-500 pt-1">
-                        <i class="fa-solid fa-lock text-amber-600"></i> La fecha, hora y hash SHA-256 originales permanecen intactos.
-                    </div>
+                    <div><strong>Registro:</strong> <span id="noteLogSummary"></span></div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Aclaración / Justificación</label>
@@ -933,6 +1038,159 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Modal Agregar / Corregir Checada Manual (Depuración) -->
+    <div id="manualPunchModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base" id="manualPunchModalTitle">Registrar / Corregir Checada Manual</h3>
+                <button type="button" onclick="closeModal('manualPunchModal')" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="saveManualPunch(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editPunchLogId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Trabajador *</label>
+                    <select id="manualPunchEmployeeId" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Movimiento *</label>
+                        <select id="manualPunchType" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
+                            <option value="ENTRADA">Entrada Turno</option>
+                            <option value="SALIDA_COMIDA">Salida a Comida</option>
+                            <option value="REGRESO_COMIDA">Regreso de Comida</option>
+                            <option value="SALIDA">Salida Turno</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha y Hora *</label>
+                        <input type="datetime-local" id="manualPunchDatetime" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Motivo de Corrección / Depuración</label>
+                    <input type="text" id="manualPunchReason" placeholder="Ej. Olvidó checar salida / corrección de duplicado"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('manualPunchModal')"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
+                        Guardar y Recalcular Cadena
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edición de Día en Calendario Mensual -->
+    <div id="calendarDayModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-base" id="calDayModalTitle">Configurar Día</h3>
+                    <p class="text-xs text-slate-400" id="calDayModalSubtitle"></p>
+                </div>
+                <button type="button" onclick="closeModal('calendarDayModal')" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="saveCalendarDayEntry(event)" class="p-6 space-y-4">
+                <input type="hidden" id="calModalDateKey">
+                <input type="hidden" id="calModalEmpId">
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 flex items-center justify-between">
+                    <span>Horas calculadas por checadas:</span>
+                    <strong id="calModalPunchHours" class="font-mono text-slate-900">0.00 hrs</strong>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Estatus / Color del Día</label>
+                    <select id="calModalStatus" onchange="onCalendarStatusChange()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white font-medium">
+                        <option value="WORKED">Laborado / Ajuste Manual de Horas (Verde)</option>
+                        <option value="REST">Día de Descanso (Azul)</option>
+                        <option value="VACATION">Vacaciones (Morado)</option>
+                        <option value="LEAVE">Permiso / Incapacidad (Ámbar)</option>
+                        <option value="ABSENCE">Falta Injustificada (Rojo)</option>
+                    </select>
+                </div>
+
+                <div id="calHoursOverrideWrapper">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">
+                        Horas Laboradas del Día (deja vacío para usar horas de checadas)
+                    </label>
+                    <input type="number" step="0.25" min="0" max="24" id="calModalManualHours" placeholder="Ej. 8 o 9.2"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nota / Observación</label>
+                    <input type="text" id="calModalNote" placeholder="Ej. Descanso semanal, vacaciones programadas, ajuste de turno..."
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+
+                <div class="pt-3 flex items-center justify-between gap-2 border-t border-slate-100">
+                    <button type="button" onclick="clearCalendarDayEntry()"
+                        class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold">
+                        Limpiar Día
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeModal('calendarDayModal')"
+                            class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50">
+                            Cancelar
+                        </button>
+                        <button type="submit"
+                            class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+                            Guardar Día
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Limpiar Bitácora (Inicio de Año / Depuración) -->
+    <div id="clearLogsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-rose-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base"><i class="fa-solid fa-broom mr-2"></i> Limpiar Bitácora de Empresa</h3>
+                <button type="button" onclick="closeModal('clearLogsModal')" class="text-rose-200 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <p class="text-xs text-slate-600">
+                    Ideal para iniciar un nuevo año con bitácora limpia o depurar pruebas. Se recomienda descargar un respaldo JSON antes de borrar.
+                </p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alcance del borrado</label>
+                    <select id="clearLogsScope" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                        <option value="ALL">Borrar TODAS las checadas de esta empresa (reinicio limpio)</option>
+                        <option value="BEFORE_DATE">Borrar checadas anteriores a una fecha</option>
+                    </select>
+                </div>
+                <div id="clearLogsBeforeDateWrapper" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Borrar registros anteriores a:</label>
+                    <input type="date" id="clearLogsCutoffDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('clearLogsModal')"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                    <button type="button" onclick="executeClearCompanyLogs()"
+                        class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+                        Confirmar y Limpiar
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -983,6 +1241,7 @@
                         shift: company.shift || '',
                         hasLunch: company.hasLunch !== false,
                         employees: Array.isArray(company.employees) ? company.employees : [],
+                        calendarEntries: company.calendarEntries || {},
                         updatedAt: new Date().toISOString()
                     }, { merge: true });
                 },
@@ -999,6 +1258,17 @@
                     const ref = doc(db, "companies", companyId, "logs", logEntry.id);
                     await setDoc(ref, logEntry, { merge: true });
                 },
+                async deletePunchLog(companyId, logId) {
+                    if (!companyId || !logId) return;
+                    await deleteDoc(doc(db, "companies", companyId, "logs", logId));
+                },
+                async clearAllCompanyLogs(companyId) {
+                    if (!companyId) return;
+                    const logsSnap = await getDocs(collection(db, "companies", companyId, "logs"));
+                    for (const logDoc of logsSnap.docs) {
+                        await deleteDoc(doc(db, "companies", companyId, "logs", logDoc.id));
+                    }
+                },
                 async pullAllFromCloud() {
                     const snap = await getDocs(collection(db, "companies"));
                     const cloudCompanies = [];
@@ -1010,6 +1280,7 @@
                             ...data,
                             id: data.id || docSnap.id,
                             employees: Array.isArray(data.employees) ? data.employees : [],
+                            calendarEntries: data.calendarEntries && typeof data.calendarEntries === 'object' ? data.calendarEntries : {},
                             logs
                         });
                     }
@@ -1044,6 +1315,7 @@
         const STORAGE_KEY = 'stps_attendance_multicompany_v1';
         const OUTBOX_STORAGE_KEY = 'stps_offline_outbox_v1';
         const CACHE_STORAGE_KEY = 'stps_offline_company_cache_v1';
+        const WEEKLY_TARGET_HOURS = 46;
 
         let isOnline = navigator.onLine;
         let appState = null;
@@ -1157,6 +1429,7 @@
                         address: 'Blvd. Adolfo López Mateos #2450, León, Gto.',
                         shift: 'Diurna 09:00 - 18:00 (1 hr comida)',
                         hasLunch: true,
+                        calendarEntries: {},
                         employees: [
                             { id: 'emp_101', number: '001', name: 'Carlos Mendoza Torres', role: 'Supervisor de Operaciones', pin: '1111', nss: '34189023412', curp: 'METC910412HGTNNR01', active: true },
                             { id: 'emp_102', number: '002', name: 'Ana Sofía Hernández Ruiz', role: 'Contabilidad y Nómina', pin: '2222', nss: '34192847510', curp: 'HERA950823MGTLRN04', active: true },
@@ -1172,6 +1445,7 @@
                         address: 'Carr. León-Silao Km 6.5, Parque Industrial, Gto.',
                         shift: 'Matutina 08:00 - 16:00 (Jornada corrida)',
                         hasLunch: false,
+                        calendarEntries: {},
                         employees: [
                             { id: 'emp_201', number: '101', name: 'Roberto Ramírez Silva', role: 'Técnico de Mantenimiento', pin: '4444', nss: '34201199834', curp: 'RASR880214HGTMRN02', active: true },
                             { id: 'emp_202', number: '102', name: 'Mariana López Vázquez', role: 'Coordinadora de Rutas', pin: '5555', nss: '34210045678', curp: 'LOVM940619MGTJSL07', active: true }
@@ -1191,6 +1465,7 @@
                 address: comp?.address || '',
                 shift: comp?.shift || 'Diurna 09:00 - 18:00',
                 hasLunch: comp?.hasLunch !== false,
+                calendarEntries: comp?.calendarEntries && typeof comp.calendarEntries === 'object' ? comp.calendarEntries : {},
                 employees: Array.isArray(comp?.employees) ? comp.employees : [],
                 logs: Array.isArray(comp?.logs) ? comp.logs : []
             };
@@ -1344,7 +1619,7 @@
                     }
                 }
                 updateCloudIndicatorUI('connected');
-                if (showFeedback) showToast('Todas las empresas, empleados y bitácoras se subieron a Firebase.', 'success');
+                if (showFeedback) showToast('Todas las empresas, calendarios y bitácoras se subieron a Firebase.', 'success');
             } catch (e) {
                 updateCloudIndicatorUI('error');
                 if (showFeedback) showToast('Error al subir a Firestore: revisa reglas de prueba en Firebase.', 'error');
@@ -1380,6 +1655,9 @@
                         localComp.hasLunch = rawComp.hasLunch !== undefined ? Boolean(rawComp.hasLunch) : localComp.hasLunch;
                         if (Array.isArray(rawComp.employees) && rawComp.employees.length > 0) {
                             localComp.employees = rawComp.employees;
+                        }
+                        if (rawComp.calendarEntries && typeof rawComp.calendarEntries === 'object') {
+                            localComp.calendarEntries = { ...(localComp.calendarEntries || {}), ...rawComp.calendarEntries };
                         }
                         if (Array.isArray(cComp.logs)) {
                             mergeLogsIntoCompany(localComp, cComp.logs);
@@ -1550,8 +1828,9 @@
             if (activeBtn) activeBtn.classList.add('tab-active');
 
             if (tabName === 'logs') renderLogsTable();
+            if (tabName === 'calendar') renderMonthlyCalendar();
             if (tabName === 'employees') renderEmployeesTable();
-            if (tabName === 'qrcodes') renderAllCompanyQRs();
+            if (tabName === 'qrcodes') regenerateAllCompanyQRs();
             if (tabName === 'companies') renderCompaniesGrid();
         }
 
@@ -1768,27 +2047,6 @@
             document.getElementById('mobilePinPadScreen').classList.remove('hidden');
         }
 
-        function togglePinHint() {
-            const box = document.getElementById('mobilePinHintBox');
-            const company = getActiveCompany();
-            if (!box || !company) return;
-
-            if (!box.classList.contains('hidden')) {
-                box.classList.add('hidden');
-                return;
-            }
-
-            const activeEmps = company.employees.filter(e => e.active);
-            if (activeEmps.length === 0) {
-                box.innerHTML = '<div class="text-slate-400">No hay empleados activos en esta empresa.</div>';
-            } else {
-                box.innerHTML = activeEmps.map(e =>
-                    `<div class="flex justify-between"><span>${escapeHtml(e.name)}</span><span class="font-mono font-bold text-blue-400">PIN: ${escapeHtml(e.pin)}</span></div>`
-                ).join('');
-            }
-            box.classList.remove('hidden');
-        }
-
         function playConfirmBeep(success = true) {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1817,13 +2075,13 @@
             } catch (e) {}
         }
 
-        async function createChainedPunchLog(company, emp, type, originLabel) {
+        async function createChainedPunchLog(company, emp, type, originLabel, customDateObj = null) {
             const ordered = sortLogsChronologically(company.logs);
             const prevLog = ordered.length > 0 ? ordered[ordered.length - 1] : null;
             const prevHash = prevLog ? prevLog.hash : 'GENESIS_BLOCK_STPS_MEXICO_LFT';
             const nextFolio = ordered.length > 0 ? Math.max(...ordered.map(l => Number(l.folio) || 0)) + 1 : 1;
 
-            const now = new Date();
+            const now = customDateObj instanceof Date && !Number.isNaN(customDateObj.getTime()) ? customDateObj : new Date();
             const timestampISO = now.toISOString();
             const payload = `${company.id}|${nextFolio}|${emp.id}|${type}|${timestampISO}|${prevHash}`;
             const hash = await computeSHA256(payload);
@@ -2081,23 +2339,109 @@
             }).join('');
         }
 
+        /* =====================================================================
+           SEMANAS (LUNES A DOMINGO), HORAS EFECTIVAS Y CALENDARIO MENSUAL
+           ===================================================================== */
+        function getMondayWeekKey(dayKey) {
+            const parts = String(dayKey || '').split('-').map(Number);
+            if (parts.length !== 3) return '';
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            const day = d.getDay(); // 0=Dom, 1=Lun...
+            const diffToMon = day === 0 ? -6 : 1 - day;
+            const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon);
+            return getLocalDayKey(mon);
+        }
+
+        function getWeekRangeLabel(mondayKey) {
+            const parts = String(mondayKey || '').split('-').map(Number);
+            if (parts.length !== 3) return mondayKey;
+            const mon = new Date(parts[0], parts[1] - 1, parts[2]);
+            const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+            const f1 = mon.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' });
+            const f2 = sun.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+            return `Semana (${f1} – ${f2})`;
+        }
+
+        function computePunchHoursForDay(dayLogs) {
+            const sorted = [...dayLogs].sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+            const entrada = sorted.find(x => x.type === 'ENTRADA');
+            const salida = [...sorted].reverse().find(x => x.type === 'SALIDA');
+            const salCom = sorted.find(x => x.type === 'SALIDA_COMIDA');
+            const regCom = sorted.find(x => x.type === 'REGRESO_COMIDA');
+
+            if (!entrada || !salida) return 0;
+            const startMs = new Date(entrada.timestampISO).getTime();
+            let endMs = new Date(salida.timestampISO).getTime();
+            if (endMs < startMs) endMs += 24 * 60 * 60 * 1000;
+            let span = endMs - startMs;
+
+            if (salCom && regCom) {
+                const lunchStart = new Date(salCom.timestampISO).getTime();
+                let lunchEnd = new Date(regCom.timestampISO).getTime();
+                if (lunchEnd < lunchStart) lunchEnd += 24 * 60 * 60 * 1000;
+                const lunchMs = lunchEnd - lunchStart;
+                if (lunchMs > 0 && lunchMs < span) span -= lunchMs;
+            }
+            return span > 0 ? span / (1000 * 60 * 60) : 0;
+        }
+
+        function getDayEffectiveHours(company, empId, dayKey, dayLogs) {
+            const punchHours = computePunchHoursForDay(dayLogs);
+            const calEntry = company?.calendarEntries?.[empId]?.[dayKey];
+            if (!calEntry) return punchHours;
+
+            if (calEntry.status === 'REST' || calEntry.status === 'VACATION' || calEntry.status === 'LEAVE' || calEntry.status === 'ABSENCE') {
+                if (typeof calEntry.manualHours === 'number' && !Number.isNaN(calEntry.manualHours)) {
+                    return calEntry.manualHours;
+                }
+                return 0;
+            }
+            if (typeof calEntry.manualHours === 'number' && !Number.isNaN(calEntry.manualHours)) {
+                return calEntry.manualHours;
+            }
+            return punchHours;
+        }
+
+        function applyReportPeriodPreset() {
+            const mode = document.getElementById('reportPeriodMode')?.value || 'WEEKLY';
+            const startInp = document.getElementById('filterStartDate');
+            const endInp = document.getElementById('filterEndDate');
+            if (!startInp || !endInp) return;
+
+            const now = new Date();
+            if (mode === 'WEEKLY') {
+                const monKey = getMondayWeekKey(getLocalDayKey(now));
+                const [y, m, d] = monKey.split('-').map(Number);
+                const sun = new Date(y, m - 1, d + 6);
+                startInp.value = monKey;
+                endInp.value = getLocalDayKey(sun);
+            } else if (mode === 'MONTHLY') {
+                const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+                const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+                startInp.value = getLocalDayKey(firstDay);
+                endInp.value = getLocalDayKey(lastDay);
+            }
+            renderLogsTable();
+        }
+
         function populateLogFilters(company) {
             const empSel = document.getElementById('filterEmployee');
             if (!empSel || !company) return;
             const prevVal = empSel.value;
-            empSel.innerHTML = `<option value="ALL">Todos los empleados</option>` +
-                company.employees.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.number)} - ${escapeHtml(e.name)}</option>`).join('');
+            const sortedEmps = [...company.employees].sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+            empSel.innerHTML = `<option value="ALL">Todos los empleados (Alfabético)</option>` +
+                sortedEmps.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.number)})</option>`).join('');
             if (prevVal && Array.from(empSel.options).some(o => o.value === prevVal)) empSel.value = prevVal;
 
             const startInp = document.getElementById('filterStartDate');
             const endInp = document.getElementById('filterEndDate');
-            const todayStr = getTodayDateString();
-            if (startInp && !startInp.value) {
-                const d = new Date();
-                d.setDate(d.getDate() - 15);
-                startInp.value = getLocalDayKey(d);
+            if (startInp && endInp && (!startInp.value || !endInp.value)) {
+                const now = new Date();
+                const monKey = getMondayWeekKey(getLocalDayKey(now));
+                const [y, m, d] = monKey.split('-').map(Number);
+                startInp.value = monKey;
+                endInp.value = getLocalDayKey(new Date(y, m - 1, d + 6));
             }
-            if (endInp && !endInp.value) endInp.value = todayStr;
         }
 
         function getFilteredLogs(company) {
@@ -2116,6 +2460,134 @@
                     return true;
                 })
                 .sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
+        }
+
+        function buildAlphabeticalWeeklySummary(company, filteredLogs) {
+            const empFilter = document.getElementById('filterEmployee')?.value || 'ALL';
+            const startDate = document.getElementById('filterStartDate')?.value || '';
+            const endDate = document.getElementById('filterEndDate')?.value || '';
+
+            const candidates = company.employees
+                .filter(e => empFilter === 'ALL' || e.id === empFilter)
+                .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+
+            // Recolectar semanas presentes en logs o calendarEntries del rango
+            const weekSet = new Set();
+            filteredLogs.forEach(l => {
+                const dk = getLocalDayKey(l.timestampISO);
+                if (dk) weekSet.add(getMondayWeekKey(dk));
+            });
+
+            candidates.forEach(emp => {
+                const empCal = company.calendarEntries?.[emp.id] || {};
+                Object.keys(empCal).forEach(dk => {
+                    if (startDate && dk < startDate) return;
+                    if (endDate && dk > endDate) return;
+                    weekSet.add(getMondayWeekKey(dk));
+                });
+            });
+
+            if (weekSet.size === 0 && startDate) {
+                weekSet.add(getMondayWeekKey(startDate));
+            }
+
+            const weeksSorted = Array.from(weekSet).filter(Boolean).sort();
+
+            return candidates.map(emp => {
+                const empLogs = filteredLogs.filter(l => l.employeeId === emp.id);
+                const logsByDay = {};
+                empLogs.forEach(l => {
+                    const dk = getLocalDayKey(l.timestampISO);
+                    if (!dk) return;
+                    if (!logsByDay[dk]) logsByDay[dk] = [];
+                    logsByDay[dk].push(l);
+                });
+
+                const weekRows = weeksSorted.map(wk => {
+                    // Sumar días dentro del rango [startDate, endDate] cuya semana sea wk
+                    let weekHours = 0;
+                    const [wy, wm, wd] = wk.split('-').map(Number);
+                    for (let i = 0; i < 7; i++) {
+                        const cur = new Date(wy, wm - 1, wd + i);
+                        const dk = getLocalDayKey(cur);
+                        if (startDate && dk < startDate) continue;
+                        if (endDate && dk > endDate) continue;
+                        const dayPunchList = logsByDay[dk] || [];
+                        const hasCal = Boolean(company.calendarEntries?.[emp.id]?.[dk]);
+                        if (dayPunchList.length > 0 || hasCal) {
+                            weekHours += getDayEffectiveHours(company, emp.id, dk, dayPunchList);
+                        }
+                    }
+                    const diff = weekHours - WEEKLY_TARGET_HOURS;
+                    return {
+                        weekKey: wk,
+                        label: getWeekRangeLabel(wk),
+                        hours: Number(weekHours.toFixed(2)),
+                        diff: Number(diff.toFixed(2)),
+                        meetsTarget: weekHours >= WEEKLY_TARGET_HOURS
+                    };
+                });
+
+                const totalHours = Number(weekRows.reduce((acc, w) => acc + w.hours, 0).toFixed(2));
+                return {
+                    employee: emp,
+                    punchCount: empLogs.length,
+                    totalHours,
+                    weeks: weekRows
+                };
+            });
+        }
+
+        function renderHoursSummary(company, filteredLogs) {
+            const grid = document.getElementById('hoursSummaryGrid');
+            if (!grid || !company) return;
+
+            const summary = buildAlphabeticalWeeklySummary(company, filteredLogs);
+            if (summary.length === 0) {
+                grid.innerHTML = '<div class="text-xs text-slate-400 py-3">No hay empleados para mostrar.</div>';
+                return;
+            }
+
+            grid.innerHTML = summary.map(item => {
+                const weeksHtml = item.weeks.length === 0
+                    ? `<div class="text-xs text-slate-400 py-2">Sin días registrados en este rango.</div>`
+                    : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-3">
+                        ${item.weeks.map(w => {
+                            const statusCls = w.meetsTarget
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                                : 'bg-amber-50 border-amber-200 text-amber-950';
+                            const diffText = w.diff >= 0 ? `+${w.diff.toFixed(2)}h vs 46h` : `${w.diff.toFixed(2)}h vs 46h`;
+                            return `
+                                <div class="p-3 rounded-xl border ${statusCls} flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="text-[11px] font-bold truncate">${escapeHtml(w.label)}</div>
+                                        <div class="text-[10px] font-mono opacity-80">${escapeHtml(diffText)}</div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <div class="text-sm font-mono font-extrabold">${w.hours.toFixed(2)}h</div>
+                                        <div class="text-[10px] font-bold uppercase">${w.meetsTarget ? 'Cumple' : 'Faltante'}</div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>`;
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">${escapeHtml(item.employee.name)}</div>
+                                <div class="text-[11px] text-slate-500 font-mono">No. ${escapeHtml(item.employee.number)} · ${escapeHtml(item.employee.role || '')} · ${item.punchCount} checadas</div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] text-slate-500 block">Total Periodo</span>
+                                <span class="text-base font-mono font-extrabold text-blue-700">${item.totalHours.toFixed(2)} hrs</span>
+                            </div>
+                        </div>
+                        ${weeksHtml}
+                    </div>
+                `;
+            }).join('');
         }
 
         async function verifyAllHashes(showAlert = false) {
@@ -2149,12 +2621,12 @@
 
             if (showAlert) {
                 if (valid) showToast(`Auditoría exitosa: los ${ordered.length} registros de ${company.name} conservan integridad SHA-256.`, 'success');
-                else showToast('¡Alerta de integridad! Se detectó discrepancia en el encadenamiento SHA-256.', 'error');
+                else showToast('¡Alerta de integridad! Usa "Recalcular Cadena" tras depurar registros.', 'error');
             }
             return valid;
         }
 
-        async function rebuildHashChainForActiveCompany() {
+        async function rebuildHashChainForActiveCompany(silent = false) {
             const company = getActiveCompany();
             if (!company) return;
 
@@ -2176,70 +2648,9 @@
 
             company.logs = ordered;
             saveAppState();
-            await verifyAllHashes(true);
+            await verifyAllHashes(!silent);
             renderLogsTable();
             renderKioskDashboard();
-        }
-
-        function calculateHoursSummary(company, filteredLogs) {
-            const grid = document.getElementById('hoursSummaryGrid');
-            if (!grid || !company) return;
-
-            const byEmp = {};
-            filteredLogs.forEach(log => {
-                if (!byEmp[log.employeeId]) byEmp[log.employeeId] = { name: log.employeeName, number: log.employeeNumber, logs: [] };
-                byEmp[log.employeeId].logs.push(log);
-            });
-
-            const entries = Object.values(byEmp);
-            if (entries.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-xs text-slate-400 py-3">Sin movimientos en el rango seleccionado para calcular horas.</div>';
-                return;
-            }
-
-            grid.innerHTML = entries.map(item => {
-                const dayGroups = {};
-                item.logs.forEach(l => {
-                    const key = getLocalDayKey(l.timestampISO);
-                    if (!key) return;
-                    if (!dayGroups[key]) dayGroups[key] = [];
-                    dayGroups[key].push(l);
-                });
-
-                let totalWorkedMs = 0;
-                Object.values(dayGroups).forEach(dayLogs => {
-                    dayLogs.sort((a, b) => new Date(a.timestampISO) - new Date(b.timestampISO));
-                    const entrada = dayLogs.find(x => x.type === 'ENTRADA');
-                    const salida = [...dayLogs].reverse().find(x => x.type === 'SALIDA');
-                    const salCom = dayLogs.find(x => x.type === 'SALIDA_COMIDA');
-                    const regCom = dayLogs.find(x => x.type === 'REGRESO_COMIDA');
-
-                    if (entrada && salida) {
-                        const startMs = new Date(entrada.timestampISO).getTime();
-                        let endMs = new Date(salida.timestampISO).getTime();
-                        if (endMs < startMs) endMs += 24 * 60 * 60 * 1000;
-                        let span = endMs - startMs;
-
-                        if (salCom && regCom) {
-                            const lunchStart = new Date(salCom.timestampISO).getTime();
-                            let lunchEnd = new Date(regCom.timestampISO).getTime();
-                            if (lunchEnd < lunchStart) lunchEnd += 24 * 60 * 60 * 1000;
-                            const lunchMs = lunchEnd - lunchStart;
-                            if (lunchMs > 0 && lunchMs < span) span -= lunchMs;
-                        }
-                        if (span > 0) totalWorkedMs += span;
-                    }
-                });
-
-                const hours = (totalWorkedMs / (1000 * 60 * 60)).toFixed(2);
-                return `
-                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-                        <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
-                        <div class="text-[11px] text-slate-500 font-mono">No. ${escapeHtml(item.number)} · ${item.logs.length} marcas</div>
-                        <div class="text-lg font-mono font-extrabold text-blue-700 mt-1.5">${hours} hrs</div>
-                    </div>
-                `;
-            }).join('');
         }
 
         function renderLogsTable() {
@@ -2250,7 +2661,7 @@
 
             const logs = getFilteredLogs(company);
             if (countLabel) countLabel.textContent = `${logs.length} registro(s)`;
-            calculateHoursSummary(company, logs);
+            renderHoursSummary(company, logs);
 
             if (logs.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">No hay registros en el periodo o filtro seleccionado.</td></tr>`;
@@ -2283,12 +2694,7 @@
                             <div class="text-[11px] text-slate-500 font-mono">No. ${escapeHtml(log.employeeNumber)}</div>
                         </td>
                         <td class="py-3 px-4 whitespace-nowrap">${typeLabels[log.type] || escapeHtml(log.type)}</td>
-                        <td class="py-3 px-4 font-mono text-[11px] text-slate-500 max-w-[150px] truncate" title="${escapeHtml(log.hash)}">${escapeHtml(log.hash)}</td>
-                        <td class="py-3 px-4 whitespace-nowrap">
-                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                                <i class="fa-solid fa-lock text-[10px]"></i> Sellado
-                            </span>
-                        </td>
+                        <td class="py-3 px-4 font-mono text-[11px] text-slate-500 max-w-[140px] truncate" title="${escapeHtml(log.hash)}">${escapeHtml(log.hash)}</td>
                         <td class="py-3 px-4 text-xs">
                             <button type="button" onclick="openNoteModal('${escapeHtml(log.id)}')"
                                 class="text-blue-600 hover:underline font-medium text-[11px] inline-flex items-center gap-1">
@@ -2296,9 +2702,402 @@
                             </button>
                             ${notesHtml}
                         </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                            <button type="button" onclick="openEditPunchModal('${escapeHtml(log.id)}')" title="Corregir hora/movimiento"
+                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deletePunchLog('${escapeHtml(log.id)}')" title="Eliminar checada errónea"
+                                class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        /* =====================================================================
+           DEPURACIÓN MANUAL DE CHECADAS Y LIMPIEZA DE BITÁCORA
+           ===================================================================== */
+        function toLocalDatetimeInputValue(dateObj) {
+            const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+            if (Number.isNaN(d.getTime())) return '';
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function openManualPunchModal(defaultDayKey = null, defaultEmpId = null) {
+            const company = getActiveCompany();
+            if (!company) return;
+            const sel = document.getElementById('manualPunchEmployeeId');
+            sel.innerHTML = company.employees.map(e =>
+                `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (No. ${escapeHtml(e.number)})</option>`
+            ).join('');
+
+            document.getElementById('manualPunchModalTitle').textContent = 'Registrar Checada Manual';
+            document.getElementById('editPunchLogId').value = '';
+            if (defaultEmpId && company.employees.some(e => e.id === defaultEmpId)) {
+                sel.value = defaultEmpId;
+            }
+            document.getElementById('manualPunchType').value = 'ENTRADA';
+            const dtVal = defaultDayKey ? `${defaultDayKey}T09:00` : toLocalDatetimeInputValue(new Date());
+            document.getElementById('manualPunchDatetime').value = dtVal;
+            document.getElementById('manualPunchReason').value = '';
+            openModal('manualPunchModal');
+        }
+
+        function openEditPunchModal(logId) {
+            const company = getActiveCompany();
+            if (!company) return;
+            const log = company.logs.find(l => l.id === logId);
+            if (!log) return;
+
+            const sel = document.getElementById('manualPunchEmployeeId');
+            sel.innerHTML = company.employees.map(e =>
+                `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (No. ${escapeHtml(e.number)})</option>`
+            ).join('');
+
+            document.getElementById('manualPunchModalTitle').textContent = `Corregir Checada #${String(log.folio).padStart(5, '0')}`;
+            document.getElementById('editPunchLogId').value = log.id;
+            sel.value = log.employeeId;
+            document.getElementById('manualPunchType').value = log.type;
+            document.getElementById('manualPunchDatetime').value = toLocalDatetimeInputValue(new Date(log.timestampISO));
+            document.getElementById('manualPunchReason').value = '';
+            openModal('manualPunchModal');
+        }
+
+        async function saveManualPunch(event) {
+            event.preventDefault();
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const editId = document.getElementById('editPunchLogId').value;
+            const empId = document.getElementById('manualPunchEmployeeId').value;
+            const type = document.getElementById('manualPunchType').value;
+            const dtLocal = document.getElementById('manualPunchDatetime').value;
+            const reason = document.getElementById('manualPunchReason').value.trim();
+
+            const emp = company.employees.find(e => e.id === empId);
+            if (!emp || !dtLocal) return;
+
+            const parsedDate = new Date(dtLocal);
+            if (Number.isNaN(parsedDate.getTime())) { showToast('Fecha/hora inválida.', 'error'); return; }
+
+            if (editId) {
+                const idx = company.logs.findIndex(l => l.id === editId);
+                if (idx !== -1) {
+                    const existing = company.logs[idx];
+                    const notes = Array.isArray(existing.notes) ? [...existing.notes] : [];
+                    notes.push({ text: `Corrección manual${reason ? `: ${reason}` : ''}`, createdAt: new Date().toISOString() });
+                    company.logs[idx] = {
+                        ...existing,
+                        employeeId: emp.id,
+                        employeeNumber: emp.number,
+                        employeeName: emp.name,
+                        type,
+                        timestampISO: parsedDate.toISOString(),
+                        gps: existing.gps || 'Ajuste Manual',
+                        notes
+                    };
+                }
+            } else {
+                const { log: created } = await createChainedPunchLog(company, emp, type, 'Registro Manual');
+                created.timestampISO = parsedDate.toISOString();
+                if (reason) created.notes.push({ text: `Manual: ${reason}`, createdAt: new Date().toISOString() });
+                company.logs.push(created);
+            }
+
+            closeModal('manualPunchModal');
+            await rebuildHashChainForActiveCompany(true);
+            renderMonthlyCalendar();
+            showToast('Checada guardada y cadena SHA-256 recalculada.', 'success');
+        }
+
+        async function deletePunchLog(logId) {
+            const company = getActiveCompany();
+            if (!company) return;
+            const log = company.logs.find(l => l.id === logId);
+            if (!log) return;
+
+            const ok = confirm(`¿Eliminar el registro #${String(log.folio).padStart(5, '0')} de ${log.employeeName} (${log.type})? Se recalculará la cadena.`);
+            if (!ok) return;
+
+            company.logs = company.logs.filter(l => l.id !== logId);
+            if (canUseCloud() && typeof window.FirebaseBridge.deletePunchLog === 'function') {
+                window.FirebaseBridge.deletePunchLog(company.id, logId).catch(() => {});
+            }
+
+            await rebuildHashChainForActiveCompany(true);
+            renderMonthlyCalendar();
+            showToast('Registro eliminado y cadena recalculada.', 'success');
+        }
+
+        function clearCompanyLogsModal() {
+            const company = getActiveCompany();
+            if (!company) return;
+            const scopeSel = document.getElementById('clearLogsScope');
+            const wrap = document.getElementById('clearLogsBeforeDateWrapper');
+            const cutoff = document.getElementById('clearLogsCutoffDate');
+            scopeSel.value = 'ALL';
+            wrap.classList.add('hidden');
+            cutoff.value = `${new Date().getFullYear()}-01-01`;
+            scopeSel.onchange = () => {
+                wrap.classList.toggle('hidden', scopeSel.value !== 'BEFORE_DATE');
+            };
+            openModal('clearLogsModal');
+        }
+
+        async function executeClearCompanyLogs() {
+            const company = getActiveCompany();
+            if (!company) return;
+            const scope = document.getElementById('clearLogsScope').value;
+            const cutoff = document.getElementById('clearLogsCutoffDate').value;
+
+            if (scope === 'BEFORE_DATE' && !cutoff) {
+                showToast('Selecciona una fecha límite.', 'warning');
+                return;
+            }
+
+            if (scope === 'ALL') {
+                company.logs = [];
+                if (canUseCloud() && typeof window.FirebaseBridge.clearAllCompanyLogs === 'function') {
+                    try { await window.FirebaseBridge.clearAllCompanyLogs(company.id); } catch (e) {}
+                }
+            } else {
+                const toDelete = company.logs.filter(l => getLocalDayKey(l.timestampISO) < cutoff);
+                company.logs = company.logs.filter(l => getLocalDayKey(l.timestampISO) >= cutoff);
+                if (canUseCloud() && typeof window.FirebaseBridge.deletePunchLog === 'function') {
+                    for (const item of toDelete) {
+                        window.FirebaseBridge.deletePunchLog(company.id, item.id).catch(() => {});
+                    }
+                }
+            }
+
+            closeModal('clearLogsModal');
+            await rebuildHashChainForActiveCompany(true);
+            renderMonthlyCalendar();
+            showToast('Bitácora limpiada correctamente.', 'success');
+        }
+
+        /* =====================================================================
+           CALENDARIO MENSUAL POR EMPRESA Y EMPLEADO
+           ===================================================================== */
+        function syncCalendarControls(company) {
+            const empSel = document.getElementById('calendarEmployeeSelect');
+            const monthInp = document.getElementById('calendarMonthInput');
+            if (!company || !empSel || !monthInp) return;
+
+            const prevEmp = empSel.value;
+            const sortedEmps = [...company.employees].sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
+            empSel.innerHTML = sortedEmps.map(e =>
+                `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.number)})</option>`
+            ).join('');
+            if (prevEmp && sortedEmps.some(e => e.id === prevEmp)) {
+                empSel.value = prevEmp;
+            } else if (sortedEmps[0]) {
+                empSel.value = sortedEmps[0].id;
+            }
+
+            if (!monthInp.value) {
+                const now = new Date();
+                monthInp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            }
+        }
+
+        function renderMonthlyCalendar() {
+            const company = getActiveCompany();
+            const grid = document.getElementById('monthlyCalendarGrid');
+            const weeksBox = document.getElementById('calendarWeeksSummary');
+            if (!company || !grid) return;
+
+            syncCalendarControls(company);
+            const empId = document.getElementById('calendarEmployeeSelect')?.value;
+            const monthVal = document.getElementById('calendarMonthInput')?.value;
+            if (!empId || !monthVal) {
+                grid.innerHTML = '<div class="col-span-7 text-center text-xs text-slate-400 py-8">Registra un empleado para usar el calendario.</div>';
+                return;
+            }
+
+            const [year, month] = monthVal.split('-').map(Number);
+            const firstDay = new Date(year, month - 1, 1);
+            const lastDay = new Date(year, month, 0);
+            const startOffset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1; // Lunes=0
+
+            const empLogs = company.logs.filter(l => l.employeeId === empId);
+            const logsByDay = {};
+            empLogs.forEach(l => {
+                const dk = getLocalDayKey(l.timestampISO);
+                if (!dk) return;
+                if (!logsByDay[dk]) logsByDay[dk] = [];
+                logsByDay[dk].push(l);
+            });
+
+            const statusStyles = {
+                WORKED: { cls: 'bg-emerald-50 border-emerald-300 text-emerald-950', badge: 'Laborado' },
+                REST: { cls: 'bg-sky-100 border-sky-300 text-sky-950', badge: 'Descanso' },
+                VACATION: { cls: 'bg-purple-100 border-purple-300 text-purple-950', badge: 'Vacaciones' },
+                LEAVE: { cls: 'bg-amber-100 border-amber-300 text-amber-950', badge: 'Permiso' },
+                ABSENCE: { cls: 'bg-rose-100 border-rose-300 text-rose-950', badge: 'Falta' }
+            };
+
+            const cells = [];
+            for (let i = 0; i < startOffset; i++) {
+                cells.push('<div class="h-24 rounded-xl bg-slate-50/50 border border-dashed border-slate-200"></div>');
+            }
+
+            const weeksInMonth = new Set();
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dObj = new Date(year, month - 1, day);
+                const dk = getLocalDayKey(dObj);
+                weeksInMonth.add(getMondayWeekKey(dk));
+
+                const calEntry = company.calendarEntries?.[empId]?.[dk];
+                const dayPunchList = logsByDay[dk] || [];
+                const effHours = getDayEffectiveHours(company, empId, dk, dayPunchList);
+
+                let cardCls = 'bg-white border-slate-200 hover:border-blue-400 text-slate-800';
+                let tagHtml = '';
+
+                if (calEntry && statusStyles[calEntry.status]) {
+                    cardCls = `${statusStyles[calEntry.status].cls} border-2 hover:brightness-95`;
+                    tagHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/80">${escapeHtml(statusStyles[calEntry.status].badge)}</span>`;
+                } else if (effHours > 0) {
+                    cardCls = 'bg-emerald-50/70 border-emerald-200 hover:border-emerald-400 text-slate-900';
+                    tagHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">Checada</span>`;
+                }
+
+                cells.push(`
+                    <button type="button" onclick="openCalendarDayModal('${dk}', '${escapeHtml(empId)}')"
+                        class="h-24 p-2 rounded-xl border ${cardCls} text-left flex flex-col justify-between transition cursor-pointer">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="font-mono font-bold text-xs">${day}</span>
+                            ${tagHtml}
+                        </div>
+                        <div>
+                            <div class="font-mono font-extrabold text-xs">${effHours.toFixed(2)} hrs</div>
+                            <div class="text-[10px] truncate opacity-80">${escapeHtml(calEntry?.note || (dayPunchList.length ? `${dayPunchList.length} marcas` : 'Clic para editar'))}</div>
+                        </div>
+                    </button>
+                `);
+            }
+            grid.innerHTML = cells.join('');
+
+            // Resumen por semana del mes para el empleado
+            if (weeksBox) {
+                const sortedWeeks = Array.from(weeksInMonth).sort();
+                weeksBox.innerHTML = sortedWeeks.map(wk => {
+                    const [wy, wm, wd] = wk.split('-').map(Number);
+                    let wHrs = 0;
+                    for (let i = 0; i < 7; i++) {
+                        const cur = new Date(wy, wm - 1, wd + i);
+                        const dk = getLocalDayKey(cur);
+                        const pList = logsByDay[dk] || [];
+                        const hasCal = Boolean(company.calendarEntries?.[empId]?.[dk]);
+                        if (pList.length > 0 || hasCal) {
+                            wHrs += getDayEffectiveHours(company, empId, dk, pList);
+                        }
+                    }
+                    const ok = wHrs >= WEEKLY_TARGET_HOURS;
+                    return `
+                        <div class="p-3.5 rounded-xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-white border-slate-200'} shadow-sm">
+                            <div class="text-[11px] font-bold text-slate-700">${escapeHtml(getWeekRangeLabel(wk))}</div>
+                            <div class="flex items-baseline justify-between mt-1">
+                                <span class="text-base font-mono font-extrabold ${ok ? 'text-emerald-700' : 'text-slate-900'}">${wHrs.toFixed(2)} hrs</span>
+                                <span class="text-[10px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'}">Meta 46h</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function onCalendarStatusChange() {
+            const st = document.getElementById('calModalStatus')?.value;
+            const hrsInp = document.getElementById('calModalManualHours');
+            if (!hrsInp) return;
+            if (st === 'REST' || st === 'VACATION' || st === 'LEAVE' || st === 'ABSENCE') {
+                if (!hrsInp.value) hrsInp.value = '0';
+            }
+        }
+
+        function openCalendarDayModal(dayKey, empId) {
+            const company = getActiveCompany();
+            if (!company) return;
+            const emp = company.employees.find(e => e.id === empId);
+            if (!emp) return;
+
+            const dayLogs = company.logs.filter(l => l.employeeId === empId && getLocalDayKey(l.timestampISO) === dayKey);
+            const punchHrs = computePunchHoursForDay(dayLogs);
+            const existing = company.calendarEntries?.[empId]?.[dayKey] || null;
+
+            document.getElementById('calModalDateKey').value = dayKey;
+            document.getElementById('calModalEmpId').value = empId;
+            document.getElementById('calDayModalTitle').textContent = `${emp.name} · ${dayKey}`;
+            document.getElementById('calDayModalSubtitle').textContent = `${company.name}`;
+            document.getElementById('calModalPunchHours').textContent = `${punchHrs.toFixed(2)} hrs (${dayLogs.length} marcas)`;
+
+            document.getElementById('calModalStatus').value = existing?.status || 'WORKED';
+            document.getElementById('calModalManualHours').value = existing && typeof existing.manualHours === 'number' ? String(existing.manualHours) : '';
+            document.getElementById('calModalNote').value = existing?.note || '';
+
+            openModal('calendarDayModal');
+        }
+
+        function saveCalendarDayEntry(event) {
+            event.preventDefault();
+            const company = getActiveCompany();
+            if (!company) return;
+
+            const dayKey = document.getElementById('calModalDateKey').value;
+            const empId = document.getElementById('calModalEmpId').value;
+            const status = document.getElementById('calModalStatus').value;
+            const rawHrs = document.getElementById('calModalManualHours').value.trim();
+            const note = document.getElementById('calModalNote').value.trim();
+
+            if (!company.calendarEntries) company.calendarEntries = {};
+            if (!company.calendarEntries[empId]) company.calendarEntries[empId] = {};
+
+            const manualHours = rawHrs === '' ? null : Number(rawHrs);
+            if (manualHours !== null && (Number.isNaN(manualHours) || manualHours < 0 || manualHours > 24)) {
+                showToast('Ingresa horas válidas entre 0 y 24.', 'warning');
+                return;
+            }
+
+            company.calendarEntries[empId][dayKey] = {
+                status,
+                manualHours,
+                note,
+                updatedAt: new Date().toISOString()
+            };
+
+            if (canUseCloud()) {
+                window.FirebaseBridge.syncCompanyMeta(company).catch(() => {});
+            }
+            saveAppState();
+            closeModal('calendarDayModal');
+            renderMonthlyCalendar();
+            renderLogsTable();
+            showToast('Día actualizado en el calendario mensual.', 'success');
+        }
+
+        function clearCalendarDayEntry() {
+            const company = getActiveCompany();
+            if (!company) return;
+            const dayKey = document.getElementById('calModalDateKey').value;
+            const empId = document.getElementById('calModalEmpId').value;
+
+            if (company.calendarEntries?.[empId]?.[dayKey]) {
+                delete company.calendarEntries[empId][dayKey];
+                if (canUseCloud()) {
+                    window.FirebaseBridge.syncCompanyMeta(company).catch(() => {});
+                }
+                saveAppState();
+            }
+            closeModal('calendarDayModal');
+            renderMonthlyCalendar();
+            renderLogsTable();
+            showToast('Configuración del día eliminada.', 'info');
         }
 
         function openNoteModal(logId) {
@@ -2334,7 +3133,7 @@
             saveAppState();
             closeModal('noteModal');
             renderLogsTable();
-            showToast('Nota administrativa anexada sin alterar el registro original.', 'success');
+            showToast('Nota anexada correctamente.', 'success');
         }
 
         function exportCSV() {
@@ -2358,6 +3157,70 @@
             a.click();
             URL.revokeObjectURL(url);
             showToast('Archivo CSV crudo exportado correctamente.', 'success');
+        }
+
+        async function exportWeeklySummaryPDF() {
+            const company = getActiveCompany();
+            if (!company) return;
+            if (!window.jspdf || !window.jspdf.jsPDF) { showToast('Librería jsPDF no disponible.', 'error'); return; }
+
+            const logs = getFilteredLogs(company);
+            const summary = buildAlphabeticalWeeklySummary(company, logs);
+            const startDate = document.getElementById('filterStartDate')?.value || '-';
+            const endDate = document.getElementById('filterEndDate')?.value || '-';
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' });
+            const pageWidth = doc.internal.pageSize.getWidth();
+
+            doc.setFillColor(15, 23, 42);
+            doc.rect(0, 0, pageWidth, 64, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('RESUMEN SEMANAL / MENSUAL POR EMPLEADO (ORDEN ALFABÉTICO · META 46 HRS)', 36, 27);
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Empresa: ${company.name} (${company.rfc})   |   Periodo: ${startDate} a ${endDate}`, 36, 46);
+
+            const pdfRows = [];
+            summary.forEach(empItem => {
+                if (empItem.weeks.length === 0) {
+                    pdfRows.push([
+                        empItem.employee.name,
+                        empItem.employee.number,
+                        'Sin semana en rango',
+                        '0.00 hrs',
+                        '-46.00 hrs',
+                        'Pendiente',
+                        `${empItem.totalHours.toFixed(2)} hrs`
+                    ]);
+                } else {
+                    empItem.weeks.forEach(w => {
+                        pdfRows.push([
+                            empItem.employee.name,
+                            empItem.employee.number,
+                            w.label,
+                            `${w.hours.toFixed(2)} hrs`,
+                            `${w.diff >= 0 ? '+' : ''}${w.diff.toFixed(2)} hrs`,
+                            w.meetsTarget ? 'CUMPLE (46h+)' : 'BAJO META (<46h)',
+                            `${empItem.totalHours.toFixed(2)} hrs`
+                        ]);
+                    });
+                }
+            });
+
+            doc.autoTable({
+                startY: 78,
+                head: [['Empleado (A-Z)', 'No.', 'Semana (Lun-Dom)', 'Hrs Semana', 'Dif. vs 46h', 'Estatus 46h', 'Total Periodo']],
+                body: pdfRows,
+                styles: { fontSize: 8.5, cellPadding: 5 },
+                headStyles: { fillColor: [30, 58, 138], textColor: [255, 255, 255] },
+                alternateRowStyles: { fillColor: [248, 250, 252] }
+            });
+
+            doc.save(`resumen_semanal_46h_${company.rfc}_${getTodayDateString()}.pdf`);
+            showToast('PDF de Resumen Semanal/Mensual (46 hrs) generado.', 'success');
         }
 
         async function exportOfficialPDF() {
@@ -2413,7 +3276,7 @@
                 doc.setTextColor(30, 41, 59);
                 doc.setFontSize(8);
                 doc.text(`Huella Criptográfica Maestra del Reporte (SHA-256): ${docDigest}`, 36, pageHeight - 26);
-                doc.text(`Documento no editable (Art. 804 LFT) · Página ${p} de ${totalPages}`, 36, pageHeight - 14);
+                doc.text(`Documento de control de asistencia (Art. 804 LFT) · Página ${p} de ${totalPages}`, 36, pageHeight - 14);
             }
 
             doc.save(`reporte_stps_${company.rfc}_${getTodayDateString()}.pdf`);
@@ -2567,7 +3430,7 @@
         }
 
         /* =====================================================================
-           GENERADOR DE CÓDIGOS QR POR EMPRESA (20+ EMPRESAS)
+           GENERADOR Y REGENERACIÓN REAL DE CÓDIGOS QR POR EMPRESA
            ===================================================================== */
         function getCompanyKioskUrl(companyId) {
             const baseUrl = window.location.href.split('?')[0].split('#')[0];
@@ -2582,6 +3445,23 @@
                 }).catch(() => {
                     showToast('No se pudo copiar automáticamente el enlace.', 'warning');
                 });
+            }
+        }
+
+        function drawQrIntoContainer(container, urlText) {
+            if (!container) return;
+            container.innerHTML = '';
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(container, {
+                    text: urlText,
+                    width: 144,
+                    height: 144,
+                    colorDark: "#0f172a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } else {
+                container.innerHTML = `<div class="text-[10px] font-mono text-slate-600 break-all p-2">${escapeHtml(urlText)}</div>`;
             }
         }
 
@@ -2604,6 +3484,10 @@
                             ${escapeHtml(kioskUrl)}
                         </div>
                         <div class="w-full flex gap-2 pt-1">
+                            <button type="button" onclick="regenerateSingleCompanyQR('${escapeHtml(comp.id)}')"
+                                class="py-2 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Regenerar este QR">
+                                <i class="fa-solid fa-rotate"></i>
+                            </button>
                             <button type="button" onclick="copyCompanyLink('${escapeHtml(comp.id)}')"
                                 class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
                                 <i class="fa-solid fa-copy"></i> Copiar Enlace
@@ -2613,22 +3497,28 @@
                 `;
             }).join('');
 
-            if (typeof QRCode !== 'undefined') {
-                appState.companies.forEach(comp => {
-                    const container = document.getElementById(`qr_box_${comp.id}`);
-                    if (container) {
-                        container.innerHTML = '';
-                        new QRCode(container, {
-                            text: getCompanyKioskUrl(comp.id),
-                            width: 144,
-                            height: 144,
-                            colorDark: "#0f172a",
-                            colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.M
-                        });
-                    }
-                });
-            }
+            appState.companies.forEach(comp => {
+                const container = document.getElementById(`qr_box_${comp.id}`);
+                drawQrIntoContainer(container, getCompanyKioskUrl(comp.id));
+            });
+        }
+
+        function regenerateSingleCompanyQR(companyId) {
+            const comp = appState?.companies?.find(c => c.id === companyId);
+            if (!comp) return;
+            const container = document.getElementById(`qr_box_${comp.id}`);
+            drawQrIntoContainer(container, getCompanyKioskUrl(comp.id));
+            showToast(`QR regenerado para ${comp.name}.`, 'success');
+        }
+
+        function regenerateAllCompanyQRs() {
+            if (!appState) return;
+            appState.companies.forEach(comp => {
+                const container = document.getElementById(`qr_box_${comp.id}`);
+                if (container) container.innerHTML = '';
+            });
+            renderAllCompanyQRs();
+            showToast(`Se regeneraron los ${appState.companies.length} códigos QR de empresa.`, 'success');
         }
 
         function renderCompanySwitchers() {
@@ -2780,7 +3670,7 @@
                 showToast('Empresa actualizada correctamente.', 'success');
             } else {
                 const newId = `comp_${Date.now()}`;
-                savedComp = { id: newId, name, rfc, imss, address, shift, hasLunch, employees: [], logs: [] };
+                savedComp = { id: newId, name, rfc, imss, address, shift, hasLunch, calendarEntries: {}, employees: [], logs: [] };
                 appState.companies.push(savedComp);
                 if (!lockedCompanyIdFromUrl) appState.activeCompanyId = newId;
                 showToast(`Nueva empresa "${name}" registrada.`, 'success');
@@ -2888,6 +3778,7 @@
             populateLogFilters(company);
             renderKioskDashboard();
             renderLogsTable();
+            renderMonthlyCalendar();
             renderEmployeesTable();
             renderCompaniesGrid();
             renderAllCompanyQRs();
