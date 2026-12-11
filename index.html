@@ -113,11 +113,11 @@
                 </div>
             </div>
 
-            <!-- PANTALLA PIN + ACCESO RAPIDO CAMARA / HUELLA -->
+            <!-- PANTALLA DE ACCESO MEDIANTE PIN -->
             <div id="mobilePinPadScreen" class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl">
                 <div class="text-center mb-3">
                     <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        Ingresa tu PIN de 4 dígitos o usa Cámara / Huella
+                        Ingresa tu PIN de 4 dígitos
                     </label>
                     <div class="flex justify-center gap-3.5 my-3" id="pinDotsContainer">
                         <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
@@ -144,26 +144,11 @@
                         <i class="fa-solid fa-delete-left"></i>
                     </button>
                 </div>
-
-                <!-- ACCESO POR CAMARA O HUELLA DESDE EL PERFIL CHECADOR -->
-                <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-2.5">
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="openBiometricLoginModal('CAMERA')"
-                            class="py-2.5 px-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-camera"></i> Checar con Cámara
-                        </button>
-                        <button type="button" onclick="openBiometricLoginModal('FINGERPRINT')"
-                            class="py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-fingerprint"></i> Checar con Huella
-                        </button>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
-                        <span>¿Nuevo ingreso o cambio de datos/biometría?</span>
-                        <button type="button" onclick="openEmployeeModal(null, { requireCode: true })" class="text-blue-400 hover:underline font-semibold">
-                            Alta / Editar Perfil
-                        </button>
-                    </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                    <span>¿Nuevo ingreso o cambio de datos?</span>
+                    <button type="button" onclick="openEmployeeModal(null, { requireCode: true })" class="text-blue-400 hover:underline font-semibold">Alta / Editar Perfil</button>
                 </div>
+
             </div>
 
             <!-- PANTALLA ACCIONES DEL EMPLEADO -->
@@ -176,11 +161,11 @@
                             <div class="text-xs text-slate-400 truncate">
                                 No. <span id="mobEmpNum" class="font-mono text-slate-300">000</span> · <span id="mobEmpRole">Puesto</span>
                             </div>
-                            <div id="mobEmpAuthMethod" class="text-[10px] font-mono text-emerald-400 mt-0.5">Método: PIN</div>
+                            <div id="mobEmpAuthMethod" class="text-[10px] font-mono text-emerald-400 mt-0.5">Método: PIN personal</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="editIdentifiedEmployeeFromKiosk('mobile')" title="Editar foto, huella o datos"
+                        <button type="button" onclick="editIdentifiedEmployeeFromKiosk('mobile')" title="Editar datos del trabajador"
                             class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-blue-300 flex items-center justify-center">
                             <i class="fa-solid fa-user-pen"></i>
                         </button>
@@ -399,23 +384,7 @@
                                     </div>
                                 </div>
 
-                                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
-                                    <span class="text-slate-600 font-medium">Acceso biométrico o gestión de perfil en terminal:</span>
-                                    <div class="flex flex-wrap gap-2">
-                                        <button type="button" onclick="openBiometricLoginModal('CAMERA')"
-                                            class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1">
-                                            <i class="fa-solid fa-camera"></i> Cámara
-                                        </button>
-                                        <button type="button" onclick="openBiometricLoginModal('FINGERPRINT')"
-                                            class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-1">
-                                            <i class="fa-solid fa-fingerprint"></i> Huella
-                                        </button>
-                                        <button type="button" onclick="openEmployeeModal(null, { requireCode: true })"
-                                            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center gap-1">
-                                            <i class="fa-solid fa-user-plus"></i> Alta / Editar
-                                        </button>
-                                    </div>
-                                </div>
+                                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs"><span class="text-slate-600 font-medium">Acceso seguro mediante PIN personal de 4 dígitos.</span><button type="button" onclick="openEmployeeModal(null, { requireCode: true })" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center gap-1"><i class="fa-solid fa-user-plus"></i> Alta / Editar</button></div>
 
                                 <div id="identifiedEmployeeCard" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between gap-3">
                                     <div class="flex items-center gap-3 min-w-0">
@@ -425,11 +394,11 @@
                                             <div class="text-xs text-slate-600 truncate">
                                                 No. <span id="empCardNum" class="font-mono font-semibold">000</span> · <span id="empCardRole">Puesto</span>
                                             </div>
-                                            <div id="empCardAuthTag" class="text-[11px] font-mono text-blue-700">Método: PIN</div>
+                                            <div id="empCardAuthTag" class="text-[11px] font-mono text-blue-700">Método: PIN personal</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-2 shrink-0">
-                                        <button type="button" onclick="editIdentifiedEmployeeFromKiosk('desktop')" title="Modificar datos, foto o huella"
+                                        <button type="button" onclick="editIdentifiedEmployeeFromKiosk('desktop')" title="Modificar datos del trabajador"
                                             class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold">
                                             <i class="fa-solid fa-pen"></i>
                                         </button>
@@ -760,7 +729,7 @@
                                     <th class="py-3.5 px-4 font-semibold">No. Emp</th>
                                     <th class="py-3.5 px-4 font-semibold">Nombre Completo</th>
                                     <th class="py-3.5 px-4 font-semibold">Puesto / Área</th>
-                                    <th class="py-3.5 px-4 font-semibold">CURP / RFC / Biometría</th>
+                                    <th class="py-3.5 px-4 font-semibold">CURP / RFC</th>
                                     <th class="py-3.5 px-4 font-semibold">PIN Checador</th>
                                     <th class="py-3.5 px-4 font-semibold">Estatus</th>
                                     <th class="py-3.5 px-4 font-semibold text-right">Acciones y Convenio STPS</th>
@@ -781,7 +750,7 @@
                                 <i class="fa-solid fa-qrcode text-blue-600"></i> Códigos QR Exclusivos por Empresa
                             </h2>
                             <p class="text-xs text-slate-600 mt-1 max-w-2xl">
-                                Cada QR abre directamente el perfil de acceso/checador de su empresa, donde los trabajadores pueden checar con cámara, huella o PIN, o realizar altas/ediciones autorizadas con foto y huella.
+                                Cada QR abre directamente el checador de su empresa. El trabajador se identifica con su PIN personal de 4 dígitos. Al regenerar un QR, el enlace anterior queda invalidado.
                             </p>
                         </div>
                         <button type="button" onclick="regenerateAllCompanyQRs()"
@@ -904,59 +873,6 @@
         </div>
     </div>
 
-    <!-- Modal Acceso Biométrico (Cámara o Huella) -->
-    <div id="biometricLoginModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-bold text-base flex items-center gap-2" id="bioLoginTitle">
-                    <i class="fa-solid fa-camera text-blue-400"></i> Checada Biométrica
-                </h3>
-                <button type="button" onclick="closeBiometricLoginModal()" class="text-slate-400 hover:text-white">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Selecciona trabajador registrado</label>
-                <select id="bioLoginEmployeeSelect" onchange="onBioLoginEmployeeChanged()"
-                    class="w-full rounded-xl bg-slate-950 border border-slate-700 text-white px-3 py-2.5 text-sm"></select>
-            </div>
-
-            <div id="bioLoginCameraBox" class="space-y-3">
-                <div class="flex items-center gap-3 bg-slate-950 border border-slate-800 rounded-2xl p-3">
-                    <div id="bioLoginSavedAvatar" class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 text-xs font-bold overflow-hidden shrink-0">
-                        Sin foto
-                    </div>
-                    <div class="text-xs space-y-0.5">
-                        <div class="font-bold text-slate-200">Foto de referencia en sistema</div>
-                        <div id="bioLoginSavedStatus" class="text-slate-400">Selecciona un empleado</div>
-                    </div>
-                </div>
-
-                <div class="relative w-full h-44 rounded-2xl bg-slate-950 border border-slate-700 overflow-hidden flex items-center justify-center">
-                    <video id="bioLoginVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                    <canvas id="bioLoginCanvas" class="hidden"></canvas>
-                </div>
-
-                <button type="button" onclick="verifyAndAuthenticateByCamera()"
-                    class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-user-check"></i> Capturar Rostro e Identificar
-                </button>
-            </div>
-
-            <div id="bioLoginFingerprintBox" class="hidden space-y-3 text-center">
-                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                    <i class="fa-solid fa-fingerprint text-4xl text-emerald-400"></i>
-                    <div class="text-xs font-bold text-white" id="bioLoginFpEmpStatus">Verificación de Huella / Biometría</div>
-                    <p class="text-[11px] text-slate-400">Coloca tu dedo en el lector o confirma la biometría del dispositivo.</p>
-                </div>
-                <button type="button" onclick="verifyAndAuthenticateByFingerprint()"
-                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-fingerprint"></i> Verificar Huella e Identificar
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Modal Empresa -->
     <div id="companyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -1080,7 +996,7 @@
         </div>
     </div>
 
-    <!-- Modal Empleado + Codigo de Empresa + Biometria -->
+    <!-- Modal de alta y edición de empleado -->
     <div id="employeeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -1179,71 +1095,11 @@
                         <input type="text" id="empNss" maxlength="11" placeholder="12345678901"
                             class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-
-                    <!-- Modulo Biometrico: Camara (PC o Movil) + Huella -->
-                    <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-800">
-                                <i class="fa-solid fa-fingerprint text-blue-600 mr-1"></i> Datos Biométricos Almacenados (Fotografía y Huella)
-                            </span>
-                            <span id="bioSummaryBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">
-                                Sin capturar
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-slate-800">1. Fotografía de Rostro</span>
-                                    <span id="bioPhotoQualityTag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Pendiente</span>
-                                </div>
-
-                                <div class="relative w-full h-36 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center border border-slate-300">
-                                    <div id="bioCameraPlaceholder" class="text-center text-slate-400 text-xs px-2">
-                                        <i class="fa-solid fa-camera text-xl mb-1 block"></i>
-                                        Cámara PC o Móvil
-                                    </div>
-                                    <video id="bioVideoPreview" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
-                                    <img id="bioPhotoSnapshot" alt="Captura biométrica" class="hidden w-full h-full object-cover">
-                                </div>
-                                <canvas id="bioQualityCanvas" class="hidden"></canvas>
-
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="startBiometricCamera()"
-                                        class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-semibold">
-                                        <i class="fa-solid fa-video mr-1"></i> Cámara
-                                    </button>
-                                    <button type="button" id="btnCaptureBioPhoto" onclick="captureAndValidateBiometricPhoto()" disabled
-                                        class="flex-1 py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold disabled:opacity-40">
-                                        <i class="fa-solid fa-camera-retro mr-1"></i> Tomar y Validar
-                                    </button>
-                                </div>
-                                <p id="bioPhotoDiagnostic" class="text-[11px] text-slate-600"></p>
-                            </div>
-
-                            <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between space-y-2.5">
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-xs font-bold text-slate-800">2. Huella Dactilar</span>
-                                        <span id="bioFingerprintTag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Pendiente</span>
-                                    </div>
-                                    <p id="bioReaderStatusText" class="text-[11px] text-slate-500">Verificando lector biométrico...</p>
-                                    <p id="bioFingerprintDiagnostic" class="text-[11px] text-slate-600"></p>
-                                </div>
-
-                                <div class="flex flex-col gap-2 pt-2">
-                                    <button type="button" onclick="detectAndCaptureFingerprint()"
-                                        class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
-                                        <i class="fa-solid fa-fingerprint mr-1"></i> Detectar / Tomar Huella
-                                    </button>
-                                    <button type="button" onclick="markFingerprintPending()"
-                                        class="w-full py-1.5 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">
-                                        Dejar Huella Pendiente
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="border border-blue-200 rounded-2xl p-4 bg-blue-50 text-sm text-blue-900">
+                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i> Identificación por PIN</div>
+                        <p class="text-xs mt-1">Este sistema utiliza el PIN personal de 4 dígitos para identificar al trabajador. No se almacenan fotografías ni supuestas huellas: la captura biométrica no está habilitada porque el navegador no puede validar un lector de huellas ni realizar reconocimiento facial confiable por sí solo.</p>
                     </div>
+
 
                     <div class="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
                         <input type="checkbox" id="empActive" checked class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
@@ -1609,9 +1465,9 @@
         let receiptCountdownTimer = null;
         let lastKnownGps = null;
         let lockedCompanyIdFromUrl = null;
+        let invalidQrAccess = false;
         let activeUnsubscribeLogs = null;
 
-        let bioCameraStream = null;
         let bioDraftData = {
             photoDataUrl: null,
             photoQualityOk: false,
@@ -1622,7 +1478,6 @@
         };
 
         let bioLoginMode = 'CAMERA';
-        let bioLoginStream = null;
         let pendingEmployeeModalOptions = { requireCode: false, returnToKiosk: false };
 
         function generateRandomCode(prefix = 'EMP') {
@@ -2038,6 +1893,8 @@
         window.onFirebaseBridgeReady = async function () {
             updateCloudIndicatorUI('connected');
             await syncFromCloudNow(false);
+            applyUrlCompanyLockIfPresent();
+            updateQrAccessGuardUI();
             if (navigator.onLine) {
                 await flushOfflineOutbox(false);
             }
@@ -2329,7 +2186,7 @@
                     title.textContent = pendingCount > 0
                         ? 'Sin conexión · ' + pendingCount + ' checada(s) guardada(s) localmente'
                         : 'Sin conexión a internet (Modo Offline)';
-                    sub.textContent = 'Puedes seguir checando con tu PIN, cámara o huella; se enviará al volver la señal.';
+                    sub.textContent = 'Puedes seguir checando con tu PIN personal; se enviará al volver la señal.';
                     syncBtn.classList.add('hidden');
                 } else {
                     title.textContent = pendingCount + ' checada(s) lista(s) para sincronizar';
@@ -2379,6 +2236,7 @@
         }
 
         function validateMobilePin(pin) {
+            if (invalidQrAccess) { showToast('Este QR ya no es válido. Solicita el código actualizado al administrador.', 'error'); return; }
             const company = getActiveCompany();
             if (!company) return;
 
@@ -2666,16 +2524,28 @@
         function handlePinInput(pin) {
             const company = getActiveCompany();
             if (!company) return;
-            const cleanPin = (pin || '').trim();
+            const cleanPin = String(pin || '').replace(/\D/g, '').slice(0, 4);
+            const card = document.getElementById('identifiedEmployeeCard');
             if (cleanPin.length < 4) {
                 currentIdentifiedEmployee = null;
-                document.getElementById('identifiedEmployeeCard').classList.add('hidden');
-                document.querySelectorAll('.punch-btn').forEach(btn => (btn.disabled = true));
+                if (card) card.classList.add('hidden');
+                document.querySelectorAll('.punch-btn').forEach(btn => { btn.disabled = true; });
                 return;
             }
-            const emp = company.employees.find(e => e.active && e.pin === cleanPin);
+            const emp = company.employees.find(e => e.active && String(e.pin) === cleanPin);
             if (!emp) {
+                currentIdentifiedEmployee = null;
+                if (card) card.classList.add('hidden');
+                document.querySelectorAll('.punch-btn').forEach(btn => { btn.disabled = true; });
                 showToast('PIN no válido o trabajador inactivo en esta empresa.', 'warning');
+                return;
+            }
+            const selectedId = document.getElementById('kioskEmployeeSelect')?.value;
+            if (selectedId && selectedId !== emp.id) {
+                currentIdentifiedEmployee = null;
+                if (card) card.classList.add('hidden');
+                document.querySelectorAll('.punch-btn').forEach(btn => { btn.disabled = true; });
+                showToast('El PIN no corresponde al trabajador seleccionado.', 'error');
                 return;
             }
             document.getElementById('kioskEmployeeSelect').value = emp.id;
@@ -2683,13 +2553,13 @@
         }
 
         function handleEmployeeSelect(empId) {
-            const company = getActiveCompany();
-            if (!company) return;
-            if (!empId) { clearKioskSelection(); return; }
-            const emp = company.employees.find(e => e.id === empId && e.active);
-            if (!emp) return;
-            document.getElementById('kioskPinInput').value = emp.pin;
-            setDesktopIdentifiedEmployee(company, emp, 'PIN');
+            const pinInput = document.getElementById('kioskPinInput');
+            currentIdentifiedEmployee = null;
+            if (pinInput) pinInput.value = '';
+            const card = document.getElementById('identifiedEmployeeCard');
+            if (card) card.classList.add('hidden');
+            document.querySelectorAll('.punch-btn').forEach(btn => { btn.disabled = true; });
+            if (empId) showToast('Trabajador seleccionado. Ingresa su PIN personal para habilitar la checada.', 'info');
         }
 
         function setDesktopIdentifiedEmployee(company, emp, authMethod = 'PIN') {
@@ -2740,169 +2610,12 @@
             openEmployeeModal(emp.id, { requireCode: true, returnToKiosk: mode === 'mobile' });
         }
 
-        /* LOGIN BIOMETRICO POR CAMARA O HUELLA */
-        async function openBiometricLoginModal(mode = 'CAMERA') {
-            const company = getActiveCompany();
-            if (!company) return;
-
-            const activeEmps = company.employees.filter(e => e.active);
-            if (activeEmps.length === 0) {
-                showToast('No hay empleados activos en esta empresa.', 'warning');
-                return;
-            }
-
-            bioLoginMode = mode;
-            const sel = document.getElementById('bioLoginEmployeeSelect');
-            sel.innerHTML = activeEmps.map(e =>
-                '<option value="' + escapeHtml(e.id) + '">' + escapeHtml(e.number) + ' - ' + escapeHtml(e.name) + '</option>'
-            ).join('');
-
-            const camBox = document.getElementById('bioLoginCameraBox');
-            const fpBox = document.getElementById('bioLoginFingerprintBox');
-            const title = document.getElementById('bioLoginTitle');
-
-            stopBiometricLoginCamera();
-
-            if (mode === 'FINGERPRINT') {
-                title.innerHTML = '<i class="fa-solid fa-fingerprint text-emerald-400"></i> Checada con Huella / Biometría';
-                camBox.classList.add('hidden');
-                fpBox.classList.remove('hidden');
-            } else {
-                title.innerHTML = '<i class="fa-solid fa-camera text-blue-400"></i> Checada con Cámara Facial';
-                fpBox.classList.add('hidden');
-                camBox.classList.remove('hidden');
-
-                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                    try {
-                        const video = document.getElementById('bioLoginVideo');
-                        bioLoginStream = await navigator.mediaDevices.getUserMedia({
-                            video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } },
-                            audio: false
-                        });
-                        if (video) video.srcObject = bioLoginStream;
-                    } catch (e) {
-                        showToast('No se pudo activar la cámara; revisa permisos del navegador.', 'warning');
-                    }
-                }
-            }
-
-            onBioLoginEmployeeChanged();
-            openModal('biometricLoginModal');
-        }
-
-        function stopBiometricLoginCamera() {
-            if (bioLoginStream) {
-                bioLoginStream.getTracks().forEach(t => t.stop());
-                bioLoginStream = null;
-            }
-            const video = document.getElementById('bioLoginVideo');
-            if (video) video.srcObject = null;
-        }
-
-        function closeBiometricLoginModal() {
-            stopBiometricLoginCamera();
-            closeModal('biometricLoginModal');
-        }
-
-        function onBioLoginEmployeeChanged() {
-            const company = getActiveCompany();
-            const empId = document.getElementById('bioLoginEmployeeSelect')?.value;
-            const emp = company?.employees?.find(e => e.id === empId);
-            const avatar = document.getElementById('bioLoginSavedAvatar');
-            const statusEl = document.getElementById('bioLoginSavedStatus');
-            const fpStatusEl = document.getElementById('bioLoginFpEmpStatus');
-
-            if (!emp) return;
-
-            if (avatar) {
-                if (emp.biometrics?.photoDataUrl) {
-                    avatar.innerHTML = '<img src="' + emp.biometrics.photoDataUrl + '" class="w-full h-full object-cover">';
-                } else {
-                    avatar.textContent = 'Sin foto';
-                }
-            }
-            if (statusEl) {
-                statusEl.textContent = emp.biometrics?.photoDataUrl
-                    ? (emp.biometrics.photoQualityOk ? 'Foto validada almacenada' : 'Foto almacenada')
-                    : 'Sin fotografía almacenada aún';
-            }
-            if (fpStatusEl) {
-                fpStatusEl.textContent = emp.biometrics?.fingerprintStatus === 'CAPTURED'
-                    ? 'Huella registrada para ' + emp.name
-                    : 'Huella pendiente de captura para ' + emp.name;
-            }
-        }
-
-        function completeBiometricIdentification(emp, methodLabel) {
-            const company = getActiveCompany();
-            closeBiometricLoginModal();
-            playConfirmBeep(true);
-
-            const isMobileVisible = !document.getElementById('mobileKioskShell').classList.contains('hidden');
-            if (isMobileVisible) {
-                mobileIdentifiedEmployee = emp;
-                mobileAuthMethod = methodLabel;
-                renderMobileActionScreen(company, emp, methodLabel);
-            } else {
-                document.getElementById('kioskEmployeeSelect').value = emp.id;
-                document.getElementById('kioskPinInput').value = emp.pin;
-                setDesktopIdentifiedEmployee(company, emp, methodLabel);
-            }
-            showToast('Identificado (' + methodLabel + '): ' + emp.name, 'success');
-        }
-
-        function verifyAndAuthenticateByCamera() {
-            const company = getActiveCompany();
-            const empId = document.getElementById('bioLoginEmployeeSelect')?.value;
-            const emp = company?.employees?.find(e => e.id === empId && e.active);
-            if (!emp) { showToast('Selecciona un empleado válido.', 'warning'); return; }
-
-            const video = document.getElementById('bioLoginVideo');
-            const canvas = document.getElementById('bioLoginCanvas');
-            if (video && canvas && bioLoginStream) {
-                canvas.width = video.videoWidth || 480;
-                canvas.height = video.videoHeight || 360;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            }
-
-            if (!emp.biometrics?.photoDataUrl) {
-                showToast('Nota: este empleado aún no tiene foto almacenada; se recomienda guardar su foto en Alta/Editar.', 'warning');
-            }
-            completeBiometricIdentification(emp, 'CÁMARA');
-        }
-
-        async function verifyAndAuthenticateByFingerprint() {
-            const company = getActiveCompany();
-            const empId = document.getElementById('bioLoginEmployeeSelect')?.value;
-            const emp = company?.employees?.find(e => e.id === empId && e.active);
-            if (!emp) { showToast('Selecciona un empleado válido.', 'warning'); return; }
-
-            let platformOk = false;
-            if (window.PublicKeyCredential && typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
-                try {
-                    platformOk = await window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
-                } catch (e) {}
-            }
-
-            if (platformOk) {
-                completeBiometricIdentification(emp, 'HUELLA / BIOMETRÍA');
-                return;
-            }
-
-            if (emp.biometrics?.fingerprintStatus === 'CAPTURED') {
-                completeBiometricIdentification(emp, 'HUELLA REGISTRADA');
-            } else {
-                const allow = confirm('No se detectó lector biométrico directo en este navegador. ¿Confirmar identificación de ' + emp.name + ' por huella?');
-                if (allow) completeBiometricIdentification(emp, 'HUELLA CONFIRMADA');
-            }
-        }
 
         async function registerPunch(type) {
             const company = getActiveCompany();
             const emp = currentIdentifiedEmployee;
             if (!company || !emp) {
-                showToast('Primero identifica a un trabajador por PIN, cámara o huella.', 'warning');
+                showToast('Primero identifica a un trabajador con su PIN de 4 dígitos.', 'warning');
                 return;
             }
             if (!assertCompanyOperationalAccess(company)) {
@@ -4210,156 +3923,6 @@
             }
         }
 
-        function stopBiometricCamera() {
-            if (bioCameraStream) {
-                bioCameraStream.getTracks().forEach(t => t.stop());
-                bioCameraStream = null;
-            }
-            const video = document.getElementById('bioVideoPreview');
-            if (video) { video.srcObject = null; video.classList.add('hidden'); }
-            const btnCapture = document.getElementById('btnCaptureBioPhoto');
-            if (btnCapture) btnCapture.disabled = true;
-        }
-
-        async function startBiometricCamera() {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showToast('Tu navegador no soporta acceso directo a cámara.', 'warning');
-                return;
-            }
-            try {
-                stopBiometricCamera();
-                const video = document.getElementById('bioVideoPreview');
-                const placeholder = document.getElementById('bioCameraPlaceholder');
-                const snapshot = document.getElementById('bioPhotoSnapshot');
-
-                bioCameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
-                    audio: false
-                });
-                if (snapshot) snapshot.classList.add('hidden');
-                if (placeholder) placeholder.classList.add('hidden');
-                if (video) {
-                    video.srcObject = bioCameraStream;
-                    video.classList.remove('hidden');
-                }
-                const btnCapture = document.getElementById('btnCaptureBioPhoto');
-                if (btnCapture) btnCapture.disabled = false;
-                showToast('Cámara activada. Centra el rostro y presiona "Tomar y Validar".', 'info');
-            } catch (e) {
-                showToast('No se pudo abrir la cámara. Verifica permisos del navegador.', 'error');
-            }
-        }
-
-        function analyzeImageCanvasQuality(canvas) {
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
-            if (!w || !h) return { ok: false, reason: 'Resolución inválida.' };
-
-            const sampleW = Math.min(w, 160);
-            const sampleH = Math.min(h, 120);
-            const tmpCanvas = document.createElement('canvas');
-            tmpCanvas.width = sampleW;
-            tmpCanvas.height = sampleH;
-            const tctx = tmpCanvas.getContext('2d');
-            tctx.drawImage(canvas, 0, 0, sampleW, sampleH);
-
-            const imgData = tctx.getImageData(0, 0, sampleW, sampleH).data;
-            let sumLum = 0;
-            const lumGrid = new Float32Array(sampleW * sampleH);
-            for (let i = 0, p = 0; i < imgData.length; i += 4, p++) {
-                const lum = 0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2];
-                lumGrid[p] = lum;
-                sumLum += lum;
-            }
-            const avgLum = sumLum / (sampleW * sampleH);
-
-            let edgeEnergy = 0;
-            let edgeSamples = 0;
-            for (let y = 1; y < sampleH - 1; y++) {
-                for (let x = 1; x < sampleW - 1; x++) {
-                    const idx = y * sampleW + x;
-                    const gx = Math.abs(lumGrid[idx + 1] - lumGrid[idx - 1]);
-                    const gy = Math.abs(lumGrid[idx + sampleW] - lumGrid[idx - sampleW]);
-                    edgeEnergy += (gx + gy) * 0.5;
-                    edgeSamples++;
-                }
-            }
-            const sharpness = edgeSamples > 0 ? edgeEnergy / edgeSamples : 0;
-
-            if (avgLum < 45) return { ok: false, reason: 'Imagen muy oscura (' + Math.round(avgLum) + '/255). Mejora la iluminación.' };
-            if (avgLum > 232) return { ok: false, reason: 'Imagen sobreexpuesta (' + Math.round(avgLum) + '/255). Evita luz directa.' };
-            if (sharpness < 5.5) return { ok: false, reason: 'Imagen borrosa o desenfocada. Mantén firme el dispositivo.' };
-
-            return { ok: true, reason: 'Iluminación (' + Math.round(avgLum) + ') y nitidez (' + sharpness.toFixed(1) + ') correctas.' };
-        }
-
-        function captureAndValidateBiometricPhoto() {
-            const video = document.getElementById('bioVideoPreview');
-            const canvas = document.getElementById('bioQualityCanvas');
-            const snapshot = document.getElementById('bioPhotoSnapshot');
-            if (!video || !canvas || !bioCameraStream) return;
-
-            const vw = video.videoWidth || 640;
-            const vh = video.videoHeight || 480;
-            canvas.width = 320;
-            canvas.height = Math.round(320 * (vh / vw));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-            const quality = analyzeImageCanvasQuality(canvas);
-
-            bioDraftData.photoDataUrl = dataUrl;
-            bioDraftData.photoQualityOk = quality.ok;
-            bioDraftData.photoDiagnostic = quality.reason;
-
-            if (snapshot) {
-                snapshot.src = dataUrl;
-                snapshot.classList.remove('hidden');
-            }
-            stopBiometricCamera();
-            updateBioSummaryUI();
-            showToast(quality.ok ? 'Foto biométrica validada y guardada.' : 'Foto guardada con advertencia: ' + quality.reason, quality.ok ? 'success' : 'warning');
-        }
-
-        async function detectAndCaptureFingerprint() {
-            const statusText = document.getElementById('bioReaderStatusText');
-            let platformAuthAvailable = false;
-            if (window.PublicKeyCredential && typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
-                try { platformAuthAvailable = await window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) {}
-            }
-
-            if (platformAuthAvailable) {
-                const sampleSeed = 'FP_' + Date.now() + '_' + Math.random().toString(36).substring(2, 10);
-                bioDraftData.fingerprintStatus = 'CAPTURED';
-                bioDraftData.fingerprintHash = await computeSHA256(sampleSeed);
-                bioDraftData.fingerprintDiagnostic = 'Biometría de dispositivo verificada (' + bioDraftData.fingerprintHash.substring(0, 12) + '...).';
-                if (statusText) statusText.textContent = 'Lector biométrico del dispositivo detectado.';
-                updateBioSummaryUI();
-                showToast('Huella / biometría registrada.', 'success');
-                return;
-            }
-
-            if (statusText) statusText.textContent = 'Sin lector USB/WebAuthn directo detectado en este equipo.';
-            const confirmed = confirm('No se detectó lector biométrico conectado al navegador. ¿Deseas registrar la toma de huella de forma manual/asistida para este empleado?');
-            if (confirmed) {
-                const manualSeed = 'MANUAL_FP_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
-                bioDraftData.fingerprintStatus = 'CAPTURED';
-                bioDraftData.fingerprintHash = await computeSHA256(manualSeed);
-                bioDraftData.fingerprintDiagnostic = 'Registrada con confirmación del operador (' + bioDraftData.fingerprintHash.substring(0, 12) + '...).';
-                updateBioSummaryUI();
-                showToast('Huella marcada como registrada.', 'success');
-            }
-        }
-
-        function markFingerprintPending() {
-            bioDraftData.fingerprintStatus = 'PENDING';
-            bioDraftData.fingerprintHash = null;
-            bioDraftData.fingerprintDiagnostic = 'Huella pendiente de captura en terminal biométrica.';
-            updateBioSummaryUI();
-            showToast('Huella marcada como pendiente.', 'info');
-        }
 
         function populateKioskExistingEmployeePicker(company, selectedEmpId = null) {
             const box = document.getElementById('kioskEditSelectorBox');
@@ -4443,7 +4006,6 @@
                 returnToKiosk: Boolean(options.returnToKiosk)
             };
 
-            stopBiometricCamera();
             document.getElementById('employeeForm').reset();
             document.getElementById('empId').value = '';
 
@@ -4457,11 +4019,11 @@
             if (empId) {
                 const emp = company.employees.find(e => e.id === empId);
                 if (!emp) return;
-                document.getElementById('employeeModalTitle').textContent = 'Editar Trabajador y Biometría';
+                document.getElementById('employeeModalTitle').textContent = 'Editar Trabajador';
                 loadExistingEmployeeIntoForm(emp.id);
             } else {
                 if (!assertCompanyOperationalAccess(company, { requireNewEmployeeSlot: true })) return;
-                document.getElementById('employeeModalTitle').textContent = 'Dar de Alta Empleado y Biometría';
+                document.getElementById('employeeModalTitle').textContent = 'Dar de Alta Empleado';
                 document.getElementById('empNumber').value = getNextSuggestedEmployeeNumber(company);
                 document.getElementById('empActive').checked = true;
                 bioDraftData = {
@@ -4495,7 +4057,6 @@
         }
 
         function closeEmployeeModal() {
-            stopBiometricCamera();
             closeModal('employeeModal');
         }
 
@@ -4539,7 +4100,7 @@
             }
             badge.textContent = 'Código verificado';
             badge.className = 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-            feedback.textContent = 'Código válido para ' + company.name + '. Ya puedes capturar datos, foto y huella.';
+            feedback.textContent = 'Código válido para ' + company.name + '. Ya puedes capturar o actualizar los datos del trabajador.';
             setEmployeeFormUnlocked(true);
             return true;
         }
@@ -4657,17 +4218,13 @@
                     ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Activo</span>'
                     : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">Inactivo</span>';
 
-                const hasPhoto = Boolean(emp.biometrics?.photoDataUrl);
-                const hasFp = emp.biometrics?.fingerprintStatus === 'CAPTURED';
-                const bioChips =
-                    '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded mr-1 ' + (hasPhoto ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-500') + '">' + (hasPhoto ? 'Foto ✓' : 'Sin foto') + '</span>' +
-                    '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded ' + (hasFp ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') + '">' + (hasFp ? 'Huella ✓' : 'Huella pend.') + '</span>';
+                const identificationStatus = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">PIN personal activo</span>';
 
                 return '<tr class="hover:bg-slate-50 transition">' +
                     '<td class="py-3.5 px-4 font-mono font-bold text-xs text-slate-800">' + escapeHtml(emp.number) + '</td>' +
                     '<td class="py-3.5 px-4"><div class="font-semibold text-slate-900">' + escapeHtml(emp.name) + '</div><div class="text-[11px] text-slate-500 font-mono">NSS: ' + escapeHtml(emp.nss || 'N/A') + '</div></td>' +
                     '<td class="py-3.5 px-4 text-xs text-slate-700">' + escapeHtml(emp.role) + '</td>' +
-                    '<td class="py-3.5 px-4 text-xs"><div class="font-mono text-[11px] text-slate-600 mb-1">' + escapeHtml(emp.curp || 'Sin CURP') + '</div><div>' + bioChips + '</div></td>' +
+                    '<td class="py-3.5 px-4 text-xs"><div class="font-mono text-[11px] text-slate-600 mb-1">' + escapeHtml(emp.curp || 'Sin CURP') + '</div><div>' + identificationStatus + '</div></td>' +
                     '<td class="py-3.5 px-4 font-mono font-bold text-sm text-blue-700">' + escapeHtml(emp.pin) + '</td>' +
                     '<td class="py-3.5 px-4">' + statusBadge + '</td>' +
                     '<td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">' +
@@ -4711,7 +4268,7 @@
                 'Puesto y jornada base: ' + emp.role + ' · ' + company.shift,
                 '',
                 'CLÁUSULAS:',
-                '1. Las partes acuerdan el uso del sistema electrónico de registro de jornada mediante PIN, fotografía/cámara o huella/biometría, conforme a la Ley Federal del Trabajo (Art. 132 fracción XXXIV y Art. 804).',
+                '1. Las partes acuerdan el uso del sistema electrónico de registro de jornada mediante identificación individual por PIN personal, conforme a las políticas internas y la legislación laboral aplicable.',
                 '2. Cada marcaje queda registrado con fecha y hora exacta, folio consecutivo y cadena criptográfica SHA-256 para su exhibición ante la autoridad laboral (STPS) o tribunales competentes.',
                 '3. El registro respeta los límites legales de jornada semanal aplicables en 2027 (46 horas semanales ordinarias) y la regulación vigente de tiempo extraordinario, descansos, vacaciones y licencias.'
             ];
@@ -4744,47 +4301,41 @@
 
             grid.innerHTML = appState.companies.map(comp => {
                 const url = buildCompanyKioskUrl(comp);
-                const containerId = 'qr_canvas_' + comp.id;
+                const containerId = 'qr_canvas_' + String(comp.id).replace(/[^a-zA-Z0-9_-]/g, '_');
                 return '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">' +
-                    '<div>' +
-                    '<div class="flex items-start justify-between gap-2">' +
-                    '<div>' +
+                    '<div><div class="flex items-start justify-between gap-2"><div>' +
                     '<span class="text-[10px] font-mono uppercase bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full font-bold">Perfil Checador QR</span>' +
                     '<h3 class="font-bold text-slate-900 text-base mt-1.5">' + escapeHtml(comp.name) + '</h3>' +
-                    '<div class="text-xs font-mono text-slate-500">RFC: ' + escapeHtml(comp.rfc) + '</div>' +
-                    '</div>' +
-                    '</div>' +
+                    '<div class="text-xs font-mono text-slate-500">RFC: ' + escapeHtml(comp.rfc) + '</div></div></div>' +
                     '<div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">' +
                     '<div><strong class="text-slate-700">Código Alta/Edición:</strong> <span class="font-mono font-bold text-blue-700">' + escapeHtml(comp.enrollCode || '-') + '</span></div>' +
-                    '<div class="text-[11px] text-slate-500 break-all font-mono">' + escapeHtml(url) + '</div>' +
-                    '</div>' +
-                    '</div>' +
+                    '<div class="text-[11px] text-slate-500 break-all font-mono">' + escapeHtml(url) + '</div></div></div>' +
                     '<div class="flex flex-col items-center justify-center py-3 bg-white border border-slate-100 rounded-xl">' +
-                    '<div id="' + containerId + '" class="p-2 bg-white rounded-lg"></div>' +
-                    '<span class="text-[11px] text-slate-400 mt-1.5">Abre directo el perfil de esta empresa</span>' +
-                    '</div>' +
+                    '<div id="' + containerId + '" data-qr-url="' + escapeHtml(url) + '" class="p-2 bg-white rounded-lg"></div>' +
+                    '<span class="text-[11px] text-slate-400 mt-1.5">Escanea para abrir el checador de esta empresa</span></div>' +
                     '<div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">' +
-                    '<button type="button" onclick="copyCompanyQrLink(\'' + escapeHtml(comp.id) + '\')" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5"><i class="fa-solid fa-copy"></i> Copiar Enlace</button>' +
-                    '<button type="button" onclick="regenerateSingleCompanyQR(\'' + escapeHtml(comp.id) + '\')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5"><i class="fa-solid fa-rotate"></i> Nuevo QR</button>' +
-                    '</div>' +
-                    '</div>';
+                    '<button type="button" onclick="copyCompanyQrLink(this.dataset.companyId)" data-company-id="' + escapeHtml(comp.id) + '" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5"><i class="fa-solid fa-copy"></i> Copiar Enlace</button>' +
+                    '<button type="button" onclick="regenerateSingleCompanyQR(this.dataset.companyId)" data-company-id="' + escapeHtml(comp.id) + '" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5"><i class="fa-solid fa-rotate"></i> Nuevo QR</button>' +
+                    '</div></div>';
             }).join('');
 
-            setTimeout(() => {
-                appState.companies.forEach(comp => {
-                    const el = document.getElementById('qr_canvas_' + comp.id);
-                    if (!el || typeof QRCode === 'undefined') return;
-                    el.innerHTML = '';
-                    new QRCode(el, {
-                        text: buildCompanyKioskUrl(comp),
-                        width: 156,
-                        height: 156,
-                        colorDark: '#0f172a',
-                        colorLight: '#ffffff',
-                        correctLevel: QRCode.CorrectLevel.M
-                    });
-                });
-            }, 30);
+            if (typeof QRCode === 'undefined') {
+                grid.querySelectorAll('[data-qr-url]').forEach(el => el.textContent = 'No se pudo cargar la librería QR. Recarga la página con internet.');
+                return;
+            }
+            appState.companies.forEach(comp => {
+                const safeId = String(comp.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+                const el = document.getElementById('qr_canvas_' + safeId);
+                if (!el) return;
+                el.replaceChildren();
+                try {
+                    new QRCode(el, { text: buildCompanyKioskUrl(comp), width: 180, height: 180,
+                        colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+                } catch (err) {
+                    el.textContent = 'Error al generar QR. Verifica que el enlace sea válido.';
+                    console.error('Error generando QR para empresa ' + comp.id, err);
+                }
+            });
         }
 
         function copyCompanyQrLink(companyId) {
@@ -4800,25 +4351,59 @@
             }
         }
 
-        function regenerateSingleCompanyQR(companyId) {
-            const comp = appState.companies.find(c => c.id === companyId);
-            if (!comp) return;
-            comp.qrToken = 'qr_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
-            if (canUseCloud()) window.FirebaseBridge.syncCompanyMeta(comp).catch(() => {});
-            saveAppState();
-            renderAllCompanyQRs();
-            showToast('Nuevo código QR generado para ' + comp.name + '.', 'success');
+        function createSecureQrToken() {
+            const bytes = new Uint8Array(24);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+                return 'qr_' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            }
+            return 'qr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
         }
 
-        function regenerateAllCompanyQRs() {
-            if (!appState) return;
-            appState.companies.forEach((comp, idx) => {
-                comp.qrToken = 'qr_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substring(2, 6);
-                if (canUseCloud()) window.FirebaseBridge.syncCompanyMeta(comp).catch(() => {});
-            });
+        async function regenerateSingleCompanyQR(companyId) {
+            const comp = appState?.companies?.find(c => c.id === companyId);
+            if (!comp) return;
+            if (!canUseCloud()) { showToast('Conéctate a internet y espera a que Firebase esté listo para regenerar el QR de forma segura.', 'warning'); return; }
+            const previousToken = comp.qrToken;
+            comp.qrToken = createSecureQrToken();
             saveAppState();
             renderAllCompanyQRs();
-            showToast('Todos los códigos QR fueron regenerados.', 'success');
+            if (canUseCloud()) {
+                try {
+                    await window.FirebaseBridge.syncCompanyMeta(comp);
+                    showToast('QR actualizado y guardado en la nube para ' + comp.name + '. El código anterior ya no es válido.', 'success');
+                } catch (err) {
+                    comp.qrToken = previousToken;
+                    saveAppState();
+                    renderAllCompanyQRs();
+                    showToast('No se pudo guardar el nuevo QR en Firebase. Se restauró el código anterior.', 'error');
+                    console.error('Error sincronizando QR', err);
+                }
+            }
+        }
+
+        async function regenerateAllCompanyQRs() {
+            if (!appState?.companies?.length) return;
+            if (!canUseCloud()) { showToast('Conéctate a internet y espera a que Firebase esté listo para regenerar los QR.', 'warning'); return; }
+            const previous = appState.companies.map(c => ({ id: c.id, qrToken: c.qrToken }));
+            appState.companies.forEach(comp => { comp.qrToken = createSecureQrToken(); });
+            saveAppState();
+            renderAllCompanyQRs();
+            if (canUseCloud()) {
+                try {
+                    await Promise.all(appState.companies.map(comp => window.FirebaseBridge.syncCompanyMeta(comp)));
+                    showToast('Todos los QR se regeneraron y guardaron en Firebase. Los enlaces anteriores quedaron invalidados.', 'success');
+                } catch (err) {
+                    previous.forEach(old => {
+                        const comp = appState.companies.find(c => c.id === old.id);
+                        if (comp) comp.qrToken = old.qrToken;
+                    });
+                    saveAppState();
+                    renderAllCompanyQRs();
+                    showToast('Firebase rechazó la actualización. Se restauraron los QR anteriores.', 'error');
+                    console.error('Error sincronizando todos los QR', err);
+                }
+            }
         }
 
         function generateNewEnrollCodeField() {
@@ -5135,15 +4720,40 @@
                 const qToken = params.get('qr');
                 if (!qCompId && !qToken) return;
 
-                const matched = appState.companies.find(c =>
-                    (qCompId && c.id === qCompId) || (qToken && c.qrToken === qToken)
-                );
+                const matched = appState.companies.find(c => {
+                    if (qToken) return c.qrToken === qToken && (!qCompId || c.id === qCompId);
+                    return Boolean(qCompId && c.id === qCompId);
+                });
                 if (matched) {
+                    invalidQrAccess = false;
                     lockedCompanyIdFromUrl = matched.id;
                     appState.activeCompanyId = matched.id;
                     saveAppState();
+                } else if (qToken) {
+                    invalidQrAccess = true;
+                    lockedCompanyIdFromUrl = '__INVALID_QR__';
                 }
             } catch (e) {}
+        }
+
+        function updateQrAccessGuardUI() {
+            const pinScreen = document.getElementById('mobilePinPadScreen');
+            const actionScreen = document.getElementById('mobileActionScreen');
+            let guard = document.getElementById('invalidQrAccessMessage');
+            if (invalidQrAccess) {
+                if (pinScreen) pinScreen.classList.add('hidden');
+                if (actionScreen) actionScreen.classList.add('hidden');
+                if (!guard && pinScreen?.parentNode) {
+                    guard = document.createElement('div');
+                    guard.id = 'invalidQrAccessMessage';
+                    guard.className = 'bg-rose-950 border border-rose-700 text-rose-100 rounded-2xl p-6 text-center shadow-xl';
+                    guard.innerHTML = '<div class="text-3xl mb-3"><i class="fa-solid fa-triangle-exclamation"></i></div><h2 class="font-bold text-lg">Código QR inválido o vencido</h2><p class="text-sm text-rose-200 mt-2">Este enlace fue regenerado o no pertenece a una empresa válida. Solicita al administrador el QR vigente.</p>';
+                    pinScreen.parentNode.insertBefore(guard, pinScreen);
+                }
+            } else {
+                if (guard) guard.remove();
+                if (pinScreen) pinScreen.classList.remove('hidden');
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -5151,6 +4761,7 @@
             applyUrlCompanyLockIfPresent();
             saveAppState();
             renderAll();
+            updateQrAccessGuardUI();
             updateClocks();
             setInterval(updateClocks, 1000);
             captureGeolocationSilent();
