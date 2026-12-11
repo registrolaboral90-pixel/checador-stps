@@ -1414,7 +1414,7 @@
             const fbApp = initializeApp(firebaseConfig);
             const db = getFirestore(fbApp);
             // WebAuthn se verifica en Cloudflare Worker (no requiere Firebase Functions/Blaze).
-            const WEBAUTHN_API_URL = 'https://CONFIGURA-TU-WORKER.workers.dev';
+            const WEBAUTHN_API_URL = 'https://checador-stps-webauthn.fiscoflux.workers.dev';
             const biometricRoutes = {
                 diagnoseBiometricSetup: '/diagnose',
                 beginBiometricRegistration: '/register/begin',
