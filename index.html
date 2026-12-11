@@ -113,42 +113,81 @@
                 </div>
             </div>
 
-            <!-- PANTALLA DE ACCESO MEDIANTE PIN -->
-            <div id="mobilePinPadScreen" class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl">
-                <div class="text-center mb-3">
-                    <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        Ingresa tu PIN de 4 dígitos
-                    </label>
-                    <div class="flex justify-center gap-3.5 my-3" id="pinDotsContainer">
-                        <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
-                        <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
-                        <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
-                        <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
-                    </div>
-                    <p id="mobilePinError" class="text-xs text-rose-400 font-medium h-4"></p>
+            <!-- ACCESO DEL CHECADOR MOVIL: CAMARA, HUELLA Y PIN -->
+            <div id="mobilePinPadScreen" class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+                <div class="text-center">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">Identifícate para checar</h2>
+                    <p class="text-xs text-slate-400 mt-1">Elige un método de acceso</p>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 select-none">
-                    <button type="button" onclick="pressMobileDigit('1')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">1</button>
-                    <button type="button" onclick="pressMobileDigit('2')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">2</button>
-                    <button type="button" onclick="pressMobileDigit('3')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">3</button>
-                    <button type="button" onclick="pressMobileDigit('4')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">4</button>
-                    <button type="button" onclick="pressMobileDigit('5')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">5</button>
-                    <button type="button" onclick="pressMobileDigit('6')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">6</button>
-                    <button type="button" onclick="pressMobileDigit('7')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">7</button>
-                    <button type="button" onclick="pressMobileDigit('8')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">8</button>
-                    <button type="button" onclick="pressMobileDigit('9')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">9</button>
-                    <button type="button" onclick="clearMobilePin()" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800/60 hover:bg-rose-950/60 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-rose-300 border border-slate-800 transition">Limpiar</button>
-                    <button type="button" onclick="pressMobileDigit('0')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">0</button>
-                    <button type="button" onclick="backspaceMobilePin()" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800/60 hover:bg-slate-700 text-lg text-slate-300 border border-slate-800 transition">
-                        <i class="fa-solid fa-delete-left"></i>
+                <!-- Dos accesos principales -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btnStartFaceKiosk" onclick="startFaceRecognitionKiosk()"
+                        class="min-h-32 rounded-2xl border border-emerald-500/50 bg-emerald-600 hover:bg-emerald-500 active:scale-[.98] p-4 flex flex-col items-center justify-center gap-2 text-white shadow-lg shadow-emerald-950/30 transition">
+                        <i class="fa-solid fa-camera text-4xl"></i>
+                        <span class="text-base font-extrabold">Cámara</span>
+                        <span class="text-[11px] text-emerald-50 text-center leading-tight">Reconocimiento facial</span>
+                    </button>
+                    <button type="button" id="btnMobileFingerprint" onclick="handleMobileFingerprintTap()"
+                        class="min-h-32 rounded-2xl border border-blue-500/50 bg-blue-600 hover:bg-blue-500 active:scale-[.98] p-4 flex flex-col items-center justify-center gap-2 text-white shadow-lg shadow-blue-950/30 transition">
+                        <i class="fa-solid fa-fingerprint text-4xl"></i>
+                        <span class="text-base font-extrabold">Huella</span>
+                        <span class="text-[11px] text-blue-50 text-center leading-tight">Biometría del teléfono</span>
                     </button>
                 </div>
-                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+
+                <!-- La autenticación descubre automáticamente al trabajador mediante una credencial WebAuthn residente. -->
+                <div id="mobileFingerprintPicker" class="hidden rounded-2xl border border-blue-800 bg-blue-950/40 p-4 space-y-3 text-center" aria-live="polite">
+                    <div class="flex items-center justify-center gap-2 text-blue-100 font-bold text-sm"><i class="fa-solid fa-fingerprint text-2xl"></i> Verificación de identidad</div>
+                    <p id="mobileFingerprintStatus" class="text-xs text-blue-200">Confirma tu identidad con la huella o biometría configurada en este teléfono…</p>
+                    <button type="button" onclick="cancelMobileFingerprint()" class="w-full rounded-xl bg-slate-700 hover:bg-slate-600 py-3 text-sm font-extrabold text-white"><i class="fa-solid fa-xmark mr-2"></i>Cancelar</button>
+                </div>
+
+                <!-- Panel de cámara existente -->
+                <div id="faceKioskPanel" class="hidden rounded-2xl border border-emerald-800 bg-emerald-950/50 p-3 space-y-2">
+                    <video id="faceKioskVideo" autoplay muted playsinline class="w-full max-h-64 rounded-xl bg-black object-cover"></video>
+                    <div class="flex items-center justify-between gap-2">
+                        <p id="faceKioskStatus" class="text-xs text-emerald-200">Preparando reconocimiento…</p>
+                        <button type="button" onclick="stopFaceRecognitionKiosk()" class="rounded-lg bg-slate-700 px-3 py-2 text-xs font-bold text-white">Cancelar</button>
+                    </div>
+                    <p class="text-[10px] text-amber-200">Modo piloto: la comparación facial no sustituye una prueba de vida certificada.</p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-4">
+                    <div class="text-center mb-3">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">O ingresa tu PIN</label>
+                        <div class="flex justify-center gap-3.5 my-3" id="pinDotsContainer">
+                            <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
+                            <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
+                            <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
+                            <div class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-800 transition-all"></div>
+                        </div>
+                        <p id="mobilePinError" class="text-xs text-rose-400 font-medium min-h-4"></p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 select-none">
+                        <button type="button" onclick="pressMobileDigit('1')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">1</button>
+                        <button type="button" onclick="pressMobileDigit('2')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">2</button>
+                        <button type="button" onclick="pressMobileDigit('3')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">3</button>
+                        <button type="button" onclick="pressMobileDigit('4')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">4</button>
+                        <button type="button" onclick="pressMobileDigit('5')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">5</button>
+                        <button type="button" onclick="pressMobileDigit('6')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">6</button>
+                        <button type="button" onclick="pressMobileDigit('7')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">7</button>
+                        <button type="button" onclick="pressMobileDigit('8')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">8</button>
+                        <button type="button" onclick="pressMobileDigit('9')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">9</button>
+                        <button type="button" onclick="clearMobilePin()" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800/70 hover:bg-rose-950/70 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-rose-200 border border-slate-700 transition">Borrar</button>
+                        <button type="button" onclick="pressMobileDigit('0')" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 text-2xl font-mono font-bold text-white border border-slate-700/80 shadow transition">0</button>
+                        <button type="button" onclick="backspaceMobilePin()" aria-label="Borrar último dígito" class="keypad-btn h-14 sm:h-16 rounded-2xl bg-slate-800/70 hover:bg-slate-700 text-xl text-slate-300 border border-slate-700 transition"><i class="fa-solid fa-delete-left"></i></button>
+                    </div>
+                    <button type="button" id="btnConfirmMobilePin" onclick="confirmMobilePin()" class="mt-3 w-full rounded-2xl bg-slate-700 hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed py-3.5 text-sm font-extrabold text-white transition" disabled>
+                        <i class="fa-solid fa-circle-check mr-2"></i>Confirmar PIN
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
                     <span>¿Nuevo ingreso o cambio de datos?</span>
                     <button type="button" onclick="openEmployeeModal(null, { requireCode: true })" class="text-blue-400 hover:underline font-semibold">Alta / Editar Perfil</button>
                 </div>
-
             </div>
 
             <!-- PANTALLA ACCIONES DEL EMPLEADO -->
@@ -257,8 +296,9 @@
             </div>
         </main>
 
-        <footer class="py-3 px-4 text-center text-[11px] text-slate-500 border-t border-slate-900">
-            Registro Electrónico de Jornada · LFT México (Límite 2027: 46 hrs/sem · Art. 132 XXXIV y Art. 804)
+        <footer class="py-3 px-4 text-center border-t border-slate-900 space-y-1">
+            <div class="text-xs font-extrabold tracking-wide text-slate-300">Esta aplicación es de <span class="text-blue-400">FiscoFlux</span></div>
+            <div class="text-[10px] text-slate-500">Registro Electrónico de Jornada · LFT México</div>
         </footer>
     </div>
 
@@ -657,7 +697,7 @@
                                 <i class="fa-solid fa-calendar-days text-blue-600"></i> Calendario Mensual de Asistencia, Descansos y Vacaciones
                             </h2>
                             <p class="text-xs text-slate-500 mt-1">
-                                Haz clic en cualquier día para ajustar <strong>marcas de hora directamente</strong>, horas laboradas, <strong>Día de Descanso</strong>, <strong>Vacaciones</strong>, <strong>Licencia / Permiso / Incapacidad</strong> o <strong>Falta</strong>.
+                                Las horas y los días laborados se calculan automáticamente desde la bitácora de entradas, salidas y comidas. Haz clic en un día para consultar sus marcas o registrar una corrección justificada; también puedes asignar <strong>Descanso</strong>, <strong>Vacaciones</strong>, <strong>Permiso / Incapacidad</strong> o <strong>Falta</strong>. La bitácora original se conserva.
                             </p>
                         </div>
 
@@ -697,6 +737,7 @@
                 </div>
 
                 <div id="calendarWeeksSummary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                <div id="calendarMonthAutoSummary" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
 
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
                     <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500 uppercase mb-2">
@@ -887,8 +928,15 @@
                 <input type="hidden" id="compId">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Razón Social o Nombre Comercial *</label>
-                    <input type="text" id="compName" required placeholder="Ej. Manufacturas del Bajío S.A. de C.V."
+                    <input type="text" id="compName" required placeholder="Ej. Luis Mancera López / Razón social"
                         class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <p class="text-[11px] text-slate-500 mt-1">Dato legal o razón social. Se conserva para administración y documentos formales.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alias / Nombre comercial que verá el trabajador *</label>
+                    <input type="text" id="compAlias" required placeholder="Ej. Restaurante La Cosecha"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <p class="text-[11px] text-slate-500 mt-1">Este nombre aparecerá en el QR, activación y pantalla del checador. Si no tienes otro nombre comercial, repite la razón social.</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -1095,9 +1143,20 @@
                         <input type="text" id="empNss" maxlength="11" placeholder="12345678901"
                             class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-                    <div class="border border-blue-200 rounded-2xl p-4 bg-blue-50 text-sm text-blue-900">
-                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i> Identificación por PIN</div>
-                        <p class="text-xs mt-1">Este sistema utiliza el PIN personal de 4 dígitos para identificar al trabajador. No se almacenan fotografías ni supuestas huellas: la captura biométrica no está habilitada porque el navegador no puede validar un lector de huellas ni realizar reconocimiento facial confiable por sí solo.</p>
+                    <div class="border border-blue-200 rounded-2xl p-4 bg-blue-50 text-sm text-blue-950 space-y-3">
+                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-fingerprint"></i> Biometría segura del teléfono</div>
+                        <p class="text-xs">Vincula este trabajador con el autenticador del teléfono. Android o iPhone solicitará la huella, Face ID o el método biométrico configurado. La aplicación nunca recibe ni almacena la huella.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="registerEmployeePhoneAuthenticator()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold"><i class="fa-solid fa-mobile-screen-button mr-1"></i> Vincular este teléfono</button>
+                            <span id="bioPhoneStatus" class="text-xs text-slate-600">Requiere guardar primero al trabajador y después editarlo.</span>
+                        </div>
+                        <div class="border-t border-blue-200 pt-3 space-y-2">
+                            <label class="block text-xs font-bold">Alta de rostro para reconocimiento automático</label>
+                            <input id="empFacePhoto" type="file" accept="image/*" capture="user" class="block w-full text-xs text-slate-700">
+                            <label class="flex items-start gap-2 text-[11px] text-slate-700"><input id="empFaceConsent" type="checkbox" class="mt-0.5"><span>Autorizo el tratamiento de la plantilla facial para identificarme en el checador. La comparación se procesa en el dispositivo; la plantilla se sincroniza con la empresa para reconocerme en otros teléfonos.</span></label>
+                            <p id="empFaceStatus" class="text-[11px] text-slate-600">Selecciona una foto frontal, con buena iluminación y una sola persona. El sistema generará una plantilla facial.</p>
+                            <p class="text-[10px] text-amber-800">La comparación facial de esta versión es piloto y no incluye prueba de vida robusta; no debe ser el único control para nómina hasta validar seguridad y precisión.</p>
+                        </div>
                     </div>
 
 
@@ -1338,6 +1397,7 @@
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+
         // Nota de seguridad: la configuración web de Firebase es pública en el cliente.
         // Restringe HTTP referrers/dominios en Google Cloud Console y aplica reglas estrictas en Firestore.
         const firebaseConfig = {
@@ -1353,10 +1413,28 @@
         try {
             const fbApp = initializeApp(firebaseConfig);
             const db = getFirestore(fbApp);
+            // WebAuthn se verifica en Cloudflare Worker (no requiere Firebase Functions/Blaze).
+            const WEBAUTHN_API_URL = 'https://CONFIGURA-TU-WORKER.workers.dev';
+            const biometricRoutes = {
+                diagnoseBiometricSetup: '/diagnose',
+                beginBiometricRegistration: '/register/begin',
+                finishBiometricRegistration: '/register/finish',
+                beginBiometricAuthentication: '/auth/begin',
+                finishBiometricAuthentication: '/auth/finish'
+            };
 
             window.FirebaseBridge = {
                 ready: true,
                 db,
+                async callBiometric(functionName, payload) {
+                    const route = biometricRoutes[functionName];
+                    if (!route) throw new Error('Operación biométrica no reconocida.');
+                    if (WEBAUTHN_API_URL.includes('CONFIGURA-TU-WORKER')) throw new Error('Falta configurar la URL de Cloudflare Worker en index.html.');
+                    const response = await fetch(WEBAUTHN_API_URL + route, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) throw new Error(data.error || ('Error de verificación biométrica HTTP ' + response.status));
+                    return data;
+                },
                 async syncCompanyMeta(company) {
                     if (!company || !company.id) return;
                     const ref = doc(db, "companies", company.id);
@@ -1448,6 +1526,9 @@
         }
     </script>
 
+    <!-- Motor facial de código abierto. Los modelos se descargan desde CDN al primer uso. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
     <!-- LOGICA PRINCIPAL -->
     <script>
         const STORAGE_KEY = 'stps_attendance_multicompany_v1';
@@ -1462,6 +1543,7 @@
         let mobilePinBuffer = '';
         let mobileIdentifiedEmployee = null;
         let mobileAuthMethod = 'PIN';
+        let mobileFingerprintAbortController = null;
         let receiptCountdownTimer = null;
         let lastKnownGps = null;
         let lockedCompanyIdFromUrl = null;
@@ -1474,10 +1556,15 @@
             photoDiagnostic: 'Sin foto capturada',
             fingerprintStatus: 'PENDING',
             fingerprintDiagnostic: 'Sin capturar',
-            fingerprintHash: null
+            fingerprintHash: null,
+            faceDescriptor: null
         };
 
         let bioLoginMode = 'CAMERA';
+        let faceModelsPromise = null;
+        let faceKioskStream = null;
+        let faceKioskTimer = null;
+        let faceKioskBusy = false;
         let pendingEmployeeModalOptions = { requireCode: false, returnToKiosk: false };
 
         function generateRandomCode(prefix = 'EMP') {
@@ -1739,6 +1826,7 @@
             return {
                 id: comp?.id || ('comp_' + (fallbackIdx + 1)),
                 name: comp?.name || 'Empresa sin nombre',
+                alias: comp?.alias || comp?.tradeName || comp?.name || 'Empresa sin nombre',
                 rfc: (comp?.rfc || 'XAXX010101000').toUpperCase(),
                 imss: comp?.imss || '',
                 address: comp?.address || '',
@@ -1757,6 +1845,10 @@
             };
         }
 
+        function getCompanyDisplayName(company) {
+            return String(company?.alias || company?.tradeName || company?.name || 'Empresa').trim();
+        }
+
         function cacheCompanyEmployees(company) {
             if (!company) return;
             try {
@@ -1764,6 +1856,7 @@
                 cache[company.id] = {
                     id: company.id,
                     name: company.name,
+                    alias: getCompanyDisplayName(company),
                     hasLunch: company.hasLunch !== false,
                     planTier: company.planTier || 'PRO_MULTI',
                     billingCycle: company.billingCycle || 'MENSUAL',
@@ -2203,10 +2296,16 @@
             mobilePinBuffer += String(digit);
             updateMobilePinDots();
             document.getElementById('mobilePinError').textContent = '';
+            const confirmButton = document.getElementById('btnConfirmMobilePin');
+            if (confirmButton) confirmButton.disabled = mobilePinBuffer.length !== 4;
+        }
 
-            if (mobilePinBuffer.length === 4) {
-                validateMobilePin(mobilePinBuffer);
+        function confirmMobilePin() {
+            if (mobilePinBuffer.length !== 4) {
+                document.getElementById('mobilePinError').textContent = 'Ingresa los 4 dígitos de tu PIN.';
+                return;
             }
+            validateMobilePin(mobilePinBuffer);
         }
 
         function backspaceMobilePin() {
@@ -2214,12 +2313,16 @@
             mobilePinBuffer = mobilePinBuffer.slice(0, -1);
             updateMobilePinDots();
             document.getElementById('mobilePinError').textContent = '';
+            const confirmButton = document.getElementById('btnConfirmMobilePin');
+            if (confirmButton) confirmButton.disabled = mobilePinBuffer.length !== 4;
         }
 
         function clearMobilePin() {
             mobilePinBuffer = '';
             updateMobilePinDots();
             document.getElementById('mobilePinError').textContent = '';
+            const confirmButton = document.getElementById('btnConfirmMobilePin');
+            if (confirmButton) confirmButton.disabled = true;
         }
 
         function updateMobilePinDots() {
@@ -2247,6 +2350,8 @@
                 setTimeout(() => {
                     mobilePinBuffer = '';
                     updateMobilePinDots();
+                    const confirmButton = document.getElementById('btnConfirmMobilePin');
+                    if (confirmButton) confirmButton.disabled = true;
                 }, 450);
                 return;
             }
@@ -2367,6 +2472,8 @@
         }
 
         function resetMobileTerminal() {
+            cancelMobileFingerprint();
+            stopFaceRecognitionKiosk();
             if (receiptCountdownTimer) {
                 clearInterval(receiptCountdownTimer);
                 receiptCountdownTimer = null;
@@ -2375,6 +2482,8 @@
             mobileIdentifiedEmployee = null;
             mobileAuthMethod = 'PIN';
             updateMobilePinDots();
+            const confirmButton = document.getElementById('btnConfirmMobilePin');
+            if (confirmButton) confirmButton.disabled = true;
             document.getElementById('mobilePinError').textContent = '';
             document.getElementById('mobileActionScreen').classList.add('hidden');
             document.getElementById('mobileReceiptScreen').classList.add('hidden');
@@ -3433,6 +3542,9 @@
             }
 
             const weeksInMonth = new Set();
+            let monthHoursTotal = 0;
+            let workedDaysTotal = 0;
+            let daysWithPunchesTotal = 0;
             for (let day = 1; day <= lastDay.getDate(); day++) {
                 const dObj = new Date(year, month - 1, day);
                 const dk = getLocalDayKey(dObj);
@@ -3441,6 +3553,9 @@
                 const calEntry = company.calendarEntries?.[empId]?.[dk];
                 const dayPunchList = logsByDay[dk] || [];
                 const effHours = getDayEffectiveHours(company, empId, dk, dayPunchList);
+                monthHoursTotal += effHours;
+                if (effHours > 0 || (calEntry && calEntry.status === 'WORKED')) workedDaysTotal++;
+                if (dayPunchList.length > 0) daysWithPunchesTotal++;
 
                 let cardCls = 'bg-white border-slate-200 hover:border-blue-400 text-slate-800';
                 let tagHtml = '';
@@ -3468,6 +3583,15 @@
                     '</button>');
             }
             grid.innerHTML = cells.join('');
+            const monthSummary = document.getElementById('calendarMonthAutoSummary');
+            if (monthSummary) {
+                monthSummary.innerHTML = [
+                    ['Días laborados', workedDaysTotal, 'fa-calendar-check'],
+                    ['Horas calculadas', monthHoursTotal.toFixed(2) + ' h', 'fa-clock'],
+                    ['Días con checadas', daysWithPunchesTotal, 'fa-fingerprint'],
+                    ['Origen', 'Bitácora', 'fa-link']
+                ].map(item => '<div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[10px] uppercase tracking-wide text-slate-500 font-bold"><i class="fa-solid ' + item[2] + ' mr-1"></i>' + item[0] + '</div><div class="text-lg font-extrabold text-slate-900 mt-1">' + item[1] + '</div></div>').join('');
+            }
 
             if (weeksBox) {
                 const sortedWeeks = Array.from(weeksInMonth).sort();
@@ -3952,7 +4076,7 @@
                 document.getElementById('empPostalCode').value = '';
                 document.getElementById('empNss').value = '';
                 document.getElementById('empActive').checked = true;
-                bioDraftData = { photoDataUrl: null, photoQualityOk: false, photoDiagnostic: 'Sin foto capturada', fingerprintStatus: 'PENDING', fingerprintDiagnostic: 'Sin capturar', fingerprintHash: null };
+                bioDraftData = { photoDataUrl: null, photoQualityOk: false, photoDiagnostic: 'Sin foto capturada', fingerprintStatus: 'PENDING', fingerprintDiagnostic: 'Sin capturar', fingerprintHash: null, faceDescriptor: null };
                 const snap = document.getElementById('bioPhotoSnapshot');
                 const ph = document.getElementById('bioCameraPlaceholder');
                 if (snap) snap.classList.add('hidden');
@@ -3983,7 +4107,8 @@
                 photoDiagnostic: bio.photoDiagnostic || (bio.photoDataUrl ? 'Foto guardada' : 'Sin foto'),
                 fingerprintStatus: bio.fingerprintStatus || 'PENDING',
                 fingerprintDiagnostic: bio.fingerprintDiagnostic || 'Pendiente',
-                fingerprintHash: bio.fingerprintHash || null
+                fingerprintHash: bio.fingerprintHash || null,
+                faceDescriptor: Array.isArray(bio.faceDescriptor) ? bio.faceDescriptor : null
             };
             const snap = document.getElementById('bioPhotoSnapshot');
             const ph = document.getElementById('bioCameraPlaceholder');
@@ -3995,6 +4120,10 @@
                 if (ph) ph.classList.remove('hidden');
             }
             updateBioSummaryUI();
+            const faceConsent = document.getElementById('empFaceConsent');
+            if (faceConsent) faceConsent.checked = Boolean(bioDraftData.faceDescriptor);
+            const faceStatus = document.getElementById('empFaceStatus');
+            if (faceStatus) faceStatus.textContent = bioDraftData.faceDescriptor ? 'Plantilla facial registrada. Selecciona otra foto para actualizarla.' : 'Selecciona una foto frontal, con buena iluminación y una sola persona.';
         }
 
         function openEmployeeModal(empId = null, options = {}) {
@@ -4032,7 +4161,8 @@
                     photoDiagnostic: 'Sin foto capturada',
                     fingerprintStatus: 'PENDING',
                     fingerprintDiagnostic: 'Sin capturar',
-                    fingerprintHash: null
+                    fingerprintHash: null,
+                    faceDescriptor: null
                 };
                 const snap = document.getElementById('bioPhotoSnapshot');
                 const ph = document.getElementById('bioCameraPlaceholder');
@@ -4105,7 +4235,196 @@
             return true;
         }
 
-        function saveEmployee(event) {
+        const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights';
+        async function ensureFaceModelsLoaded() {
+            if (!window.faceapi) throw new Error('No se pudo cargar el motor facial. Revisa tu conexión a internet.');
+            if (!faceModelsPromise) faceModelsPromise = Promise.all([
+                faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
+                faceapi.nets.faceLandmark68TinyNet.loadFromUri(FACE_MODEL_URL),
+                faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
+            ]);
+            await faceModelsPromise;
+        }
+        async function getFaceDescriptorFromImage(imageSource) {
+            await ensureFaceModelsLoaded();
+            const result = await faceapi.detectSingleFace(imageSource, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.65 }))
+                .withFaceLandmarks(true).withFaceDescriptor();
+            if (!result) throw new Error('No detectamos un rostro claro. Usa una foto frontal y con buena iluminación.');
+            return Array.from(result.descriptor);
+        }
+        function faceDistance(a, b) {
+            if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length || !a.length) return Infinity;
+            let sum = 0; for (let i = 0; i < a.length; i++) sum += (Number(a[i]) - Number(b[i])) ** 2;
+            return Math.sqrt(sum);
+        }
+        async function prepareEmployeeFaceTemplate() {
+            const file = document.getElementById('empFacePhoto')?.files?.[0];
+            const consent = document.getElementById('empFaceConsent')?.checked;
+            const status = document.getElementById('empFaceStatus');
+            if (!consent) return null;
+            if (!file) return bioDraftData.faceDescriptor || null;
+            const img = await new Promise((resolve, reject) => { const el = new Image(); const url = URL.createObjectURL(file); el.onload = () => { URL.revokeObjectURL(url); resolve(el); }; el.onerror = () => { URL.revokeObjectURL(url); reject(new Error('No se pudo leer la fotografía.')); }; el.src = url; });
+            if (status) status.textContent = 'Analizando fotografía y generando plantilla facial…';
+            const descriptor = await getFaceDescriptorFromImage(img);
+            if (status) status.textContent = 'Rostro detectado y plantilla generada correctamente.';
+            return descriptor;
+        }
+        async function startFaceRecognitionKiosk() {
+            const company = getActiveCompany();
+            const eligible = (company?.employees || []).filter(e => e.active && Array.isArray(e.biometrics?.faceDescriptor));
+            if (!company || !eligible.length) { showToast('Todavía no hay trabajadores con rostro registrado en esta empresa.', 'warning'); return; }
+            if (!navigator.mediaDevices?.getUserMedia) { showToast('Este navegador no permite usar la cámara. Usa huella o PIN.', 'warning'); return; }
+            try {
+                const panel = document.getElementById('faceKioskPanel');
+                const video = document.getElementById('faceKioskVideo');
+                const status = document.getElementById('faceKioskStatus');
+                panel?.classList.remove('hidden');
+                if (status) status.textContent = 'Cargando modelos de reconocimiento facial…';
+                await ensureFaceModelsLoaded();
+                faceKioskStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+                video.srcObject = faceKioskStream;
+                await video.play();
+                if (status) status.textContent = 'Coloca tu rostro al centro y mira a la cámara…';
+                document.getElementById('btnStartFaceKiosk')?.classList.add('hidden');
+                faceKioskTimer = setInterval(async () => {
+                    if (faceKioskBusy || !video || video.readyState < 2) return;
+                    faceKioskBusy = true;
+                    try {
+                        const detected = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.65 })).withFaceLandmarks(true).withFaceDescriptor();
+                        if (detected) {
+                            const matches = eligible.map(emp => ({ emp, distance: faceDistance(Array.from(detected.descriptor), emp.biometrics.faceDescriptor) })).sort((a,b) => a.distance - b.distance);
+                            if (matches[0] && matches[0].distance < 0.48) {
+                                const matched = matches[0].emp;
+                                stopFaceRecognitionKiosk();
+                                mobileIdentifiedEmployee = matched;
+                                mobileAuthMethod = 'RECONOCIMIENTO FACIAL (PILOTO)';
+                                renderMobileActionScreen(company, matched, mobileAuthMethod);
+                                showToast('Rostro coincidente: ' + matched.name + '. Confirma la acción antes de registrar.', 'success');
+                            } else if (status) status.textContent = 'Rostro detectado; buscando coincidencia…';
+                        } else if (status) status.textContent = 'Acércate un poco y mira directamente a la cámara…';
+                    } catch (scanError) { console.warn('Face scan:', scanError); }
+                    finally { faceKioskBusy = false; }
+                }, 900);
+            } catch (e) { stopFaceRecognitionKiosk(); showToast(e.message || 'No se pudo iniciar la cámara.', 'error'); }
+        }
+        function stopFaceRecognitionKiosk() {
+            if (faceKioskTimer) { clearInterval(faceKioskTimer); faceKioskTimer = null; }
+            if (faceKioskStream) { faceKioskStream.getTracks().forEach(t => t.stop()); faceKioskStream = null; }
+            const video = document.getElementById('faceKioskVideo'); if (video) video.srcObject = null;
+            document.getElementById('faceKioskPanel')?.classList.add('hidden');
+            document.getElementById('btnStartFaceKiosk')?.classList.remove('hidden');
+            faceKioskBusy = false;
+        }
+
+        function b64urlToBytes(value) {
+            const pad = '='.repeat((4 - value.length % 4) % 4);
+            const b64 = (value + pad).replace(/-/g, '+').replace(/_/g, '/');
+            return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        }
+        function bytesToB64url(value) {
+            const bytes = new Uint8Array(value);
+            let binary = ''; bytes.forEach(b => binary += String.fromCharCode(b));
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+        }
+        function webauthnCreateOptions(o) {
+            o.challenge = b64urlToBytes(o.challenge); o.user.id = b64urlToBytes(o.user.id);
+            (o.excludeCredentials || []).forEach(c => c.id = b64urlToBytes(c.id)); return o;
+        }
+        function webauthnGetOptions(o) {
+            o.challenge = b64urlToBytes(o.challenge); (o.allowCredentials || []).forEach(c => c.id = b64urlToBytes(c.id)); return o;
+        }
+        function serializeWebAuthnCredential(c) {
+            const r = c.response; return { id: c.id, rawId: bytesToB64url(c.rawId), type: c.type,
+                response: { clientDataJSON: bytesToB64url(r.clientDataJSON), authenticatorData: r.authenticatorData ? bytesToB64url(r.authenticatorData) : undefined,
+                    attestationObject: r.attestationObject ? bytesToB64url(r.attestationObject) : undefined, signature: r.signature ? bytesToB64url(r.signature) : undefined,
+                    userHandle: r.userHandle ? bytesToB64url(r.userHandle) : null, transports: typeof r.getTransports === 'function' ? r.getTransports() : [] },
+                clientExtensionResults: c.getClientExtensionResults() };
+        }
+        async function registerEmployeePhoneAuthenticator() {
+            const company = getActiveCompany(); const employeeId = document.getElementById('empId')?.value;
+            const pin = document.getElementById('empPin')?.value?.trim(); const status = document.getElementById('bioPhoneStatus');
+            if (!company || !employeeId) { showToast('Guarda primero al trabajador y después abre Editar para vincular el teléfono.', 'warning'); return; }
+            if (!/^\d{4}$/.test(pin || '')) { showToast('Escribe el PIN de 4 dígitos del trabajador para autorizar el alta.', 'warning'); return; }
+            if (!window.isSecureContext) { showToast('La huella requiere HTTPS. Abre el checador desde su dominio seguro.', 'error'); return; }
+            if (!window.PublicKeyCredential || !navigator.credentials?.create) { showToast('Este navegador no admite WebAuthn. Usa el PIN de respaldo.', 'warning'); return; }
+            try {
+                if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && !(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())) { throw new Error('Este teléfono/navegador no detecta un autenticador biométrico integrado disponible.'); }
+                if (status) status.textContent = 'Conectando con Firebase y esperando confirmación del teléfono…';
+                await window.FirebaseBridge.callBiometric('diagnoseBiometricSetup', { companyId: company.id, employeeId });
+                const opts = await window.FirebaseBridge.callBiometric('beginBiometricRegistration', { companyId: company.id, employeeId, pin });
+                const credential = await navigator.credentials.create({ publicKey: webauthnCreateOptions(opts) });
+                if (!credential) throw new Error('Registro cancelado en el dispositivo.');
+                await window.FirebaseBridge.callBiometric('finishBiometricRegistration', { companyId: company.id, employeeId, pin, response: serializeWebAuthnCredential(credential) });
+                if (status) status.textContent = 'Teléfono vinculado correctamente.';
+                showToast('Autenticador del teléfono registrado. La huella permanece en el dispositivo.', 'success');
+            } catch (e) {
+                console.error('Error WebAuthn al vincular:', e);
+                const detail = [e?.code, e?.message].filter(Boolean).join(' — ') || 'Error desconocido';
+                if (status) status.textContent = detail;
+                showToast(detail, 'error');
+            }
+        }
+        function handleMobileFingerprintTap() {
+            authenticateMobileWithPhone();
+        }
+
+        function cancelMobileFingerprint() {
+            if (mobileFingerprintAbortController) {
+                try { mobileFingerprintAbortController.abort(); } catch (_) {}
+                mobileFingerprintAbortController = null;
+            }
+            document.getElementById('mobileFingerprintPicker')?.classList.add('hidden');
+            const status = document.getElementById('mobileFingerprintStatus');
+            if (status) status.textContent = 'Verificación cancelada.';
+        }
+
+        async function authenticateMobileWithPhone() {
+            const company = getActiveCompany();
+            const panel = document.getElementById('mobileFingerprintPicker');
+            const status = document.getElementById('mobileFingerprintStatus');
+            if (!company) { showToast('No se pudo identificar la empresa de este checador.', 'error'); return; }
+            if (!window.isSecureContext) { showToast('La huella requiere HTTPS. Abre el checador desde su dominio seguro.', 'error'); return; }
+            if (!navigator.credentials?.get || !window.PublicKeyCredential) { showToast('Este teléfono/navegador no admite autenticación biométrica. Ingresa tu PIN.', 'warning'); return; }
+            if (mobileFingerprintAbortController) cancelMobileFingerprint();
+            mobileFingerprintAbortController = new AbortController();
+            if (panel) panel.classList.remove('hidden');
+            if (status) status.textContent = 'Coloca tu dedo en el sensor o confirma con la biometría del teléfono…';
+            try {
+                // El servidor devuelve opciones sin allowCredentials. El autenticador presenta una credencial
+                // residente y el servidor identifica al trabajador automáticamente por el ID de credencial.
+                const opts = await window.FirebaseBridge.callBiometric('beginBiometricAuthentication', { companyId: company.id });
+                const credential = await navigator.credentials.get({ publicKey: webauthnGetOptions(opts), signal: mobileFingerprintAbortController.signal });
+                if (!credential) throw new Error('No se recibió una credencial del dispositivo.');
+                if (status) status.textContent = 'Verificando identidad…';
+                const result = await window.FirebaseBridge.callBiometric('finishBiometricAuthentication', { companyId: company.id, response: serializeWebAuthnCredential(credential) });
+                if (!result?.verified || !result?.employee?.id) throw new Error('No se pudo identificar al trabajador.');
+                const emp = company.employees?.find(e => e.id === result.employee.id && e.active);
+                if (!emp) throw new Error('La credencial pertenece a un trabajador que no está activo en esta empresa.');
+                mobileIdentifiedEmployee = emp;
+                mobileAuthMethod = 'BIOMETRÍA DEL TELÉFONO';
+                mobileFingerprintAbortController = null;
+                if (panel) panel.classList.add('hidden');
+                renderMobileActionScreen(company, emp, 'BIOMETRÍA DEL TELÉFONO');
+            } catch (e) {
+                mobileFingerprintAbortController = null;
+                if (panel) panel.classList.add('hidden');
+                if (e?.name === 'AbortError') return;
+                console.error('Error WebAuthn al autenticar:', e);
+                const detail = [e?.code, e?.message].filter(Boolean).join(' — ') || 'Error desconocido';
+                showToast(detail, 'error');
+            }
+        }
+
+        async function compressFaceReference(file) {
+            const image = await new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = URL.createObjectURL(file); });
+            const maxWidth = 640; const scale = Math.min(1, maxWidth / image.width);
+            const canvas = document.createElement('canvas'); canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(image.src);
+            return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.78));
+        }
+
+        async function saveEmployee(event) {
             event.preventDefault();
             const company = getActiveCompany();
             if (!company) return;
@@ -4137,7 +4456,13 @@
             const duplicateNumber = company.employees.find(e => e.number === number && e.id !== id);
             if (duplicateNumber) { showToast('El No. de empleado (' + number + ') ya existe en esta empresa.', 'error'); return; }
 
+            let faceDescriptor = bioDraftData.faceDescriptor || null;
+            try { faceDescriptor = await prepareEmployeeFaceTemplate(); }
+            catch (faceError) { showToast(faceError.message || 'No se pudo registrar el rostro.', 'error'); return; }
+
             const biometricsPayload = {
+                faceDescriptor,
+                faceConsentAt: faceDescriptor && document.getElementById('empFaceConsent')?.checked ? new Date().toISOString() : null,
                 photoDataUrl: bioDraftData.photoDataUrl || null,
                 photoQualityOk: Boolean(bioDraftData.photoQualityOk),
                 photoDiagnostic: bioDraftData.photoDiagnostic || '',
@@ -4165,7 +4490,11 @@
             }
 
             if (canUseCloud()) {
-                window.FirebaseBridge.syncCompanyMeta(company).catch(() => {});
+                await window.FirebaseBridge.syncCompanyMeta(company).catch(() => {});
+            }
+            // La fotografía se procesa localmente; no se sube ni se conserva la imagen original.
+            if (canUseCloud()) {
+                await window.FirebaseBridge.syncCompanyMeta(company).catch(() => {});
             }
             saveAppState();
             closeEmployeeModal();
@@ -4305,7 +4634,8 @@
                 return '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">' +
                     '<div><div class="flex items-start justify-between gap-2"><div>' +
                     '<span class="text-[10px] font-mono uppercase bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full font-bold">Perfil Checador QR</span>' +
-                    '<h3 class="font-bold text-slate-900 text-base mt-1.5">' + escapeHtml(comp.name) + '</h3>' +
+                    '<h3 class="font-bold text-slate-900 text-base mt-1.5">' + escapeHtml(getCompanyDisplayName(comp)) + '</h3>' +
+                    '<div class="text-[11px] text-slate-500">Razón social: ' + escapeHtml(comp.name) + '</div>' +
                     '<div class="text-xs font-mono text-slate-500">RFC: ' + escapeHtml(comp.rfc) + '</div></div></div>' +
                     '<div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">' +
                     '<div><strong class="text-slate-700">Código Alta/Edición:</strong> <span class="font-mono font-bold text-blue-700">' + escapeHtml(comp.enrollCode || '-') + '</span></div>' +
@@ -4442,6 +4772,7 @@
             document.getElementById('companyModalTitle').textContent = 'Registrar Nueva Empresa';
             document.getElementById('companyForm').reset();
             document.getElementById('compId').value = '';
+            document.getElementById('compAlias').value = '';
             document.getElementById('compEnrollCode').value = generateRandomCode('ALTA');
             document.getElementById('compHasLunch').checked = true;
             document.getElementById('compPlanTier').value = 'TRIAL_7D';
@@ -4460,6 +4791,7 @@
             document.getElementById('companyModalTitle').textContent = 'Editar Empresa';
             document.getElementById('compId').value = norm.id;
             document.getElementById('compName').value = norm.name;
+            document.getElementById('compAlias').value = norm.alias || norm.name;
             document.getElementById('compRfc').value = norm.rfc;
             document.getElementById('compImss').value = norm.imss || '';
             document.getElementById('compAddress').value = norm.address || '';
@@ -4479,6 +4811,7 @@
             event.preventDefault();
             const id = document.getElementById('compId').value;
             const name = document.getElementById('compName').value.trim();
+            const alias = document.getElementById('compAlias').value.trim() || name;
             const rfc = document.getElementById('compRfc').value.trim().toUpperCase();
             const imss = document.getElementById('compImss').value.trim().toUpperCase();
             const address = document.getElementById('compAddress').value.trim();
@@ -4494,14 +4827,14 @@
             const licenseUntil = document.getElementById('compLicenseUntil')?.value || (planTier === 'TRIAL_7D' ? computeTrialEndDateISO(7) : '2027-12-31');
             const licenseActive = document.getElementById('compLicenseActive')?.checked !== false;
 
-            if (!name || !rfc) { showToast('Completa al menos Razón Social y RFC.', 'error'); return; }
+            if (!name || !alias || !rfc) { showToast('Completa Razón Social, alias comercial y RFC.', 'error'); return; }
 
             let savedCompany = null;
             if (id) {
                 const idx = appState.companies.findIndex(c => c.id === id);
                 if (idx !== -1) {
                     appState.companies[idx] = Object.assign({}, appState.companies[idx], {
-                        name, rfc, imss, address, enrollCode, shift, hasLunch,
+                        name, alias, rfc, imss, address, enrollCode, shift, hasLunch,
                         planTier, billingCycle, maxEmployees, licenseUntil, licenseActive
                     });
                     savedCompany = appState.companies[idx];
@@ -4509,7 +4842,7 @@
             } else {
                 savedCompany = {
                     id: 'comp_' + Date.now(),
-                    name, rfc, imss, address, enrollCode,
+                    name, alias, rfc, imss, address, enrollCode,
                     qrToken: 'qr_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
                     shift, hasLunch,
                     planTier, billingCycle, maxEmployees, licenseUntil, licenseActive,
@@ -4668,7 +5001,7 @@
             if (lockedCompanyIdFromUrl) {
                 if (mobSel) mobSel.classList.add('hidden');
                 if (mobLockedName) {
-                    mobLockedName.textContent = company.name;
+                    mobLockedName.textContent = getCompanyDisplayName(company);
                     mobLockedName.classList.remove('hidden');
                 }
                 if (lockBadge) lockBadge.classList.remove('hidden');
@@ -4693,7 +5026,7 @@
             const bImss = document.getElementById('bannerCompanyImss');
             const bShift = document.getElementById('bannerCompanyShift');
             const bCode = document.getElementById('bannerCompanyEnrollCode');
-            if (bName) bName.textContent = company.name;
+            if (bName) bName.textContent = getCompanyDisplayName(company);
             if (bRfc) bRfc.textContent = company.rfc;
             if (bImss) bImss.textContent = company.imss || 'N/A';
             if (bShift) bShift.textContent = company.shift;
